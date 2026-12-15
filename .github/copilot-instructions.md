@@ -10,12 +10,12 @@ governance docs/scan logs into `~/.agents/` and `~/dev/upstream/`. Editing code 
 the installer, the skill manifest, the verification scripts, or the vendored skill sources.
 
 Headline shape (v1.9.23): the manifest has **314 rows** (**312 active + 2 disabled**), and a
-provisioned reference machine has **312 skill directories on disk** (310 installed active rows +
+provisioned reference machine has **314 skill directories on disk** (312 installed active rows +
 2 CLI-owned unmanaged skills declared in
 [../setup/skills-unmanaged.txt](../setup/skills-unmanaged.txt)), **23 CLIs**, **12 MCP servers**,
 **66 fork mirrors provisioned** (66 present on this machine), **74 DESIGN.md files**,
 **59 `local/*` manifest rows** across **62 vendored directories** under
-[../upstream/](../upstream/), and **39 reviewed suppression baselines** under
+[../upstream/](../upstream/), and **40 reviewed suppression baselines** under
 [../baselines/](../baselines/).
 
 **[../README.md](../README.md) is the single source of truth for published counts**;

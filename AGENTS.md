@@ -3,8 +3,8 @@
 ## What this repo is
 
 A Windows PowerShell toolkit (no application code — **scripts are the product**) that installs a
-global VS Code Copilot Chat stack: 314 bundle skills (312 active + 2 disabled; 312 dirs on disk
-on this machine: 310 installed active rows + 2 CLI-owned helpers `100x`/`unslop-text`), 23 CLIs,
+global VS Code Copilot Chat stack: 314 bundle skills (312 active + 2 disabled; 314 dirs on disk
+on this machine: 312 installed active rows + 2 CLI-owned helpers `100x`/`unslop-text`), 23 CLIs,
 12 MCP servers, 66 fork mirrors provisioned (66 present on this machine), 74 DESIGN.md files —
 all gated by
 NVIDIA SkillSpector. The source of truth for every count is [README.md](README.md) (badges +
@@ -19,7 +19,7 @@ verification; [CHANGELOG.md](CHANGELOG.md) records dated fixes. Link, don't dupl
 | `setup/skills-list.csv` | **Pipe-delimited** manifest: `repo\|name\|skillRelPath\|disabled[\|localSourcePath]`; `local/*` rows point at vendored clean-ports under `upstream/` |
 | `bin/*.ps1` | Audit/repair/verify scripts; shared prelude in `bin/lib/bundle-common.ps1` (PATH prepend + `PYTHONUTF8=1`, repo-root discovery, MCP template cross-check), emit Markdown reports into `~/dev/upstream/` (`AUDIT_REPORT.md`, `MCP_SMOKE_TEST.md`) or console PASS/MISS/FAIL lines |
 | `upstream/` | Vendored skill sources for `local/*` manifest rows (62 dirs) — mix of methodology-only clean ports (`archify`, `webapp-testing`, `idea-to-design`, `jev`) and adapted copies (`agent-reach`, `ffmpeg-skill`, `egm-*`, `seo-*`) |
-| `baselines/` | 39 reviewed suppression baselines passed to `skillspector scan --baseline`; deployed to `~/dev/baselines/` by installer phase 1b |
+| `baselines/` | 40 reviewed suppression baselines passed to `skillspector scan --baseline`; deployed to `~/dev/baselines/` by installer phase 1b |
 | `DEPRECATIONS.md` | The retirement/deprecation ledger — what was parked or deprecated and why (11 sections) |
 | `docs/plans/` | Dated evaluation/plan reports |
 | `plans/001-local-addon-sourcepaths.md` | **Closed P1 fix (DONE)** — see "Closed: plan 001" below |
@@ -64,7 +64,7 @@ exits non-zero when a bundle server is absent (it previously never failed).
 
 A session is only "done" when the numbers reconcile. Check all four:
 1. `bin/full-audit.ps1` → report the PASS/FAIL/WARN/ADVISORY line explicitly.
-2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README badge (312 on disk on this machine / 314 bundled).
+2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README badge (314 on disk on this machine / 314 bundled).
 3. `~/.agents/skills._disabled/` count vs README (3 folders on disk: upstream-disabled `caveman`,
    `unlazy`, and `build-mcp` parked 2026-11-20 as a Tier 2 exact duplicate of `mcp-builder`; the
    12 research-integrity forensics ports and the retired `crucible` snapshot that earlier releases

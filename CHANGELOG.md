@@ -35,14 +35,15 @@ All notable changes to the CubeCloud Skills Bundle.
   current source (mostly AE1 relative links, PE3 defensive prose, P2 comment stripping, RP1
   documented `npx` commands) and re-generated with `skillspector baseline --no-llm -o -`
   (v2.13.9). Added 3 new baselines (`ce-debug`, `context-engineering`,
-  `shipping-and-launch`); 39 baselines ship in total. The two remaining blocked rows stay
-  documented: `ce-setup`, `debug-openshell-cluster`.
+  `shipping-and-launch`); 39 baselines shipped, then `ce-setup` and `debug-openshell-cluster`
+  were re-baselined from the refreshed upstreams and installed too (40 baselines total; all 312
+  active manifest rows are now present on disk).
 - **MCP markitdown pin:** `setup/mcp.json.template`, `bin/full-audit.ps1` and
   `bin/mcp-smoke-test.ps1` now use `uvx --python 3.13 markitdown-mcp@latest`; Python 3.15 has
   no `onnxruntime` wheel, which made the markitdown MCP smoke test fail on this machine.
 - **Docs/counters:** README, AGENTS.md, SETUP_GUIDE.md and `.github/copilot-instructions.md`
-  reconciled to **314 bundled / 312 active / 312 on disk (310 active + 100x + unslop-text) /
-  23 CLIs / 66 mirrors / 39 baselines**; `check-bundle-integrity.ps1` passes (PASS 18, FAIL 0).
+  reconciled to **314 bundled / 312 active / 314 on disk (312 active + 100x + unslop-text) /
+  23 CLIs / 66 mirrors / 40 baselines**; `check-bundle-integrity.ps1` passes (PASS 18, FAIL 0).
 
 ## [1.9.22] - 2026-11-20
 

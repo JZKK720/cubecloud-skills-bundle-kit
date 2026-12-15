@@ -1,0 +1,70 @@
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:81660b5ea8f7256b8c8d4e7c79f33187db17bb7374365b14e75b00e4e34f752e
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:13acea27bde0564252b980c4ef5af8f0daccf566a46cfbe89b6d9d42aae27b30
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:459ac56f982fa02adbadd32d44ea2809d1cfa4298f1f0f871dfb4baca014732a
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:27923abe0cf6b67500b075c61c1167a7b47ec97254e6718e76e82f1b8c4072c5
+  rule_id: PE2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:baabd7dff1d8efae1cda6b988ec982cda5eab399463af74397009ed4a70e60b5
+  rule_id: PE2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:f1abd36187742e3cbd039092c3c61bd41b33f8e8f6ed80d15929ff4d98c70c90
+  rule_id: PE2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:a3f597f988c75d271232fea01af6a0e570e16e449d7a7654f1c0ac54cc457d5c
+  rule_id: PE2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:5fc01f891cd2fd16559bfe8acd8962c377dc7d670abbea0d33167757749b3ebd
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:8ad8fc4a9e23c5291dd3801f56540d3cc0aa9832afb8f6d0e473e7e6c72dfad7
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:49606de67a82a3229dd7493fff43ad201718c000a1658bc93860a637916a333b
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:76bf6f247e1efed8a475242b8777e69f60a60bbf88c591760e05d413a8b2bf01
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:d4122f45b4a3912e2f853997a7439504c250d43a597944d6e7c802dfd11dda9a
+  rule_id: RA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:8224da896af19af79ad94c2af873f8f6bb249ca8af0031e47d8fb730f2a92d6a
+  rule_id: RA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:53d2979109e1f9a19d44d1cae08206350e78f53a40e3284c4a60a573da7821b4
+  rule_id: RA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:be680fb7db874b1e59a72246ee6b927a65d65c21d06d30b3c0ccde5e458e2846
+  rule_id: RA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'
+- hash: sha256:41d103de5384d51d415a4d7b128a3b25a6e39cd0f0685c32296bc21efea9e76b
+  rule_id: RA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15: markdown-only troubleshooting guide; PE3 matches prose about gateway/registry credentials and auth headers; PE2/RA2 match documented systemctl/sudo and docker run examples for NVIDIA CDI and snap gateway; no executable scripts'

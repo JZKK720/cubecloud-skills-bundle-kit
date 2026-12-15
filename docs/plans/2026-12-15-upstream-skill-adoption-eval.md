@@ -58,7 +58,7 @@ The old `ibelick/ui-skills` repo no longer contains a `skills/` tree; its README
 - CLI surface 21 → **23** (`rust-anything`, `100x`); added to installer Phase 2, Phase 7
   quick audit, `bin/verify-state.ps1`, and `bin/verify-global-bundle.ps1`.
 - README / AGENTS.md / SETUP_GUIDE.md counters reconciled to 314 bundled / 312 active /
-  312 on disk / 23 CLIs / 66 mirrors. `check-bundle-integrity.ps1` passes.
+  314 on disk after the unblock / 23 CLIs / 66 mirrors. `check-bundle-integrity.ps1` passes.
 
 ## 3. Machine install and re-baselining (2026-12-15)
 
@@ -84,7 +84,7 @@ The two remaining active manifest rows stay gate-blocked on this machine: `ce-se
   `ibelick/skills` `extract-taste` and `session-reels`.
 - **Not adopted separately**: `vendor/unslop-text` (100x helper), TokenEconomizer plugin
   hooks/commands (installed through the agent's plugin marketplace, not the manifest).
-- **Machine-provisioned state**: 312 dirs in `~/.agents/skills/` (310 active manifest rows +
+- **Machine-provisioned state**: 314 dirs in `~/.agents/skills/` (312 active manifest rows +
   2 CLI-owned helpers `100x`/`unslop-text`), 2 parked (`caveman`, `build-mcp`), 66 fork mirrors,
   12 MCP servers configured, 23 CLIs on PATH; `markitdown` MCP template now pinned to
   `uvx --python 3.13 markitdown-mcp@latest` (Python 3.15 has no `onnxruntime` wheel).

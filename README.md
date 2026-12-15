@@ -1,6 +1,6 @@
 # 🧊 CubeCloud Skills Bundle
 
-> One-command setup for a full **VS Code Copilot Chat** agent-skills stack on Windows — 314 bundled skills (312 on disk), 23 CLIs, 12 MCP servers, and a 74-site design-system library, all security-gated.
+> One-command setup for a full **VS Code Copilot Chat** agent-skills stack on Windows — 314 bundled skills (314 on disk), 23 CLIs, 12 MCP servers, and a 74-site design-system library, all security-gated.
 
 [![Skills](https://img.shields.io/badge/skills-314%20bundled-2ea44f)](#what-you-get)
 [![CLIs](https://img.shields.io/badge/CLIs-23-blue)](#clis-installed)
@@ -22,7 +22,7 @@ VS Code Copilot Chat gets dramatically more powerful when you give it **skills**
 
 |                    | Count   | What                                                                                                                                                                                                                                                                                                                                                                                            |
 | ------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🧠 Skills on disk  | **312** | In `~/.agents/skills/`, so Copilot discovers them without configuration. **314** are bundle-installed from `skills-list.csv` (**312 active + 2 disabled**), of which **310 active rows are actually present** (2 rows — `ce-setup` and `debug-openshell-cluster` — are gate-blocked, see the blocked-skills table); the other **2** are CLI-owned helpers (`100x`, `unslop-text`) declared in [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt). 310 + 2 = 312, plus the 2 parked dirs. Covers superpowers methodology, ui-skills, agent-skills, ECC agent engineering, Azure patterns, design systems, code review, debugging, archify diagrams, jev typed-decision skills + the local laya decision model, the impeccable design-methodology series, the writing-quality / anti-AI-slop suite (humanizer, no-ai-slop, stop-slop, humanize, unslop, deslop), the mattpocock engineering/productivity series (grilling, grill-me, handoff, writing-for-agents, wizard, retro, domain-modeling, codebase-design), the NVIDIA OpenShell sandbox-security series (openshell-cli, generate-sandbox-policy, debug-inference — `debug-openshell-cluster` is gate-blocked), local FFmpeg video/audio editing (`ffmpeg-skill`, 42 tools), the Elephant & Goldfish spec-first workflow (`egm-lite`/`egm-draft`/`egm-resolve`/`egm-drift-report`), strategic SEO (`seo-plan`/`seo-competitor-pages`/`seo-hreflang`), and REA reverse-engineering (reverse-engineer-anything, installed under a reviewed suppression baseline — see `baselines/`) |
+| 🧠 Skills on disk  | **314** | In `~/.agents/skills/`, so Copilot discovers them without configuration. **314** are bundle-installed from `skills-list.csv` (**312 active + 2 disabled**), of which **312 active rows are actually present** (both previously blocked rows `ce-setup` and `debug-openshell-cluster` now install under reviewed baselines); the other **2** are CLI-owned helpers (`100x`, `unslop-text`) declared in [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt). 312 + 2 = 314, plus the 2 parked dirs. Covers superpowers methodology, ui-skills, agent-skills, ECC agent engineering, Azure patterns, design systems, code review, debugging, archify diagrams, jev typed-decision skills + the local laya decision model, the impeccable design-methodology series, the writing-quality / anti-AI-slop suite (humanizer, no-ai-slop, stop-slop, humanize, unslop, deslop), the mattpocock engineering/productivity series (grilling, grill-me, handoff, writing-for-agents, wizard, retro, domain-modeling, codebase-design), the NVIDIA OpenShell sandbox-security series (openshell-cli, generate-sandbox-policy, debug-inference — `debug-openshell-cluster` is gate-blocked), local FFmpeg video/audio editing (`ffmpeg-skill`, 42 tools), the Elephant & Goldfish spec-first workflow (`egm-lite`/`egm-draft`/`egm-resolve`/`egm-drift-report`), strategic SEO (`seo-plan`/`seo-competitor-pages`/`seo-hreflang`), and REA reverse-engineering (reverse-engineer-anything, installed under a reviewed suppression baseline — see `baselines/`) |
 | 🅿️ Parked skills   | **2**   | In `~/.agents/skills._disabled/` (SKILL.md → SKILL.md.disabled), so Copilot does not discover them: `caveman` (disabled upstream) and `build-mcp` (2026-11-20 Tier 2 duplicate at **0.970** vs `mcp-builder`) — both are manifest rows flagged `disabled`. Earlier releases also parked 12 research-integrity forensics skills and the retired `crucible` snapshot; those are not present on this install. Parked, not deleted — reversible by a directory move, see v1.9.10 |
 | 🔧 CLIs            | **23**  | On PATH: `skillspector`, `skills-ref`, `specify`, `agent-reach`, `graphify`, `markitdown`, `gbrain`, `scrapling`, `uipro`, `firecrawl`, `skillopt-eval`, `headroom`, `loop`, `watch-skill`, `wigolo`, `ocr`, `semantica`, `witr`, `git-wt` (worktrunk), `rea`, `rust-anything`, `100x`, `skillevaluator` (optional advisory — quality/harness/overlap checks; `skillspector` remains the only blocking gate) |
 | 🔌 MCP servers     | **12**  | All 12 verified on this machine: `bin/mcp-smoke-test.ps1` performs a real JSON-RPC handshake (`initialize` + `tools/list`) per server, not a `--help` probe. Configured in VS Code `mcp.json`: markitdown, skillspector, firecrawl, scrapling, gbrain, graphify, headroom, loop-engineering, watch-skill, wigolo, skillopt, rea |
@@ -144,14 +144,14 @@ threshold — no network egress, no provider key. Latest run: **4 pairs, 0 exact
 
 > **Why the "skills on disk" number differs from the bundle count.** The installer ends with
 > `(Get-ChildItem ~/.agents/skills -Directory).Count`, which counts *everything* in that
-> folder — on this provisioned checkout it contains the **310 installed active manifest rows**
+> folder — on this provisioned checkout it contains the **312 installed active manifest rows**
 > plus the **2 CLI-owned helpers** declared in
 > [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt) (`100x`, `unslop-text`), for
-> **312** directories. A standard VS Code install may additionally receive **27 extension-provided
+> **314** directories. A standard VS Code install may additionally receive **27 extension-provided
 > skills** for Azure/Entra/Foundry/GCP, declared in the README §"Azure & cloud"; the bundle
 > neither writes nor removes them.
-> Of the 312 active manifest rows, **310 are installed** and two never reached disk because the
-> gate blocked them (`ce-setup`, `debug-openshell-cluster`): on this checkout 310 + 2 = **312**.
+> All **312 active manifest rows are installed**; the two previously blocked rows (`ce-setup`,
+> `debug-openshell-cluster`) now install under regenerated reviewed baselines: 312 + 2 = **314**.
 > Dot-directories under `~/.agents/skills` are staging folders and are excluded by every audit.
 >
 > The **2 disabled** rows are a *different* set from the 312 active ones and are not installed:
@@ -163,7 +163,7 @@ A further **38 entries** are parked as comments **inside** `skills-list.csv` (no
 counted above) with a per-skill reason code — 10 gate-blocked, 5 curated-out or retired, and 20
 blocked for a second reason recorded inline. See the blocked-skills table.
 
-Two manifest rows blocked on this machine are documented in §"Blocked by SkillSpector" below,
+Two previously blocked manifest rows are documented in §"Blocked by SkillSpector" below,
 and the 2 installed skills that carry no manifest row are listed in
 §"Skills on disk that are not in the manifest".
 
@@ -324,8 +324,8 @@ Deliberately scoped to *strategy*: the bundle already carries `seo-aeo-audit` (o
 > under a reviewed baseline** (`baselines/brainstorming.baseline.yaml`). `idea-to-design` was kept —
 > they are different skills (one runs a design dialogue, the other refines a chosen direction).
 
-**Blocked on this machine (2026-11-02 install pass)** — rows that remain in the manifest because
-their upstreams still install cleanly elsewhere, documented rather than commented out:
+**Previously blocked on this machine (2026-11-02 install pass; both installed 2026-12-15 under
+regenerated reviewed baselines)** — rows kept in the manifest and now present on disk:
 
 | Skill | Verdict | Blocked by |
 | --- | --- | --- |
@@ -344,17 +344,17 @@ their upstreams still install cleanly elsewhere, documented rather than commente
 | `ad-creative`                   | coreyhaines31/marketingskills              | BLOCK                                                          |
 | `stow`                          | kunchenguid/firstmate                      | HIGH `E4` — context leakage                                   |
 
-**Blocked on this install (verified 2026-10-28, after the full upstream sync):** these two
-manifest rows are the only ones whose source resolves but which the gate refuses to install.
-They are counted in the 314 manifest rows but are **not** part of the 312 on disk.
+**Unblocked 2026-12-15:** both rows below were re-reviewed against the current upstream source
+and installed under regenerated `baselines/<name>.baseline.yaml` files (all 312 active manifest
+rows are now part of the 314 on-disk count).
 
 | Skill | Source | Blocking findings |
 | --- | --- | --- |
 | `ce-setup` | EveryInc/compound-engineering-plugin | HIGH `PE3` credential access (`scripts/check-health:397`) + HIGH `E2` env harvesting (`scripts/check-health:866`, `scripts/packs-resolve.py:271`). Has a baseline, but it only covers 3 of the findings; the executable scripts introduce new ones. |
 | `debug-openshell-cluster` | NVIDIA/OpenShell | HIGH `PE3` credential access ×2 + HIGH `MP3` memory manipulation |
 
-Each needs an operator to review the cited code and write a `baselines/<name>.baseline.yaml`
-before it can be tracked as installed. Until then the gate is doing its job.
+Both have regenerated baselines (`ce-setup.baseline.yaml`, `debug-openshell-cluster.baseline.yaml`)
+covering the reviewed findings; future upstream bytes that change a finding will re-block them.
 
 **Unblocked 2026-10-28 — `reverse-engineer-anything`.** It was previously listed above. On
 review, every one of its 37 findings was a scanner false positive on prose: `AE1` is
@@ -570,7 +570,7 @@ A skill that the gate blocks on a rule you have deliberately accepted is install
 **explicit baseline** rather than a blanket exception. `setup/install-skill.ps1` resolves one in
 this order: `-BaselinePath` → `<repoRoot>\baselines\<name>.baseline.yaml` →
 `~/dev/baselines/<name>.baseline.yaml` → `$env:SKILL_BASELINES_DIR\<name>.baseline.yaml`, and the
-scan-log row records `baseline:<file>|none` for traceability. **39 baselines** ship in
+scan-log row records `baseline:<file>|none` for traceability. **40 baselines** ship in
 [`baselines/`](baselines) and are deployed to `~/dev/baselines/` by installer phase 1b.
 Verified end-to-end: `diagram-design` exits 1 without its baseline and 0 with it.
 
@@ -622,7 +622,7 @@ cubecloud-skills-bundle-kit/          # git clone target — run installers from
 │   └── make-release.ps1              # stamp CHANGELOG once + guarded tag/publish
 ├── upstream/                         # 62 vendored sources for local/* manifest rows + governance docs
 │   └── SCAN_LOG.md                   # SkillSpector verdict history
-├── baselines/                        # 39 reviewed suppression baselines (skillspector --baseline)
+├── baselines/                        # 40 reviewed suppression baselines (skillspector --baseline)
 ├── docs/plans/                       # dated evaluation, adoption and deprecation reports
 ├── plans/                            # numbered fix plans (001 = local/* source-path, closed)
 ├── DEPRECATIONS.md                   # the retirement/deprecation ledger (11 sections)
@@ -766,8 +766,9 @@ levels). The method is `system_one()` — not `ask()`.
   `session-reels` (CRITICAL) from `ibelick/skills`. **Skipped:** `anomalyco/rune` and
   `baidu/Unlimited-SVG` (no `SKILL.md`).
 - **CLIs 21 → 23:** `rust-anything` and `100x`. Manifest **314** (312 active + 2 disabled);
-  on-disk **312** on this machine (310 active + `100x` + `unslop-text`); fork mirrors **66**;
-  suppression baselines **39** (15 re-baselined for the v2.13.9 scanner/upstream content).
+  on-disk **314** on this machine (312 active + `100x` + `unslop-text`); fork mirrors **66**;
+  suppression baselines **40** (15 re-baselined for the v2.13.9 scanner/upstream content; `ce-setup`
+  and `debug-openshell-cluster` re-baselined and installed).
 - **MCP markitdown fix:** `uvx --python 3.13 markitdown-mcp@latest` (Python 3.15 has no
   `onnxruntime` wheel); `mcp-smoke-test` PASS 12 / FAIL 0.
 - Full evidence: `docs/plans/2026-12-15-upstream-skill-adoption-eval.md`.
