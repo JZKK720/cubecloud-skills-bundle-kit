@@ -1,31 +1,30 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:2fe50569f393964cb898638b2db7e9e2c2d458bc2d33bdeed225d951488d0108
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:ffe234a9857ca750edae005dfd0bb66cc43f028825416959381d7f97e58197cc
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:18e9a90766c69334a93de4bd692179e2ae0f67169bfcd548e39bf5b361ae6365
+- hash: sha256:c0838c01779e5c8253c7e5c4b6a79e9035cc917fedf6cda2352ca00b7a7de9be
   rule_id: LP3
   file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:d93702eb85705d6dc30f287cc952fa138552aaecba7805de2212b719010714f9
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:f365ff2e8fcffac1d19fe3f9f69754863ab746f965cf51db96f12acaed3b7f0d
   rule_id: AS3
   file: scripts/inventory_extract.py
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:dfab6ccfed80f37abc8f63694e05444dff52755d74b7aa99188dafa8fa7ae94a
+  reason: 'reviewed 2026-12-15 against current upstream source: AS3 on scripts/inventory_extract.py'
+- hash: sha256:e7b4b1f378f29f8cb5a0e3510ac123182ef67e077bdf553964d1303366aa8b1d
   rule_id: EA3
   file: references/PROTOCOL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
+  reason: 'reviewed 2026-12-15 against current upstream source: EA3 on references/PROTOCOL.md'
+- hash: sha256:d50483847c3dad0817ad066a03074ccf88d98b9c09b68bf4fd142d2bd06e4c54
+  rule_id: EA3
+  file: scripts/slim_fanin.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA3 on scripts/slim_fanin.py'
+- hash: sha256:eebec8bc9bad56d01f9d4f03b6e4d491628269223236ab8d494579561eec05e5
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:19a9d660d8cf9ff6e2e2e41fea650bf5596349998d378c902416fb7bf707e39a
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'

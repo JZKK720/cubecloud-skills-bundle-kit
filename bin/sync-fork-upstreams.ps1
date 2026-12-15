@@ -113,6 +113,24 @@ $upstreamMap = @{
     # sync run reported "SKIP reverse-skill (no upstream mapping)" and the mirror was
     # never fast-forwarded. Mapping it makes the mirror track upstream like the rest.
     "reverse-skill"               = "zhaoxuya520/reverse-skill"
+    # Added 2026-12-15: new upstreams from the refresh and eight-repo adoption evaluation.
+    "100x-engineer-skill"         = "DeadInternetStudios/100x-engineer-skill"
+    "andrej-karpathy-skills"      = "JZKK720/andrej-karpathy-skills"
+    "hyperframes"                 = "heygen-com/hyperframes"
+    "i-have-adhd"                 = "ayghri/i-have-adhd"
+    "ibelick-skills"              = "ibelick/skills"
+    "icm-architect"               = "RinDig/icm-architect"
+    "leanrea"                     = "aicodeking/leanrea"
+    "loopy"                       = "Forward-Future/loopy"
+    "mattpocock-skills"           = "mattpocock/skills"
+    "OpenShell"                   = "NVIDIA/OpenShell"
+    "rea"                         = "morluto/rea"
+    "rust-anything"               = "erkamyaman/rust-anything"
+    "self-learning-skills"        = "kulaxyz/self-learning-skills"
+    "skill-deslop"                = "stephenturner/skill-deslop"
+    "stop-slop"                   = "hardikpandya/stop-slop"
+    "TokenEconomizer"             = "microsoft/TokenEconomizer"
+    "unslop"                      = "asavvin-pixel/unslop"
 }   # `jev-skill` added 2026-09-21: 6 typed-decision
     # ("Jev") skills. Five install direct from upstream; the general `jev` router is a
     # `local/jev` prose-only port here (SkillSpector HARD-BLOCKed upstream on HIGH E2 at

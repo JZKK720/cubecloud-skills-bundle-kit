@@ -148,17 +148,29 @@ addyosmani/agent-skills|shipping-and-launch|skills/shipping-and-launch|
 addyosmani/agent-skills|source-driven-development|skills/source-driven-development|
 addyosmani/agent-skills|spec-driven-development|skills/spec-driven-development|
 addyosmani/agent-skills|using-agent-skills|skills/using-agent-skills|
-# --- ui-skills (ibelick/ui-skills): 7 UI improvement skills ---
-# All pass SkillSpector (LOW/SAFE). Includes create-design-md (not in README's
-# original 6, but it's in the repo and passes scan).
-# Fork mirror: ~/dev/forks/JZKK720/ui-skills/
-ibelick/ui-skills|baseline-ui|skills/baseline-ui|
-ibelick/ui-skills|create-design-md|skills/create-design-md|
-ibelick/ui-skills|fixing-accessibility|skills/fixing-accessibility|
-ibelick/ui-skills|fixing-metadata|skills/fixing-metadata|
-ibelick/ui-skills|fixing-motion-performance|skills/fixing-motion-performance|
-ibelick/ui-skills|improve-ui|skills/improve-ui|
-ibelick/ui-skills|ui-skills-root|skills/ui-skills-root|
+# --- ui-skills (ibelick/skills; moved out of ibelick/ui-skills): 13 UI skills ---
+# All pass SkillSpector (LOW/SAFE except refine-taste CAUTION 14/100, exit 0).
+# Upstream moved the skills to ibelick/skills; the old ibelick/ui-skills repo is the
+# website/registry and no longer contains a skills/ tree. Fork mirror: ibelick-skills.
+ibelick/skills|baseline-ui|skills/baseline-ui|
+ibelick/skills|create-design-md|skills/create-design-md|
+ibelick/skills|fixing-accessibility|skills/fixing-accessibility|
+ibelick/skills|fixing-metadata|skills/fixing-metadata|
+ibelick/skills|fixing-motion-performance|skills/fixing-motion-performance|
+ibelick/skills|improve-ui|skills/improve-ui|
+ibelick/skills|ui-skills-root|skills/ui-skills-root|
+ibelick/skills|component-canvas|skills/component-canvas|
+ibelick/skills|create-canvas|skills/create-canvas|
+ibelick/skills|device-frames|skills/device-frames|
+ibelick/skills|filming-software|skills/filming-software|
+ibelick/skills|photographing-software|skills/photographing-software|
+ibelick/skills|refine-taste|skills/refine-taste|
+# PARKED (2026-12-15): SkillSpector exit 1 do_not_install.
+# extract-taste HIGH AE1/P2/PE3 (canvas/index.html hidden block, measure.mjs Chrome flags);
+# session-reels CRITICAL AE1/PE3 (redact.ts/test fixtures + unreviewed references).
+# Both remain in ibelick/skills for provenance; no reviewed baseline is committed yet.
+# ibelick/skills|extract-taste|skills/extract-taste|
+# ibelick/skills|session-reels|skills/session-reels|
 # --- ECC skills (evan-ai/ECC): 35 universal skills from agent harness OS ---
 # All pass SkillSpector (LOW/SAFE). Curated from 278 ECC skills — framework-specific,
 # ECC-internal, and domain-niche skills excluded. Fork mirror: ~/dev/forks/JZKK720/ECC/
@@ -1077,5 +1089,55 @@ local/egm-drift-report|egm-drift-report||upstream/egm-drift-report
 local/seo-plan|seo-plan||upstream/seo-plan
 local/seo-competitor-pages|seo-competitor-pages||upstream/seo-competitor-pages
 local/seo-hreflang|seo-hreflang||upstream/seo-hreflang
+
+# =============================================================================
+# v1.9.23 additions (2026-12-15): eight requested repositories evaluated.
+# Gate evidence and reject/park reasons: docs/plans/2026-12-15-upstream-skill-adoption-eval.md
+# =============================================================================
+
+# --- rust-anything (erkamyaman/rust-anything, MIT) — Rust migration from any language ---
+# Gate: exit 0, 10/100 LOW (2 MEDIUM RP1 unpinned npx jest in docs). CLI: npm rust-anything.
+erkamyaman/rust-anything|rust-anything|skills/rust-anything|
+
+# --- leanrea (aicodeking/leanrea, MIT) — plain-CLI reverse engineering, no MCP ---
+# Gate: exit 0, 42/100 MEDIUM CAUTION (7 findings, no HIGH block). Complementary to rea.
+aicodeking/leanrea|leanrea|leanrea|
+
+# --- icm-architect (RinDig/icm-architect, MIT) — folder-structure agent architecture ---
+# Gate: exit 0, 14/100 LOW CAUTION (2 MEDIUM: LP3 tool scope, EA2 autonomous). Python 3 stdlib scripts.
+RinDig/icm-architect|icm-architect|.|
+
+# --- 100x-engineer-skill (DeadInternetStudios/100x-engineer-skill, MIT) ---
+# Root `100x` skill is SkillSpector exit 1 CRITICAL (18 findings: AS1/EA5/PE3/RA1); parked.
+# The 12 mode skills each gate exit 0 (0-7/100 LOW) and validate with skills-ref.
+# Requires the `100x` CLI on PATH (npm github:DeadInternetStudios/100x-engineer-skill) + Node 22.
+DeadInternetStudios/100x-engineer-skill|100x-adhd|skills/100x-adhd|
+DeadInternetStudios/100x-engineer-skill|100x-bakeoff|skills/100x-bakeoff|
+DeadInternetStudios/100x-engineer-skill|100x-continue|skills/100x-continue|
+DeadInternetStudios/100x-engineer-skill|100x-grind|skills/100x-grind|
+DeadInternetStudios/100x-engineer-skill|100x-judge|skills/100x-judge|
+DeadInternetStudios/100x-engineer-skill|100x-mockup|skills/100x-mockup|
+DeadInternetStudios/100x-engineer-skill|100x-overnight|skills/100x-overnight|
+DeadInternetStudios/100x-engineer-skill|100x-report|skills/100x-report|
+DeadInternetStudios/100x-engineer-skill|100x-setup|skills/100x-setup|
+DeadInternetStudios/100x-engineer-skill|100x-solo|skills/100x-solo|
+DeadInternetStudios/100x-engineer-skill|100x-status|skills/100x-status|
+DeadInternetStudios/100x-engineer-skill|100x-wrapup|skills/100x-wrapup|
+# Standalone companion skill: gate exit 0, 0/100 LOW; MIT, no runtime dependency.
+DeadInternetStudios/100x-engineer-skill|prove-it|standalone/prove-it|
+# PARKED (2026-12-15): CRITICAL do_not_install (AS1/EA5/PE3/RA1 across references/).
+# DeadInternetStudios/100x-engineer-skill|100x|skills/100x|
+
+# --- TokenEconomizer (microsoft/TokenEconomizer, MIT) — agent cost-control plugin skills ---
+# Five codex-host command skills gate exit 0 (0-7/100 LOW), validate with skills-ref.
+# They expect the TokenEconomizer plugin hooks to have initialized ~/.tokeneconomizer/bin/te.json.
+microsoft/TokenEconomizer|config|plugin/codex-skills/config|
+microsoft/TokenEconomizer|microskills|plugin/codex-skills/microskills|
+microsoft/TokenEconomizer|repos|plugin/codex-skills/repos|
+microsoft/TokenEconomizer|status|plugin/codex-skills/status|
+microsoft/TokenEconomizer|toolprune|plugin/codex-skills/toolprune|
+
+# --- Skipped: anomalyco/rune (native UI framework, no SKILL.md), baidu/Unlimited-SVG
+# (inference scripts + assets, no SKILL.md). Evaluated 2026-12-15; see the adoption eval doc.
 
 

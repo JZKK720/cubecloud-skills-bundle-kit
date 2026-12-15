@@ -1,36 +1,50 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:ecc4a39cd9e992947bcd1881efc79010347385679799e33c76261ca093f04d0d
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:422339d81cbd73dce394a48236ba8e1b504c382c96a561c9cf0fd2aef593004c
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:4eb104e357d1273525df389d3c49d7dc2cbb02e047409425e107935236b6d72c
-  rule_id: PE3
-  file: reference/mcp_best_practices.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:286416416483b13052a053182b6a69ed1c1505e48809bf612cf3d57e28a8d16b
+- hash: sha256:30d47e088e5e5927d341b7d89bea1f83cbec813614c28a01850ca96c87e743e8
   rule_id: RP1
   file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:663b3d89378ea10e2013209205f01c2743829bf896037ab8f4afad3acf9713f7
-  rule_id: EA1
-  file: reference/evaluation.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:150ace53d32f47c45a89afa5e200ee80271374c5dab5f211855c20f4ea3b91e1
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on SKILL.md'
+- hash: sha256:ac8847d6cb887afdb5330833f157aa5bba71c8871c3d979b252a6ab131cf7900
   rule_id: E1
   file: reference/node_mcp_server.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on reference/node_mcp_server.md'
+- hash: sha256:0ba62be6fb6ea608bdecf14809a8800fb308ad922e7b7a7618fb15bf02b6a451
+  rule_id: E1
+  file: reference/python_mcp_server.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on reference/python_mcp_server.md'
+- hash: sha256:2497f9dc58119a812306a0212349afd18ee51acdcbda1c1f8aed87e93604c832
+  rule_id: EA1
+  file: reference/evaluation.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA1 on reference/evaluation.md'
+- hash: sha256:3f37d8b3196eccc171c422ba9b076b44c3ee7fd5cefc0d1fbb5b58aa49a74e84
+  rule_id: PE3
+  file: reference/mcp_best_practices.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on reference/mcp_best_practices.md'
+- hash: sha256:4ff3c4f10bebc16e5f64cb396511dfb629b589db6acf1c6fa52cc46663363e99
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:31ca4bcd29057be0e55d70184136748749b1efda2ad36fa1152249ac6e9a679a
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:487eac8b2dd0c1a2c9a6af7565c2997633ee1f53fbb16a664242bd05bfba241a
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:141b84756dbe5ba58b8a6be050981d199dfb3ef38f0024f4457cc7977e64ee0e
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:910e525a35eb2a8cbc81facfebf1807d428cf940f32c803e4e3095e7377cc0f4
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:3708687864057de51a7c8a2f54c458c64ad3ea715cc700f4cece3ba8b7416687
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'

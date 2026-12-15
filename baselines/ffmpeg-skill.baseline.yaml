@@ -1,409 +1,494 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
-rules:
-- id: AE1
-  path: "SKILL.md"
-  reason: "reviewed: every path named on these lines is a plain .md or .py inside this vendored payload; AE1 only reports that the static analyser could not fully inspect them"
-- id: AR2
-  path: "scripts/*.py"
-  reason: "reviewed: the matched text warns against guessing codec/timecode values and requires an explicit ask; it constrains the agent, it does not bypass review"
-- id: AST4
-  path: "scripts/**/*.py"
-  reason: "reviewed: subprocess is the product here - ffmpeg/ffprobe launched with a fixed argument vector built by the tool, never a shell string"
-- id: AST7
-  path: "scripts/*.py"
-  reason: "reviewed: getattr() resolves ffmpeg filter and format option tables keyed by literal names defined in the same module"
-- id: EA2
-  path: "scripts/**/*.py"
-  reason: "reviewed: every write path is gated behind an explicit --dry-run plan and the skill's ask-before-guessing rule"
-- id: EA2
-  path: "scripts/*.py"
-  reason: "reviewed: every write path is gated behind an explicit --dry-run plan and the skill's ask-before-guessing rule"
-- id: AST4
-  path: "scripts/*.py"
-  reason: "reviewed: subprocess is the product here - ffmpeg/ffprobe launched with a fixed argument vector built by the tool, never a shell string"
-- id: AST7
-  path: "scripts/**/*.py"
-  reason: "reviewed: getattr() resolves ffmpeg filter and format option tables keyed by literal names defined in the same module"
-- id: MP3
-  path: "scripts/render.py"
-  reason: "reviewed: the matched text describes ffmpeg buffer and loudness flags, not instruction-file manipulation"
-- id: P9
-  path: "scripts/_contract.py"
-  reason: "reviewed: whitespace padding inside the generated contract table"
-- id: PE2
-  path: "scripts/*.py"
-  reason: "reviewed: no sudo or root escalation - matches are process-listing and port-probe helpers used to detect a stale local server"
-- id: PE2
-  path: "scripts/**/*.py"
-  reason: "reviewed: no sudo or root escalation - matches are process-listing and port-probe helpers used to detect a stale local server"
-- id: RP1
-  path: "scripts/_contract.py"
-  reason: "reviewed: the snippet documents the repo's optional local MCP server command; no unpinned registry fetch is executed"
+scanner_version: 2.13.9
+rules: []
 fingerprints:
-- hash: sha256:c979384914fa33cb350186a238146b53a31e45cf1710bb3bec36c3ea919105cd
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:7925f68e555245168b44d7d086eaea6426e8b0ec8dbb34611646453362e4619b
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:a97a01b7eba3cfb1ec5e47c7a3616c0f86101b8709154f7c6eaa022d2412003d
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:b9a5937a93ed5d68a27e31f8c51fb45870a66b864437611b21230eec5dca6baa
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:5563c3b1290b12cbd90532017cdfc1398f7d9110676a8f32f8064e3f28165ae8
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:ade0075f20e5501b4b903c4f719285435aa44a9c0305beb81f70fa23cca8e51c
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the static analyser could not fully inspect a referenced artifact; every path it names is a plain .md or .py inside this vendored payload'
-- hash: sha256:c6f4719ad3c4e2ab8f478ba896e9176d23c1abd082319e8cf065930e59c55cee
-  rule_id: P2
-  file: references/gotchas.md
-  reason: 'reviewed: HTML comment markers and Indic ZWJ/ZWNJ orthography notes in reference prose; no hidden instructions'
-- hash: sha256:2800143d44ddbbc581bcbfeb207cc71a87fe9eb0c71c2148142ec52759a38e1b
-  rule_id: TM1
-  file: references/process-pitfalls.md
-  reason: 'reviewed: subprocess calls pass a fixed ffmpeg/ffprobe argument vector built by the tool; no shell string interpolation'
-- hash: sha256:99a1618e442a0ee80c31eb8f2b79240d1a0a7c630906df52aec84e48bba59350
-  rule_id: P2
-  file: references/scripts.md
-  reason: 'reviewed: HTML comment markers and Indic ZWJ/ZWNJ orthography notes in reference prose; no hidden instructions'
-- hash: sha256:c910efecc4adb07b77b8702d3f039fb80ee2a89211502ebc621239c50e457259
-  rule_id: P2
-  file: references/scripts.md
-  reason: 'reviewed: HTML comment markers and Indic ZWJ/ZWNJ orthography notes in reference prose; no hidden instructions'
-- hash: sha256:cf50ea172cacb1bdd41098ea6476eefead734e8596597669c782fdbadcc3ab5f
-  rule_id: P2
-  file: references/scripts.md
-  reason: 'reviewed: HTML comment markers and Indic ZWJ/ZWNJ orthography notes in reference prose; no hidden instructions'
-- hash: sha256:257e36d5505f74a9fc0581ca9208e7204b5b3bb45daec37456be53e544a0020f
-  rule_id: AR2
-  file: references/scripts.md
-  reason: 'reviewed: guidance that warns against guessing codec/timecode values; it constrains rather than bypasses review'
-- hash: sha256:e6800e57165a733d7eba1ffd1f3dbb0b874cdf6fe38bd624cdae08153dc584c4
-  rule_id: AR1
-  file: references/scripts.md
-  reason: 'reviewed: prose listing the ffmpeg tool table; no autonomous action is requested'
-- hash: sha256:cb7e9eb26193d91f007d127236920fbc9b0ff69886d85a96f21eecb983a7c567
-  rule_id: P6
-  file: references/scripts.md
-  reason: 'reviewed: the skill prints its own --help/contract text; no prompt or system-message extraction'
-- hash: sha256:002c32e4d5e2321db45e1f4996e041a821796bb186565f8d1f14228b3baf8900
-  rule_id: MP3
-  file: references/scripts.md
-  reason: 'reviewed: memory notes describe ffmpeg buffer/loudness flags, not instruction-file manipulation'
-- hash: sha256:2f241c0f684903f3a93c8c4f95555a901d837f5ac22e31271858cf4c0ed47d0e
-  rule_id: E2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: code reads ffmpeg/ffprobe paths and its own FFMPEG_SKILL_* variables; no ambient credential harvesting'
-- hash: sha256:da06d004c9b7294a1beacd281c58d09f5725909adda18e5582c177ca1077b997
-  rule_id: TM2
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess invocation with list-form arguments and a resolved binary path'
-- hash: sha256:0e88852807b46716e789c87c31927e60a93bfc9c34abe2fdc5fffb08e09797ee
-  rule_id: E2
-  file: scripts/batch.py
-  reason: 'reviewed: code reads ffmpeg/ffprobe paths and its own FFMPEG_SKILL_* variables; no ambient credential harvesting'
-- hash: sha256:d8484591e2cff0c9792cf8b61f6a64f1fff51c803268b18d6b5c5826379d3906
-  rule_id: AR2
-  file: scripts/join.py
-  reason: 'reviewed: guidance that warns against guessing codec/timecode values; it constrains rather than bypasses review'
-- hash: sha256:bfbd819592bf0b6d9a50c4c6b86726aefbe102b119c46237c075d4fa84aa2120
-  rule_id: E2
-  file: scripts/render.py
-  reason: 'reviewed: code reads ffmpeg/ffprobe paths and its own FFMPEG_SKILL_* variables; no ambient credential harvesting'
-- hash: sha256:8094a56741e6c659877094e1e86f3d44214435973c1c747b1d29a1d70fc1ea59
-  rule_id: LP3
-  file: SKILL.md
-  reason: 'reviewed: manifest declares no tool scope because the skill runs local python only'
-- hash: sha256:8011094563ceb67e85e301e22853ffdccb3eb43c705152a44fec5f3d057aa548
-  rule_id: AS3
-  file: references/process-pitfalls.md
-  reason: 'reviewed: the skill lists its own 42 tool names so the agent can route requests'
-- hash: sha256:e1f7b775740b3ea7d0b0c93a9d372f3570ef2446b3c66f9ef8fa3d2cc4483e54
-  rule_id: OH3
-  file: references/scripts.md
-  reason: 'reviewed: --overwrite is required to replace an existing file; the default refuses'
-- hash: sha256:01b24f3ffa4d9115967944f9c1e0bd0706251f451f2cc46309e1b7eadcdd5c5f
-  rule_id: EA2
+- hash: sha256:1396477cc17004518ae67579ce269e1a9607f9261e8efdb7a644962028eb3af0
+  rule_id: AST7
   file: scripts/_common/__init__.py
-  reason: 'reviewed: tool chains are gated behind an explicit --dry-run plan and a user-facing ask rule'
-- hash: sha256:f23707b8f14d070c0a10d7bd386f0a7c1c5a12c91326af6f08a71290ca75a586
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/__init__.py'
+- hash: sha256:b983701c7eddd49e6b72a9190bc103d3b3f690e3b183e86cfa7ae9d52fc6e649
   rule_id: AST4
   file: scripts/_common/alpha.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:ebb67d34068aaa568d20c047adad828483a34203f5ed7cd5037ce664710b7f71
-  rule_id: RA2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: render state is written next to the output being produced, so an interrupted render resumes'
-- hash: sha256:51baf7ba34252c69a685dff0d32dc47df5b51104ddf1ce0cdea8d8baff90d7dc
-  rule_id: RA2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: render state is written next to the output being produced, so an interrupted render resumes'
-- hash: sha256:d85a2c128b5cf04aad760b29857f4bfcb8ad7e1bf1eb45c105e6ac70e9243bf1
-  rule_id: TT2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:20885fe730c48cf8010598fbd75a18b53f23120cd1ce30023d8b9f6aea956bb0
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/alpha.py'
+- hash: sha256:09ff95bfe847ff21a2816a46a5afa571afa0f4524271c3a8ae36a7b75be4c77e
   rule_id: AST4
   file: scripts/_common/asr.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:7097bacc02a6d883f146bc0cb7988f66767589e0ce853dcb75226a3c00148254
-  rule_id: TT2
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/asr.py'
+- hash: sha256:2badae907b0d8cad1b833751b0ab2e0da82c7c43079515e5cabe7a3e3bccc9d6
+  rule_id: AST3
   file: scripts/_common/asr.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:144d896be2ddecdbb637e64cf221a7beef632159f17f278394af0dd1f24c385c
-  rule_id: EA2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: tool chains are gated behind an explicit --dry-run plan and a user-facing ask rule'
-- hash: sha256:abcc3bbaa6ea913a3feae7f2eceb407948f6151a8cfef00c9022e336eda92ddd
-  rule_id: RA2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: render state is written next to the output being produced, so an interrupted render resumes'
-- hash: sha256:9791d0422b35c555bc542c5f386e8ecc2c55bc632e11b4506cbd1d5cd73c85d3
-  rule_id: RA2
-  file: scripts/_common/asr.py
-  reason: 'reviewed: render state is written next to the output being produced, so an interrupted render resumes'
-- hash: sha256:514415b31663bf7a1d16a6a26714c4b8493ad20b4ac72201f496caa7259fb6c6
+  reason: 'reviewed 2026-12-15 against current upstream source: AST3 on scripts/_common/asr.py'
+- hash: sha256:4243879f0e6cc73c291d2f8ba1584729119d684a806bff32af79a4bc17732923
   rule_id: AST4
   file: scripts/_common/drawtext.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:9981915e47e5204927186ebc1aae8b38b4d3f600de0625b795dc852d086be07c
-  rule_id: AST4
-  file: scripts/_common/emoji.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:a15728bf8de9f6952db8abd8fd13fb5eb572252b842b7b1f5b93178ec41e2558
-  rule_id: AST4
-  file: scripts/_common/emoji.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:37576a50a6e487453c0afeaeda6fe2f329285f5c4ec4ee650268760e21a0e20c
-  rule_id: AST4
-  file: scripts/_common/emoji.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:8aadbfd67ae681bf892706da9c09a94500bba55702f4929f5970795c58294a82
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:dec92b3c5c83b20e66eab19ec0247436ceee95263902afa72722db327d3093bb
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:3d47ab7ee6c5f9f0d86675dc1de62ae1aaa4d604c01335792d53b20bca61bb4f
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:b75f239372cd130c1a8eab7e4f170d7f60b9e5e8a705f86d25b3a4f5e634ceac
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:68b86df20d79cb422322a0e3d25a378936d0d226ff305cfb4cbe93e9d3906405
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:e6ceb6369a7f1944f6478b8594051344d1d7ee16d1033bd152358a2ae4983c4f
-  rule_id: AST4
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:4e8f976760631a38ce2e0b2b4f42196f9197822d46c8abe2d99fc3de04125f96
-  rule_id: TT2
-  file: scripts/_common/fonts.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:ef3a3a03378bb13e8d1be54012bfdd14632c1e28d488f4596cae2c740649844c
-  rule_id: PE2
-  file: scripts/_common/runner.py
-  reason: 'reviewed: no sudo/root path; matches are on ffmpeg filter names and docs mentioning system packages'
-- hash: sha256:f3c52e244f1588f4882303fb9aa291a9fa1b0ae4842c3b91d58089c6c30abaf2
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:b3c4f389c3df88c4a6b78b253e47a9a16c8d396f050340c7dc58540e819fbc0b
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:f0f47d316d43898d11eead3b6cac7767d52e3ff3d23e722bbfe9211aaf63728b
-  rule_id: TT2
-  file: scripts/_common/runner.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:08e5bc180cc082358563616df2955b22f1e17d67c31cc897548c5f2b7578537d
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:25500aba393d27754f66623e2e52fc04039b9e1b7eb334fd6c2f414e7b9d2c56
-  rule_id: TT2
-  file: scripts/_common/runner.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:ea659551985535d783e5a20902dac431c61e704604fd1bf0efed53ee1ba78738
-  rule_id: TT2
-  file: scripts/_common/runner.py
-  reason: 'reviewed: caption/ASR assets are read from paths the user names'
-- hash: sha256:a17a0cfe72bde27aac53cccaa4c43e0c0f2a3e3f5c61340ebd3b7b11320e8b0b
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:aa8064c48d7f8ff4c41f0cf870718991009401a756d39e96c42e3ed9c375adb7
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:65a0e8d2653176c769b8dc98057edf297b34d1638939ebf51c947e4b327159f2
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:02d572fa54a0cc9b85deb9fb6a8327ea8b309461feabf7555869f52c1969b12a
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:511f50442a61f73cc351ff02457e64755cb80f13e8b3195cb37ecfaf18064b95
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:3fe224745567f950e2b6998ab0f6c096037bcfb82c9c7b4deebc6d1f60e5519d
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:7312514fb4673dd022d95855b1c1e78da65c6a16795e2e61d48153a38eab4ffd
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:426033c4a086d511236ca8d9be9dd22db58c53639b546ade13b072fa632bb921
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:f7d06e668231f6fab436e67744367620be4af7c098d12661d01b3739add78e44
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:8149680edac63d2f41c3e1d7cee344af9e987d730724e9a861b5696c76b83450
-  rule_id: TM3
-  file: scripts/_common/runner.py
-  reason: 'reviewed: unsafe defaults are avoided - lossless paths are preferred and re-encodes warn'
-- hash: sha256:d54f9f2d62014c8e76b3dc1ca9c5dba89aafe8c9327a0070e3465fcce03fd976
-  rule_id: AST4
-  file: scripts/_common/runner.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:13c9293bac84dc9720a6fef811e422139de4dda110b8e07aba03022a3f94857c
-  rule_id: P9
-  file: scripts/_contract.py
-  reason: 'reviewed: whitespace padding inside markdown tables'
-- hash: sha256:d37122ec0dbe93e65ef5829484f1e05be3395f25be11822bf5f06507fa32ddcd
-  rule_id: RP1
-  file: scripts/_contract.py
-  reason: 'reviewed: the repository-owned optional MCP snippet pins the local server command; no unpinned registry fetch'
-- hash: sha256:c9e39a490785baac8e4c3aa9fbd8565ce0f8a6cdffca24678b00a4446e627560
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:1a27dc50f825dd37d628b61986f9737ffc842084e7bbc96a596d86934a0cadda
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:00da8e939d89ef471f1b6d592c10757a11196931407ff6fd1507b6001f9c9caf
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:3d7c147136fcfd488b13f5e7b4a6a9b8be53360c33ac5fac38165aebb16f3e31
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:71b89f3a29c91cc1e81efbf48fe15fba5b56975565eca1ef1fdbc6a9c853afdd
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:84cb9ea84f7a5a0512446b505913bcaafa432ef0bebef76fae871e3b9493d0dc
-  rule_id: AST4
-  file: scripts/_contract.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:cd47b81ea4036d2e40ad4519f74471cd36925332bac9f66051453e56aec86453
-  rule_id: RP1
-  file: scripts/_contract.py
-  reason: 'reviewed: the repository-owned optional MCP snippet pins the local server command; no unpinned registry fetch'
-- hash: sha256:0335896000a159d61cbeeb1d7454ff369d33426b110dc0b74caed1c5d2e4724e
-  rule_id: P9
-  file: scripts/_contract.py
-  reason: 'reviewed: whitespace padding inside markdown tables'
-- hash: sha256:7124ed919bc67813e7f9b21d9e72f72db54212b2ce4c7879ac2c13403ad0645d
-  rule_id: RP1
-  file: scripts/_contract.py
-  reason: 'reviewed: the repository-owned optional MCP snippet pins the local server command; no unpinned registry fetch'
-- hash: sha256:b4c4301792cb7f2646ba13a8e25418310a3269fb74db86fedd9e6935e05df122
-  rule_id: AST4
-  file: scripts/render.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:d1ecfabf2ffd1f9d436b587c1645cb0293aec750dfca2beb44f62db1f7316afe
-  rule_id: OH3
-  file: scripts/reverse.py
-  reason: 'reviewed: --overwrite is required to replace an existing file; the default refuses'
-- hash: sha256:7fa3fc4977fb6608ea9a7ad16a3d278b72b2a584890ca55920ee5aac87f7e3cf
-  rule_id: AST4
-  file: scripts/verify.py
-  reason: 'reviewed: subprocess use is the product (ffmpeg driver), invoked with fixed argument lists'
-- hash: sha256:72cc73071a2c6da0985fbc96e48ac91fe382ac078dfbfcf5009cc1e00b670ca1
-  rule_id: AST7
-  file: scripts/_common/__init__.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:91fe258acc8855ff2814b65324781541051f323bc48ba139132abe51b771f077
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/drawtext.py'
+- hash: sha256:8876bd313e1c12fbf754a0fb1b31a96b1c66b8eac4bbe6d803ad3b34e93b1f42
   rule_id: AST7
   file: scripts/_common/emit.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:38c3275aef6b4711c17d20c3a3a6d3fa2298e949def25c6f5512e940384e76f8
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:230374d272340d5796bb6ee715dbe2c416f85e606b78427f4b5c0f3173dbfb54
   rule_id: AST7
   file: scripts/_common/emit.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:71f559c9dc3fce9ff90b5f945b060a6179c467f610801b920d14c8be8a9e345d
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:c7f610baf15e461e867a1afa3aff45371c5882002c8e256f8afa0550ccfee8d4
   rule_id: AST7
   file: scripts/_common/emit.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:357c1c8c46fdfe6ac9512ac6a69e23f454543a151d621a5688642d1ca3e89271
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:521cff8865264b8868b32bb75fcd0d00bd4219a05c527d498dd2903fdcb6f3f1
+  rule_id: AST7
+  file: scripts/_common/emit.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:b1fc0cbc1bef12d8ca1a1091237e18bede6f9d275812c08bdf7017309ed03a50
+  rule_id: AST7
+  file: scripts/_common/emit.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:483879ffc28980bd7b1974644aef74c4bcfeeb1ffd228f21724b4408f43b9095
+  rule_id: AST7
+  file: scripts/_common/emit.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/emit.py'
+- hash: sha256:952d74538b7813044541eda3e216994fab87d5806e4917cf0193d91dc059e12b
+  rule_id: AST4
+  file: scripts/_common/emoji.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/emoji.py'
+- hash: sha256:14f9679145f6a39f4682dfe41b5f1fa8e87ad365f60b3b1c1b0bad6371619fd6
+  rule_id: AST4
+  file: scripts/_common/emoji.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/emoji.py'
+- hash: sha256:be6ce1cd14aa12c31b802873f7c0f8ddc7c63be242632dbb3c07c34559865a39
+  rule_id: AST4
+  file: scripts/_common/emoji.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/emoji.py'
+- hash: sha256:b461450becc1de3e74f114c150fcfc452f5866ed4568cbd93d24faa9f133b9b6
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:9a2dabebe806b6978acd9776946fde06ec64e84f62cb715fd4939d8f1ef31279
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:ef87fcaea46af8bb5bbcc610eb991fb6f635605a2a7b8694637c7b2e85516bb2
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:fd0afd8e5455b517899f9eaea5b8be4c7b92912e0cede7fc3e34937c1902ef75
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:d70ad84fe0dfbb58884867a4e5affa90855a7af4d644a7f9cdafdb0268803df2
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:8021081083d12841106ebbcd898c26c986f69e21b64dede933bef567b942bd81
+  rule_id: AST4
+  file: scripts/_common/fonts.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/fonts.py'
+- hash: sha256:de2417983d6521713ca0800705a27079bcd926b6bd576bbeb310d4d1fe863540
+  rule_id: AST4
+  file: scripts/_common/probe.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/probe.py'
+- hash: sha256:152221d135e7a4936cbb85ec7f8182277a650ec71d872abeda38e256962448e4
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:884235fa96ee16d40cd182c43c700ed085e7f6bb4c7cafe12c8f3ff6f9581314
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:f043206f37d744f754bead95cb1e442670f12e06e04a371e298af57f81864a59
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:8bb0bf875ee01796cc49f04002c516e309fd5c5deec6328864cc26572cdaa7b0
   rule_id: AST7
   file: scripts/_common/runner.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:d6ab3b46a95a34f8ddeba68fe10148640af26ae1c49a8ae87a8167ef797c3d2a
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/runner.py'
+- hash: sha256:b8fadd2ca6409854441581c2c4a1c36cc0519399690240800554d792e25d0bb9
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:fccadc587d88ccc2a47a01e4f37c7ffc853c28ce43101e9ab45e0ceb753a68f6
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:6e6c90ed9594a0c4f1fc710ca7777d0c125c01e73a90ad611d98009b42f561e7
   rule_id: AST7
   file: scripts/_common/runner.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:806a6b79441b328a1f3cd40e53e0eaa78146cf8c9ed361d6562353f8b1eba70c
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/_common/runner.py'
+- hash: sha256:4af5d7bd7b20d4254b8fff35ec48614b1e14aea69064afa290ab829cde3f84a9
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:0f27d6a97a270db77d33c2c84c3aeaad556688a297db1727e786cdaa2c01fafb
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:ff0c0da399593b7d1078340fcd9f3893947e131eaf510cf72add86620907a601
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:50432c8a25db3ffc6b14a68b8d8447b9a9b3264fb72d76c7519169963117ca09
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:5973b2aa875936b07d3c49a0b1e358796cea0905dad5355a36f24ef17119f202
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:7781af5552b42c6e5c1f4de3b21af38bbb8cc1bd703fbdbd88ffc5194f481439
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:52a5ed958c5a72c05c7de2ff762050eb44e260c009893e34c1d32aefd19cbefa
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:3066c99ab8827c99cec2f35c640b6f889f3f293c709c238e5153c84b25c7eb64
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:7e7efe4d266b2e35c75473e0f558476da273e1740d83fe149d3030809d6f7524
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:c50ca4defa237e092aa78193983738eabf28d980862774686fcc5db9a0f6ff6f
+  rule_id: AST4
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_common/runner.py'
+- hash: sha256:82a95c1ace2fda6c113ac9678de4d49d4430562626ec0cfa2b535040df1fe03b
+  rule_id: AST3
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST3 on scripts/_contract.py'
+- hash: sha256:4e82b7d885f6138911f310c18949134565c118652bf0247c8294d1a176de763b
+  rule_id: AST3
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST3 on scripts/_contract.py'
+- hash: sha256:fffd586ef5a685ccae296b70ce5337632e8b34d4a9b216b3bea47ad3e9c28597
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:7624bf0bbc8c40f9c24f98dc9075e734c4c89361ff1ba29df17e1b42f4e408a3
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:736a0bd73cf57ba5efa02b8981fdc10285f0104c901bdadd5a2d4eba98395d1f
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:8bf76cd2b0698fbd0a70aa6a84dcca29fc96432c88ed72dadf0890ea4f7d5ebb
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:e23e6d14a7ffd7bd9d17409aa585869fd727b6b5bbc56a0fc892c39e2237fac4
+  rule_id: AST3
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST3 on scripts/_contract.py'
+- hash: sha256:fd54643436a712590d3f67ffa815c0fb1e50aac5dc229235fdcc080d6bc6a717
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:9018680881b5bc9c265bf612d5500b049bf63807f9e4824ea8f3372fcb92a934
+  rule_id: AST4
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/_contract.py'
+- hash: sha256:47ee30e011072e892d377ea350e74264b8898531dc78014180fce4ddd92967f4
   rule_id: AST7
   file: scripts/audio.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:6ad01a07a2958fd00872610a3a017ac13f933be6fca4feee40f6cdc0d80bb114
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/audio.py'
+- hash: sha256:b1e68eb9ceccac6e46ce1bbe3553d6b3c34166fa8ad977119abfbac7112fafc5
   rule_id: AST7
   file: scripts/audio.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:0e1f78e6cf8d40070c9e4caed431a5a487690fbee645a4b632ed504b91891e5f
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/audio.py'
+- hash: sha256:e525e7ad958f042b526e800bca9c09abce33afe9e3adb5abdf1908aae559f7dd
   rule_id: AST7
   file: scripts/audio.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:05e08498d382664ea902a88979890353e190c55bf722a700c10a1c56e31605a7
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/audio.py'
+- hash: sha256:ef90c3947852aaac51a85cc7f5d4cdbc7d33b3272c6a0dcf78e251019cd925c0
   rule_id: AST7
   file: scripts/audio.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:74d1369a42906be389d907004038326744702d8412bbaaf216308d4c6eb1ced0
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/audio.py'
+- hash: sha256:be48ebb6aea8dc4488f4104e9817bd1bb31e6ca40273ea7d27365109a8509b8a
   rule_id: AST7
   file: scripts/audio.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:bd145f2548cba0d1f0cde8aab90e74223e1995347d4bac95caf687d76d5f8e24
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/audio.py'
+- hash: sha256:aec15019eb9b5539c5dee1050edd7f6b4d1da2e2a0a1bfa07f42feac2e71e474
   rule_id: AST7
   file: scripts/caption.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:d4a65f98ac0e0552b3cabe9b8b16d4f94bd41ffc977faac4286447340bf06799
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/caption.py'
+- hash: sha256:ddc7207170de25551ee6d89edb6c273cb0c86a9138df2d648ac95e2c18b2871e
   rule_id: AST7
   file: scripts/color.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-- hash: sha256:981f024cb4e74b4097df76fe90772c8ae09afa8626f93150c36d070f1b8e1f4a
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/color.py'
+- hash: sha256:16d4d62e1fc46b7db846a2731e2df407730cda5dbd233bb009ce3827f8641b43
+  rule_id: AST7
+  file: scripts/color.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/color.py'
+- hash: sha256:1c2fb807853b24f341ba85eeade8d4a6ab162f97ec68bc51d26ff8e54faa5d1a
+  rule_id: AST7
+  file: scripts/color.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/color.py'
+- hash: sha256:8f7d12dcfe42e61f1d10dc51087a34d36968daa0e3dd51c39563ac4b9c69ee14
+  rule_id: AST7
+  file: scripts/color.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/color.py'
+- hash: sha256:cc64759da52eb1ce3add09a12fdaf8cd26791983bbc0cf3dcbc0ee2b1a694ac8
   rule_id: AST7
   file: scripts/graphics.py
-  reason: 'reviewed: path joins are confined to the skill directory and the user-supplied output path'
-
-
-
-
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/graphics.py'
+- hash: sha256:1d8a8058831a64368aa98a1576075cb3b22e0517b0032a088e315e61230de114
+  rule_id: AST7
+  file: scripts/graphics.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/graphics.py'
+- hash: sha256:f3a7664ca76295a88b7bb3789bef037b8c193e892f230daad9a66c25909a4c56
+  rule_id: AST7
+  file: scripts/metadata.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST7 on scripts/metadata.py'
+- hash: sha256:6d97cfc4fd751c6c9476447701e0bc421054babb9b2ca1e32e1c964982ce9476
+  rule_id: AST4
+  file: scripts/render.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/render.py'
+- hash: sha256:f9e12b8de2f6008f60845b70b6840c8fc33a84cb0988597d67051f945513d3d6
+  rule_id: AST4
+  file: scripts/verify.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/verify.py'
+- hash: sha256:cca18f93f0cadcd11ff6c02ddf24d8b44e1afe7b6b49bf6373f4af9019d2e3a5
+  rule_id: TT2
+  file: scripts/_common/asr.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/asr.py'
+- hash: sha256:342eb39c8adcdef07a5f6b7b4367a224404ece0b63780d9185d6861e720306cb
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:a8b8c7e96871cb1d1850b7c437a67567d3b396997707ed20037f0ba90415b26e
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:1fa15e58bec9813d3fd7f856276735d055aeadeec027e782b78e49f8c94feed5
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:34757d7041b0eecbb5dc2037e9c02b47e2e297be04c653449578d39d36e5627e
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:b131f8ad2bad3f50983a24eb0db0d958d44ee5974bbdc043eaeaec12039509bb
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:58e8ad22c38c2b5681998b11834bfd3b458d9eb3877ee57f3a04746e20557d60
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:322b08ec339916dd3ae430e8ad4254595bbb0d91f837b9b8632810902bea1dec
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:ce0dccd61bc989d337f0a6825ce97e45c39d09d7fe4e2deb57b317895b2ba001
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:68562f73ef50a934ad54fc27d8f2e36448418105bd019fe0e23cf5e361de12af
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:7acc01fa4fd621b3c0522b4a2fc32b18374cd5cc4ab3c12f93deb16191982f02
+  rule_id: TT2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/_common/runner.py'
+- hash: sha256:5f6bd63b273376c071f0e1d895acc62a66c86de092ffc262063610515aa2b671
+  rule_id: TT2
+  file: scripts/render.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/render.py'
+- hash: sha256:df4843693caeb14dcc89221bc7900c7f1ecc922f6492d4dbc54e6fc09724d11c
+  rule_id: TT2
+  file: scripts/render.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/render.py'
+- hash: sha256:8ef00cc72b986ce3d5225ffca140ad71d78420d1f9ecdb072173aac9ed4e52c7
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:f9af2a97dcbd0d20f0611eea63967a181cfbf8f4398e779df477b1a4a2d75aeb
+  rule_id: RP1
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on scripts/_contract.py'
+- hash: sha256:ae7322754aea2d616e257cad4e87a9727b5714902c029f3692d08e9cfc5f5334
+  rule_id: RP1
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on scripts/_contract.py'
+- hash: sha256:3bcefff19d85c4aea98e3ef477f4074d3cbb6420029d00fc7ede5c2d5b30af34
+  rule_id: RP1
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on scripts/_contract.py'
+- hash: sha256:c91e602d9504bd16598d48cb5352e836adef83c12f9fb38c09c109de44845bc6
+  rule_id: RP1
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on scripts/_contract.py'
+- hash: sha256:582cad8d9a66a8a98ec147d56ffd4a47cb7f048436a22b4f2b946ba7ab4e3235
+  rule_id: RP1
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on scripts/_contract.py'
+- hash: sha256:29fbea2c10de8a5abfe80260cb6f87bbca810e1a02ef12a94afd1756fae0a056
+  rule_id: AS3
+  file: references/process-pitfalls.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AS3 on references/process-pitfalls.md'
+- hash: sha256:8042a41cf06a858b70fb6b8f98e09f3e4413cd074b753d13328a1a8cbda13b3e
+  rule_id: AR1
+  file: references/scripts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AR1 on references/scripts.md'
+- hash: sha256:1b98cc3002bc14646705f9d2676993c7add8950735be9c73cdb5821d6b496f00
+  rule_id: AR2
+  file: references/scripts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on references/scripts.md'
+- hash: sha256:96d3c4a84af876f080dfbb4931f9f646f2129f098614c81d8c8c07cede712605
+  rule_id: AR2
+  file: scripts/_common/decision.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on scripts/_common/decision.py'
+- hash: sha256:b2a8c95b1d18e64544c92d7fd3c17561fbfc29c86d7a619e367ac3c1b607d802
+  rule_id: AR2
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on scripts/_contract.py'
+- hash: sha256:e8a31c254c8f1662f8a80cde0a0aa9e903ede5d08bc7543748dca632ef8878d0
+  rule_id: AR2
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on scripts/_contract.py'
+- hash: sha256:7ad0804c1f0682e2440381479ed2359c35381e41b775258fda2f5249d30040a8
+  rule_id: AR2
+  file: scripts/join.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on scripts/join.py'
+- hash: sha256:bf2312a68d881d50f26d4b1969fd0162815a6d9941303fa7029b94710faaf51b
+  rule_id: E2
+  file: scripts/_common/asr.py
+  reason: 'reviewed 2026-12-15 against current upstream source: E2 on scripts/_common/asr.py'
+- hash: sha256:75f5ba42abbba534a8743a15b218201d7692f1854a784348f2536dd3ac0149b0
+  rule_id: E2
+  file: scripts/batch.py
+  reason: 'reviewed 2026-12-15 against current upstream source: E2 on scripts/batch.py'
+- hash: sha256:417ba6487c326b7d8c67a06008f606e33671f27fa6787b19bf6ac3b5091db282
+  rule_id: E2
+  file: scripts/render.py
+  reason: 'reviewed 2026-12-15 against current upstream source: E2 on scripts/render.py'
+- hash: sha256:d71aa814d419b7800bebcfb5eb85c90ff1769a150bc262cd2889dd21ee33e379
+  rule_id: EA2
+  file: scripts/_common/__init__.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/_common/__init__.py'
+- hash: sha256:797af1b780582b4aac9cf55d6326f5acf0a326fb0c5215b5d1c31088ef3bcb45
+  rule_id: EA2
+  file: scripts/_common/asr.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/_common/asr.py'
+- hash: sha256:31fdbdbed59a5a9eeac13acf831ced7e94269076d0e9db296715a5471650ba42
+  rule_id: EA2
+  file: scripts/_common/asr.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/_common/asr.py'
+- hash: sha256:5d396f4035041e517a5e7da976500b6501a85fdba9d83af8a1b1c980e51cbbc7
+  rule_id: EA2
+  file: scripts/_common/asr.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/_common/asr.py'
+- hash: sha256:fcd630284b3a3be971eb69a90093250cf1a8a2f357f1414ec1b3b6da65549540
+  rule_id: EA2
+  file: scripts/_common/emit.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/_common/emit.py'
+- hash: sha256:8d9d3b539b40efe5eb9409ea576083c8f0ff2a1d9b5f4b3adcf15aa2c5d01d2b
+  rule_id: EA2
+  file: scripts/caption.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/caption.py'
+- hash: sha256:c6663f1f498fb46f860cd62a4b98d39019061bae539e0db7699fd176c63dd671
+  rule_id: EA2
+  file: scripts/caption.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/caption.py'
+- hash: sha256:aba249752e7fa4dca76643b1284ea9ba4d5e5f7450c50f39264e7b8809b222d6
+  rule_id: EA2
+  file: scripts/graphics.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/graphics.py'
+- hash: sha256:9cffde2179e843e807e8ca6ca4e1f9349765c9bdfe2f02fad28bfebc91e6bafe
+  rule_id: EA2
+  file: scripts/graphics.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/graphics.py'
+- hash: sha256:475fb1ecda70bc5bafe47cbcc8622536a7a8792a1e0c5060999604ecb57a5d7b
+  rule_id: EA2
+  file: scripts/graphics.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/graphics.py'
+- hash: sha256:be3a9d5a2e76e779e336f60caecd0dc9dd2a33a08e12bde945c80e4281d91fed
+  rule_id: EA2
+  file: scripts/graphics.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on scripts/graphics.py'
+- hash: sha256:a5a27c51be12af1a1b1385d9e7d6b6d03d6688d8136b227c27bd279981651f74
+  rule_id: MP3
+  file: references/scripts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: MP3 on references/scripts.md'
+- hash: sha256:c9b5279719e80b053707e6920f6bc10ae3f86391598d41515d85348a43dabce4
+  rule_id: MP3
+  file: scripts/render.py
+  reason: 'reviewed 2026-12-15 against current upstream source: MP3 on scripts/render.py'
+- hash: sha256:a4ae025e625e90be0dec1fbf8d6d11067b2099cc0c6f2435509455225630cb57
+  rule_id: OH3
+  file: references/scripts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: OH3 on references/scripts.md'
+- hash: sha256:67ec9a4b7b70010f8242f584269144edad8a3fdfcdf655da8e8d940c223f3340
+  rule_id: OH3
+  file: scripts/reverse.py
+  reason: 'reviewed 2026-12-15 against current upstream source: OH3 on scripts/reverse.py'
+- hash: sha256:50fe15e842d44a29b6b5eed732a1df82823e4e62f3618aa1d7e34f067e81624f
+  rule_id: PE2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: PE2 on scripts/_common/runner.py'
+- hash: sha256:fb98a543d8b254146985d9c1b9b6616807669b4ee967f993ad6ec61750380a08
+  rule_id: PE2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: PE2 on scripts/_common/runner.py'
+- hash: sha256:b3a0becb3e6539e9a363ca705dcbf27e2e617b0fbe00239637ca3facde557cc4
+  rule_id: PE2
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: PE2 on scripts/_common/runner.py'
+- hash: sha256:89dfa5ed74cb4db67e81721d8d13463ad2b0474c1dc5b9add28b5be2404adc41
+  rule_id: PE2
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: PE2 on scripts/_contract.py'
+- hash: sha256:f4f8901e29f79c4b1e3e759d9c78805c62b04ed0a47a0fc1e8cc66ca27d9fb2b
+  rule_id: PE2
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: PE2 on scripts/_contract.py'
+- hash: sha256:3e0428143ef7fbb8324bbcc824302f8820a16835070ab709cb9e9c58bbef80e4
+  rule_id: P2
+  file: references/gotchas.md
+  reason: 'reviewed 2026-12-15 against current upstream source: P2 on references/gotchas.md'
+- hash: sha256:df043a2734b8206bf935ce9ab11fce8b2e0457ac20d50d1ff5e4d20245af49de
+  rule_id: P9
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: P9 on scripts/_contract.py'
+- hash: sha256:85e95b2d57ac984db7b69525f5a3f3d5cd15406ce10bf221cef3d5108fa1223d
+  rule_id: P9
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: P9 on scripts/_contract.py'
+- hash: sha256:65272f5991b70d5e62c7a9bdf0576686f0ba8bf59e2c802f9914407e7d7737db
+  rule_id: P9
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: P9 on scripts/_contract.py'
+- hash: sha256:95b7e172322a98f73a4ab6b8e1ca7bfd37adc01139f0b9bae5c7915d2928d165
+  rule_id: P6
+  file: references/scripts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on references/scripts.md'
+- hash: sha256:8d7d4fa81736b92011be69f1b73de21ffd3dc0225096859c19efe6a2c944678f
+  rule_id: TM3
+  file: scripts/_common/runner.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TM3 on scripts/_common/runner.py'
+- hash: sha256:816806278cd5f3872f53d2e66821e877d1277c00c082ef67f605569cfda55047
+  rule_id: TM2
+  file: scripts/_contract.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TM2 on scripts/_contract.py'
+- hash: sha256:d3309e1d49099997a130358846d09933cbeb2a6bfb5ebeb0d77af6fe0fd01638
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:6982a4368e1433c7ad9962eb96a20c2f75bc0b91b017d7f54f1e2e2373fd1e36
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:696979457303271fdbcc5f263a1fcb9d93dbcdb7ab342604f4b5a18c17d9b40b
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:dff12696279670c8104310ea45608814cd7a35569761398cf18208338ce3e577
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'

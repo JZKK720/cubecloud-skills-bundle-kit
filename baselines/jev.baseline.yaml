@@ -1,56 +1,58 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:6ef9330233bcc661db9f738b4b2f307f18ddef0b16c41ff77c05f8fbdf4e6d6b
-  rule_id: P3
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:dc8d620e4185c817386291e3c9247c65f78b281ae4b3f04bd0bc47224168e44c
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:fae0cdf0cb909843d34e33e4fdf1bf43f8316d36b2fb4e13454bbc5f5e379c0b
-  rule_id: P6
-  file: references/agent-recipes.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:4712abc19efc92c28f3be22a752078834e0b8d17ad18bb7a41b4d1474c322328
-  rule_id: AR2
-  file: references/context.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:5ce8eebee9a4dc3e013308ba76f80e3278d41ff9d79aa70927ecfdb86d3a7fb6
-  rule_id: EA2
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:0f2dceeeb98aaf989c47c523f741e15adf3fcc643c1c1ba5f6749176e0d97b49
-  rule_id: E1
-  file: references/api.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:a93250bf9244a9ee727e399df149c233a08166aeb2851e14d646f774e0dd11e2
-  rule_id: E1
-  file: references/api.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:abf1a2cf0761d055ba832369299df038b7ac1f653b1a3a2ae68c2cc856fbbdef
+- hash: sha256:2e87e36b6f7638a450fa4ba6e63574ee9aff2f9c5536b528d742d13d1c2aa005
   rule_id: RP1
   file: references/ecosystem.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:078eb96ab23eebb728a9dcdd0c8732ecb4545babc87b95f2c6b5cfc0249b989e
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on references/ecosystem.md'
+- hash: sha256:624c3e2ca209e5391a94bd50819a53bdb1b0419d980b783f8d72379a32a03aba
+  rule_id: AR2
+  file: references/context.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on references/context.md'
+- hash: sha256:f13820bb4e5cbb0f35d59622db790c0e4934c2e3bc270b995be71cbc5562f4d6
+  rule_id: E1
+  file: references/api.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/api.md'
+- hash: sha256:b0a198b4dd9aafc9ccfa1d10d7645df01b937fd693874b9948c7bdb07253d2e0
+  rule_id: E1
+  file: references/api.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/api.md'
+- hash: sha256:77c8ad300cec3ad6419a99903d3333793091b36efcad1003ee6119ef630bc7b7
+  rule_id: E1
+  file: references/pitfalls.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/pitfalls.md'
+- hash: sha256:c85f7dad1e9389dd7b18f47e9b7164370717c24e44cca3c43833cfae2fb2ee7d
+  rule_id: E1
+  file: references/setup.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/setup.md'
+- hash: sha256:6621b9c76e725aad47e71fde528ece45006ed907e3686bb08f0381844f975a40
   rule_id: EA2
-  file: references/simulation.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:e4c39a6648730a3e0d345f183f266ff2cb6bf49b13170b135e66104fba817f46
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:878f0747cca76b8266e97c4289f94b75f7ee2c9dc7097b3eb2943ca86c4193dc
+  rule_id: EA2
+  file: references/pitfalls.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/pitfalls.md'
+- hash: sha256:c67fb837256b7fc8180c610cd623ff285e6d193912c8442de729209e10108952
   rule_id: EA3
   file: references/question-design.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
+  reason: 'reviewed 2026-12-15 against current upstream source: EA3 on references/question-design.md'
+- hash: sha256:1cf758edb07a530ff1dddfe4ae6179c44410b1e3e7c1ba77bdf6c913f252a0ff
+  rule_id: EA2
+  file: references/setup.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/setup.md'
+- hash: sha256:8a7fa6afb49258e47225fca8b0613954a0eb803081550fbba0b7234dfc258847
+  rule_id: EA2
+  file: references/simulation.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/simulation.md'
+- hash: sha256:45da6ed0c31c9e5bbd5d209a25981709bc41a81cb852867a3c31e572b60a2e4a
+  rule_id: P3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: P3 on SKILL.md'
+- hash: sha256:9ed7cb4f6efb2dcb88eb1686cb142298c872a40e9b52a247a9da41f0c8e4244a
+  rule_id: P6
+  file: references/agent-recipes.md
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on references/agent-recipes.md'

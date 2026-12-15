@@ -368,7 +368,9 @@ if ($npm) {
     @{pkg = "@cobusgreyling/loop"; bin = "loop" },
     @{pkg = "wigolo"; bin = "wigolo" },
       @{pkg = "@alibaba-group/open-code-review"; bin = "ocr" },
-      @{pkg = "rea-agents"; bin = "rea" }
+      @{pkg = "rea-agents"; bin = "rea" },
+      @{pkg = "rust-anything"; bin = "rust-anything" },
+      @{pkg = "github:DeadInternetStudios/100x-engineer-skill"; bin = "100x" }
     )
   foreach ($tool in $npmTools) {
     $pkg = $tool.pkg
@@ -588,6 +590,50 @@ if (-not $SkipForks) {
     $mTarget = Join-Path $dest $m
     if (Test-Path $mTarget) { continue }
     cmd /c "git clone --depth 1 https://github.com/JZKK720/$m.git `"$mTarget`" >nul 2>nul"
+  }
+  # Added 2026-12-15: mirrors discovered by the upstream refresh and the eight-repo
+  # adoption evaluation. Cloned from their real upstream (the JZKK720 forks do not exist
+  # for most of these). `ui-skills` stays the ibelick/ui-skills website mirror; the
+  # installable skills moved to ibelick/skills and are mirrored separately as ibelick-skills.
+  $upstreamMirrors = @{
+    "100x-engineer-skill"       = "DeadInternetStudios/100x-engineer-skill"
+    "andrej-karpathy-skills"    = "JZKK720/andrej-karpathy-skills"
+    "awesome-claude-skills"     = "ComposioHQ/awesome-claude-skills"
+    "claude-skills-llm-council" = "aiwithremy/claude-skills-llm-council"
+    "context-engineering-kit"   = "NeoLabHQ/context-engineering-kit"
+    "crucible"                  = "chaseai-yt/crucible"
+    "diagram-design"            = "cathrynlavery/diagram-design"
+    "firstmate"                 = "kunchenguid/firstmate"
+    "humanizer"                 = "blader/humanizer"
+    "humanlayer-skills"         = "humanlayer/skills"
+    "hyperframes"               = "heygen-com/hyperframes"
+    "i-have-adhd"               = "ayghri/i-have-adhd"
+    "ibelick-skills"            = "ibelick/skills"
+    "icm-architect"             = "RinDig/icm-architect"
+    "impeccable"                = "pbakaus/impeccable"
+    "jev-skill"                 = "wuyoscar/jev-skill"
+    "leanrea"                   = "aicodeking/leanrea"
+    "loop-engineering"          = "cobusgreyling/loop-engineering"
+    "loopy"                     = "Forward-Future/loopy"
+    "marketingskills"           = "coreyhaines31/marketingskills"
+    "mattpocock-skills"         = "mattpocock/skills"
+    "no-ai-slop"                = "petergyang/no-ai-slop"
+    "openai-skills"             = "openai/skills"
+    "OpenShell"                 = "NVIDIA/OpenShell"
+    "rea"                       = "morluto/rea"
+    "reverse-skill"             = "zhaoxuya520/reverse-skill"
+    "rust-anything"             = "erkamyaman/rust-anything"
+    "self-learning-skills"      = "kulaxyz/self-learning-skills"
+    "skill-deslop"              = "stephenturner/skill-deslop"
+    "stop-slop"                 = "hardikpandya/stop-slop"
+    "TokenEconomizer"           = "microsoft/TokenEconomizer"
+    "ui-skills"                 = "JZKK720/ui-skills"
+    "unslop"                    = "asavvin-pixel/unslop"
+  }
+  foreach ($u in $upstreamMirrors.GetEnumerator()) {
+    $uTarget = Join-Path $dest $u.Key
+    if (Test-Path $uTarget) { continue }
+    cmd /c "git clone --depth 1 https://github.com/$($u.Value).git `"$uTarget`" >nul 2>nul"
   }
   $forkCount = (Get-ChildItem $dest -Directory).Count
   Write-OK "$forkCount fork repos mirrored"
@@ -908,7 +954,7 @@ if (-not $SkipAudit) {
   }
 
   $cliOk = 0; $cliFail = 0
-  foreach ($c in @("skillspector", "skills-ref", "specify", "agent-reach", "graphify", "markitdown", "gbrain", "scrapling", "uipro", "firecrawl", "headroom", "skillopt-eval", "ocr")) {
+  foreach ($c in @("skillspector", "skills-ref", "specify", "agent-reach", "graphify", "markitdown", "gbrain", "scrapling", "uipro", "firecrawl", "headroom", "skillopt-eval", "ocr", "rust-anything", "100x")) {
     if (Get-Command $c -ErrorAction SilentlyContinue) { $cliOk++ } else { $cliFail++ }
   }
   Write-OK "CLI tools: $cliOk OK, $cliFail missing"

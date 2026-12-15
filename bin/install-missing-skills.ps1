@@ -131,8 +131,15 @@ function Get-SourceSkillFile {
     if (-not [System.IO.Path]::IsPathRooted($sp)) { $sp = Join-Path $RepoRoot $sp }
     return (Join-Path $sp 'SKILL.md')
   }
-  # Fork mirror directory name is the repo's last path segment for every mapped repo.
-  $dir = $Repo.Split('/')[-1]
+  # Fork mirror directory name is the repo's last path segment for every mapped repo,
+  # except the deliberate aliases below (upstream repo names differ from their mirror dir).
+  $mirrorAliases = @{
+    'ibelick/skills'    = 'ibelick-skills'
+    'mattpocock/skills' = 'mattpocock-skills'
+    'NVIDIA/OpenShell'  = 'OpenShell'
+    'morluto/rea'       = 'rea'
+  }
+  $dir = if ($mirrorAliases.ContainsKey($Repo)) { $mirrorAliases[$Repo] } else { $Repo.Split('/')[-1] }
   $rp  = if ($RelPath) { $RelPath } else { "skills/$Name" }
   return (Join-Path (Join-Path $forkRoot $dir) (Join-Path $rp 'SKILL.md'))
 }

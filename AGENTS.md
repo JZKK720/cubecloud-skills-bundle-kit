@@ -3,9 +3,10 @@
 ## What this repo is
 
 A Windows PowerShell toolkit (no application code — **scripts are the product**) that installs a
-global VS Code Copilot Chat stack: 287 bundle skills (285 active + 2 disabled; 332 on disk incl.
-27 Azure/Entra/Foundry extension skills), 21 CLIs, 12 MCP servers, 41 fork mirrors provisioned
-(27 present on this machine), 74 DESIGN.md files — all gated by
+global VS Code Copilot Chat stack: 314 bundle skills (312 active + 2 disabled; 312 dirs on disk
+on this machine: 310 installed active rows + 2 CLI-owned helpers `100x`/`unslop-text`), 23 CLIs,
+12 MCP servers, 66 fork mirrors provisioned (66 present on this machine), 74 DESIGN.md files —
+all gated by
 NVIDIA SkillSpector. The source of truth for every count is [README.md](README.md) (badges +
 "What you get" table); [setup/SETUP_GUIDE.md](setup/SETUP_GUIDE.md) documents phases and
 verification; [CHANGELOG.md](CHANGELOG.md) records dated fixes. Link, don't duplicate.
@@ -18,7 +19,7 @@ verification; [CHANGELOG.md](CHANGELOG.md) records dated fixes. Link, don't dupl
 | `setup/skills-list.csv` | **Pipe-delimited** manifest: `repo\|name\|skillRelPath\|disabled[\|localSourcePath]`; `local/*` rows point at vendored clean-ports under `upstream/` |
 | `bin/*.ps1` | Audit/repair/verify scripts; shared prelude in `bin/lib/bundle-common.ps1` (PATH prepend + `PYTHONUTF8=1`, repo-root discovery, MCP template cross-check), emit Markdown reports into `~/dev/upstream/` (`AUDIT_REPORT.md`, `MCP_SMOKE_TEST.md`) or console PASS/MISS/FAIL lines |
 | `upstream/` | Vendored skill sources for `local/*` manifest rows (62 dirs) — mix of methodology-only clean ports (`archify`, `webapp-testing`, `idea-to-design`, `jev`) and adapted copies (`agent-reach`, `ffmpeg-skill`, `egm-*`, `seo-*`) |
-| `baselines/` | 36 reviewed suppression baselines passed to `skillspector scan --baseline`; deployed to `~/dev/baselines/` by installer phase 1b |
+| `baselines/` | 39 reviewed suppression baselines passed to `skillspector scan --baseline`; deployed to `~/dev/baselines/` by installer phase 1b |
 | `DEPRECATIONS.md` | The retirement/deprecation ledger — what was parked or deprecated and why (11 sections) |
 | `docs/plans/` | Dated evaluation/plan reports |
 | `plans/001-local-addon-sourcepaths.md` | **Closed P1 fix (DONE)** — see "Closed: plan 001" below |
@@ -63,12 +64,12 @@ exits non-zero when a bundle server is absent (it previously never failed).
 
 A session is only "done" when the numbers reconcile. Check all four:
 1. `bin/full-audit.ps1` → report the PASS/FAIL/WARN/ADVISORY line explicitly.
-2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README badge (332 on disk / 287 bundled).
+2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README badge (312 on disk on this machine / 314 bundled).
 3. `~/.agents/skills._disabled/` count vs README (3 folders on disk: upstream-disabled `caveman`,
    `unlazy`, and `build-mcp` parked 2026-11-20 as a Tier 2 exact duplicate of `mcp-builder`; the
    12 research-integrity forensics ports and the retired `crucible` snapshot that earlier releases
    parked are NOT present on this install - verify, don't assume).
-4. Manifest row count in `setup/skills-list.csv` (287: regex `^[a-zA-Z][^|#]*\|`) vs README `287`.
+4. Manifest row count in `setup/skills-list.csv` (314: regex `^[a-zA-Z][^|#]*\|`) vs README `314`.
    Comment/blank lines do not count. If numbers diverge, fix counters inline **and the truth**.
 
 ## Post-merge workflow
@@ -93,8 +94,8 @@ declare full verification complete while this plan is open; run its drift-check
 (MCP + model pins for Code-Insiders/Cursor/VSCodium), `-IncludeArchifyCli` (opt-in 86-byte
 `~/.local/bin/archify.cmd` shim; needs fork mirrors — incompatible with `-SkipForks`, warns and
 continues). Phases: 0 prereqs (uv/bun) · 0b PATH+PYTHONUTF8 persist · 0c dir skeleton ·
-1 SkillSpector+skills-ref · 1b helper + suppression baselines to `~/dev/` · 2 21 CLIs · 3 clone 41 forks ·
-3b archify shim · 4 install 287 manifest skills (security-gated) · 5 write 12 MCP servers to
+1 SkillSpector+skills-ref · 1b helper + suppression baselines to `~/dev/` · 2 23 CLIs · 3 clone 66 forks ·
+3b archify shim · 4 install 314 manifest skills (security-gated) · 5 write 12 MCP servers to
 `User/mcp.json` · 5b Copilot utility model pins · 5c SkillOpt-Sleep nightly task · 6 governance
 docs · 7 audit.
 

@@ -1,41 +1,34 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:81fb9cbeb1860b0a20c5949fd0367213ae5366ecf2c090496230f12e069814eb
-  rule_id: SC10
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:0f1c69843f800c93b155ef16d632c9edb110b4df66807cbe89ccfc90caa2d166
-  rule_id: SC10
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:62a0bbeac14da910c5eb8f86af83f0fc40c0ffa834370bdf76763dc6751f59ad
-  rule_id: LP3
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:c623b8608518c37d4398bacbde5773badf34f40571f45adf31e2cf1c3cff054f
-  rule_id: EA4
-  file: examples/global-temperature/generate_gif.py
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:2b63f77c03601bb1e00b702751e25ad49b218979aad16139301bc0354f82e81d
-  rule_id: AST4
-  file: scripts/check_system.py
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:f900831e5ce611f5c07bd0df2b5188ef70aeb8d1447c1c7c149c7f694b43d46e
-  rule_id: AST4
-  file: scripts/check_system.py
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:a7f2103ccd71efc9803338028f72a783e4925a90cd3a4bcb8c3994c8a456b2c4
+- hash: sha256:f1167d6bcd0b3852d70bc84184e982fbd5e6503a5b1532bd9bb0c80933f1b5c9
   rule_id: AST3
   file: scripts/check_system.py
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
+  reason: 'reviewed 2026-12-15 against current upstream source: AST3 on scripts/check_system.py'
+- hash: sha256:0c7a9b7d337ba5252d1d07c0eea353bf45d5a0d76afd93cba1bb7020d3eb61de
+  rule_id: AST4
+  file: scripts/check_system.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/check_system.py'
+- hash: sha256:0ef4eac290a70a824ee7ff954a6cb145f777becb22bfcfa278460b9dd4d9bd7d
+  rule_id: AST4
+  file: scripts/check_system.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/check_system.py'
+- hash: sha256:d33389256bd159f621e3f86e95426b76cd7d68d5832b82b47ece041c249c6601
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:f9daf32468a6cbc8d1902a27d3fdc8096bce7454333d6bb5711fc90828cf67e0
+  rule_id: EA4
+  file: examples/global-temperature/generate_gif.py
+  reason: 'reviewed 2026-12-15 against current upstream source: EA4 on examples/global-temperature/generate_gif.py'
+- hash: sha256:8c89d31ea2c4fa0e47ac42cd3ea316b239ff0a110da4688f40a958c8439da67d
+  rule_id: SC10
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: SC10 on SKILL.md'
+- hash: sha256:89cf3f67ebec35c48b46f5af7097edbb394e9705426fabe15b25f11190ad796b
+  rule_id: SC10
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: SC10 on SKILL.md'

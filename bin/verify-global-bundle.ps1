@@ -4,7 +4,8 @@ $env:PATH = "$env:USERPROFILE\.local\bin;$env:USERPROFILE\.bun\bin;$env:APPDATA\
 Write-Host '=== CLI ==='
 $tools = @(
     'skillspector', 'skills-ref', 'specify', 'skillopt-eval', 'agent-reach', 'graphify',
-    'markitdown', 'scrapling', 'uipro', 'firecrawl', 'gbrain', 'headroom'
+    'markitdown', 'scrapling', 'uipro', 'firecrawl', 'gbrain', 'headroom',
+    'rust-anything', '100x'
 )
 
 $missing = @()

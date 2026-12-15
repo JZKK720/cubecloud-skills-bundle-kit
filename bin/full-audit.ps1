@@ -76,7 +76,7 @@ function Stop-Tree {
 }
 
 $mcpServers = @(
-  @{name="markitdown"; cmd="uvx"; args="markitdown-mcp@latest"; timeout=20},
+  @{name="markitdown"; cmd="uvx"; args="--python 3.13 markitdown-mcp@latest"; timeout=40},
   @{name="skillspector"; cmd="skillspector"; args="mcp"; timeout=15},
   @{name="firecrawl"; cmd="npx"; args="-y firecrawl-mcp@latest"; timeout=25},
   @{name="scrapling"; cmd="scrapling"; args="mcp"; timeout=25},

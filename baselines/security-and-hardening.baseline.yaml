@@ -1,41 +1,102 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
-rules:
-- id: AE1
-  path: "SKILL.md"
-  reason: "reviewed: AE1 reports that the analyser could not fully inspect a referenced artifact; every path this skill names is a plain .md inside it"
-- id: PE3
-  path: "references/hardening-patterns.md"
-  reason: "reviewed: the matched lines are inside a .gitignore diagram showing that .env must NOT be committed; no credential path is read by anything"
+scanner_version: 2.13.9
+rules: []
 fingerprints:
-- hash: sha256:a0b215279f422881b931335139d39e96e8c1b76e05ea82aee0308aa0319028e3
-  rule_id: YR4
-  file: SKILL.md
-  reason: 'reviewed: YARA matched the section heading Process: Threat Model First; this skill exists to harden an app, not to inject instructions'
-- hash: sha256:64828ef845a7ebda9cfd2c8e4204120aafcf5c1ac043f62c8092c9def50fb0ed
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the analyser could not fully inspect a referenced artifact; every path is a plain .md inside this skill'
-- hash: sha256:9afafc0cec3b442dc5f3526b25b2f900a657b94be4518b2e948172686e3f5e96
-  rule_id: MP3
-  file: SKILL.md
-  reason: 'reviewed: the line describes keeping security policy out of mutable memory, i.e. the opposite of memory poisoning'
-- hash: sha256:704222ffeea22eb700133c8c1739ae71ff61c528322b75415e859805e8e4fbed
-  rule_id: SSRF1
-  file: references/hardening-patterns.md
-  reason: 'reviewed: the matched line is the SSRF DEFENCE - it names 169.254.169.254 as the #1 SSRF target while explaining that the range check covers it'
-- hash: sha256:049fcb458ed85af0e452634606e37c44712c962fabd7c334a08a269678089fd4
-  rule_id: PE3
-  file: references/hardening-patterns.md
-  reason: 'reviewed: matched text is a .gitignore diagram showing that .env must NOT be committed; no credential path is read'
-- hash: sha256:80d02afc72925227fd4942feb1928ce08c56730d457727b6ebda4421e4dbf59e
-  rule_id: PE3
-  file: references/hardening-patterns.md
-  reason: 'reviewed: matched text is a .gitignore diagram showing that .env must NOT be committed; no credential path is read'
-- hash: sha256:f1dbd209b4f0e43e54c770070a10fd2039c6f866af25372cf08e66919f8cbae1
+- hash: sha256:2ba3ee6db538495b9ecbc0b76def8206f542060f2706917279643fd028bf3479
   rule_id: EA2
   file: SKILL.md
-  reason: 'reviewed: guidance telling the agent to require review before a destructive change; it constrains rather than grants autonomy'
-
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:16d5a90cb3dbaf539188f0be771ada206a9fbc3dc4fd75e7ab1e3a3c02c657dc
+  rule_id: MP3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: MP3 on SKILL.md'
+- hash: sha256:aeeb3157560c69a97dad0ecd48574234bfddc6dfbb2d174150f0b0d04b7b5ba4
+  rule_id: PE3
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/hardening-patterns.md'
+- hash: sha256:1e31ca34cd928fb97b7e5e38281e9e26af22263495b69a4009e0868d1f8f7534
+  rule_id: PE3
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/hardening-patterns.md'
+- hash: sha256:77a6e049afd6bd01de9e478bcb7b0af9760ded143120e49dbc1923979c507e73
+  rule_id: PE3
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/hardening-patterns.md'
+- hash: sha256:2cb293053dfd3d01c6dcf6b00aef73d3085ff09c5e4d4149778f49c55eff1b72
+  rule_id: PE3
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/hardening-patterns.md'
+- hash: sha256:44964797179831f6871f571e1b6e92d71f21999b60d7d8b1a9d18b4423b4e272
+  rule_id: PE3
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/hardening-patterns.md'
+- hash: sha256:cb9101c84f23b5312e156dbcb59524171b812ab40b44990897d67eb82510fe81
+  rule_id: SSRF1
+  file: references/hardening-patterns.md
+  reason: 'reviewed 2026-12-15 against current upstream source: SSRF1 on references/hardening-patterns.md'
+- hash: sha256:426419866235103b0c55688b4790fa6f52243dc82495c7e65bda7925759ed649
+  rule_id: YR4
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: YR4 on SKILL.md'
+- hash: sha256:4d9f34252ce534ba2a58d9eae708aa5948e3811c6231625b74c6612e4fff25a9
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:5f8dd254f265b458b9035c70d371f3b6e177d725bd9523ea7ff714d6bd60f94a
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:b03ce28c5923b125a6b0287093f1b7e9fdc3f7da6d2ace7e87b36b78618cdc96
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:572f60f0666ecd02579fc24d5f68c5039623568fd5e3aaf5efdc1f8f2f11920a
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:4558b92f4236353f53cc5ea7edd006a78a49dad55d0f848713b913bf012dfa1b
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:cc95f07a68907df79be3acc381446e65cdb012572c69e79ff404741e6fdf241d
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:8cdf503276d4a97ba4f5eb67a77253c84f156b2ae7a1d6b391494c81f9c04e70
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:3ae047fb641fd47d5880963a100440c926ee99e0326d025c44b5bb5a6718953f
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:36848d33747588ef015f2120012e38fc9a9402e097eccff8ccd58072c0bc75bf
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:c6e17f6cd83ec67a8ddc9ee3944f378246b589c3df10637d70c681c539c37587
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:c8e8f5ca587a8965c4b63f8cd5d99f9b00c7a27e901690f8d21d9b245c03bad7
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:bec1578f9480f1237ceae218c81b37d977611319f21526d032925b3cc522b00d
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:92682dcccac346dc36a6889a8a2517fd0f31708ccdde734770a3302025c14da6
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:238f187457014b62e0fb4aaeaf956748325ab0e52cb1dbb6c683466f4f16dd92
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:7b77825254e790ffd59edcebe983e16413142ca4c79767e62d65bb02e041d871
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'

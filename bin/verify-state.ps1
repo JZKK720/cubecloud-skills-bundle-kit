@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 Initialize-BundlePath
 $script:failed = 0
 
-Write-Host '=== CLI CHECK (21) ==='
+Write-Host '=== CLI CHECK (23) ==='
 # This list must match the "CLIs" row in README.md. It previously stopped at 18 and
 # omitted `rea` and `git-wt`, so a missing REA CLI could never be detected while the
 # README still advertised it on PATH. `skillevaluator` is the optional advisory
@@ -12,7 +12,7 @@ $tools = @(
   'skillspector','skills-ref','specify','skillopt-eval','agent-reach','graphify',
   'markitdown','scrapling','uipro','firecrawl','gbrain','headroom',
   'witr','semantica','loop','watch-skill','wigolo','ocr','rea','git-wt',
-  'skillevaluator'
+  'skillevaluator','rust-anything','100x'
 )
 $missing = @()
 foreach ($t in $tools) {

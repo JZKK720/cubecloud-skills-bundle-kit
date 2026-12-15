@@ -3,56 +3,12 @@
 # Format: <name>|<disposition>|<note>
 #   disposition: hand-port   - authored/vendored in upstream/, already gated when written
 #                duplicate   - superseded by a manifest-tracked skill that is installed
-#                cli-owned   - written by a CLI (gbrain/gstack/headroom/skillopt), not by the manifest
+#                cli-owned   - written by a CLI (gbrain/gstack/headroom/skillopt/100x), not by the manifest
 #                extension   - provisioned by a VS Code extension / CLI, never by this bundle
 #
-# Why this file exists: until 2026-11-02 the on-disk count was explained only in README prose,
-# so nothing failed when a new orphan appeared. `check-bundle-integrity.ps1` now asserts that
-# every directory in ~/.agents/skills/ is either a manifest row, a VS Code extension skill, or a
-# row in THIS file. Adding a skill to the bundle without a manifest row fails the gate instead of
-# silently skewing the documented count.
-#
-# AUDIT 2026-11-19: this file claimed 39 skills. **38 were no longer on disk** - the whole
-# `sp-*` and `po-*` Copilot-adaptation set, the six `gstack-*`, both `gbrain-*`,
-# `headroom-workflow`, the three research ports and `huashu-design` had all been cleared, but the
-# allowlist was never pruned, so the gate reported 38 permanent "stale allowlist entry" FAILs.
-# Two entries also became wrong for a different reason: `sp-brainstorm` and `sp-verify` were
-# hand-ports BECAUSE `brainstorming` was gate-blocked and `verification-before-completion` had no
-# row. On 2026-11-19 `brainstorming` was adopted under a reviewed baseline and
-# `verification-before-completion` was confirmed installed and tracked in the README - so both are
-# now real skills and must NOT be allowlisted here.
-#
 # RULE: a row here must correspond to a directory that actually exists. When a skill is removed
-# or adopted as a manifest row, delete its row here in the same change.
+# or adopted as a manifest row, delete its row here in the same change. On this checkout, only
+# the two CLI-owned helpers below are on disk.
 
-# --- the one surviving hand-authored adaptation --------------------------------------
-gstack-review|hand-port|authored in this bundle (README documents it as a custom implementation; no manifest row)
-# --- GCP extension skills (VS Code Google Cloud extensions) ---------------------------
-# Provisioned by the Google Cloud / GKE / BigQuery extensions, never by this bundle. Listed
-# explicitly rather than by prefix so a new GCP skill stays an intentional decision.
-bigquery-basics|extension|Google Cloud extension
-cloud-run-basics|extension|Google Cloud extension
-cloud-sql-basics|extension|Google Cloud extension
-firebase-basics|extension|Firebase extension
-gcloud|extension|Google Cloud extension
-gke-basics|extension|GKE extension
-gke-networking|extension|GKE extension
-gke-security|extension|GKE extension
-google-cloud-recipe-onboarding|extension|Google Cloud extension
-google-cloud-solution-architecture|extension|Google Cloud extension
-
-# --- hyperframes / media skills ------------------------------------------------------
-# `hyperframes` itself is a manifest row (the router). These seven are the per-workflow skills
-# the router pulls on demand via `npx hyperframes skills update <workflow>`, and `media-use`
-# arrives with the media toolchain. Neither path is the manifest.
-hyperframes-animation|cli-owned|npx hyperframes skills update
-hyperframes-audio|cli-owned|npx hyperframes skills update
-hyperframes-cli|cli-owned|npx hyperframes skills update
-hyperframes-core|cli-owned|npx hyperframes skills update
-hyperframes-creative|cli-owned|npx hyperframes skills update
-hyperframes-keyframes|cli-owned|npx hyperframes skills update
-hyperframes-registry|cli-owned|npx hyperframes skills update
-media-use|extension|arrives with the media toolchain
-agent-platform-deploy|extension|Vertex AI / Agent Platform extension (Google Cloud)
-ce-compound|duplicate|gate-blocked upstream (HIGH E4 + HIGH RA1); ce-compound-refresh is the tracked row
-verification-before-completion|hand-port|obra/superpowers v7 skill, installed outside the manifest (no row yet)
+100x|cli-owned|created by the 100x CLI (`100x install`) from DeadInternetStudios/100x-engineer-skill; the root skill stays comment-parked in the manifest because it gates CRITICAL
+unslop-text|cli-owned|pinned helper skill linked by `100x install` from the 100x-engineer-skill vendor/ tree

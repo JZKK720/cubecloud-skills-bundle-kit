@@ -2,6 +2,48 @@
 
 All notable changes to the CubeCloud Skills Bundle.
 
+## [Unreleased] - 2026-12-15
+
+- **Upstream refresh:** all 66 mapped fork mirrors provisioned under `~/dev/forks/JZKK720/`
+  and synced (`Synced: 39, up-to-date/skipped: 10, Failed: 0`; `graphify` manual branch,
+  `caveman` expected divergence). Added mirrors for every previously-missing manifest source
+  (`mattpocock-skills`, `OpenShell`, `rea`, `hyperframes`, `andrej-karpathy-skills`,
+  `i-have-adhd`, `self-learning-skills`, `loopy`, `stop-slop`, `unslop`, `skill-deslop`).
+- **Eight-repo adoption evaluation**
+  (`docs/plans/2026-12-15-upstream-skill-adoption-eval.md`):
+  - Adopted `rust-anything` (1), `leanrea` (1), `icm-architect` (1),
+    `100x-engineer-skill` (12 `100x-*` mode skills + `prove-it`), and `TokenEconomizer`
+    (5 command skills).
+  - Repointed the 7 existing `ui-skills` rows from `ibelick/ui-skills` (now a website/registry)
+    to `ibelick/skills`, and adopted 6 new gate-clean skills (`component-canvas`,
+    `create-canvas`, `device-frames`, `filming-software`, `photographing-software`,
+    `refine-taste`); parked `extract-taste` and `session-reels` as gate-blocked comments.
+  - Parked the root `100x` skill (CRITICAL, 18 findings) as a manifest comment.
+  - Skipped `anomalyco/rune` and `baidu/Unlimited-SVG` (no `SKILL.md`).
+  - Manifest 287 → **314** (312 active + 2 disabled).
+- **CLIs 21 → 23:** added `rust-anything` (npm) and `100x`
+  (`github:DeadInternetStudios/100x-engineer-skill`) to installer Phase 2, Phase 7,
+  `bin/verify-state.ps1`, and `bin/verify-global-bundle.ps1`.
+- **Installer and sync maps:** added 33 upstream mirrors (`$upstreamMirrors`) to
+  `setup/setup-global-skills.ps1` and `bin/sync-fork-upstreams.ps1`; added mirror-directory
+  aliases to `bin/install-missing-skills.ps1`.
+- **Re-baselined 15 previously reviewed skills** whose fingerprint-only baselines stopped
+  matching after the upstream sync (`systematic-debugging`, `improve`, `hallmark`,
+  `taste-skill`, `mcp-builder`, `context-engineering`, `security-and-hardening`,
+  `shipping-and-launch`, `ce-debug`, `diagram-design`, `jev`, `harness-eval`, `hyperframes`,
+  `timesfm-forecasting`, `ffmpeg-skill`, `brainstorming`). Each finding was read against the
+  current source (mostly AE1 relative links, PE3 defensive prose, P2 comment stripping, RP1
+  documented `npx` commands) and re-generated with `skillspector baseline --no-llm -o -`
+  (v2.13.9). Added 3 new baselines (`ce-debug`, `context-engineering`,
+  `shipping-and-launch`); 39 baselines ship in total. The two remaining blocked rows stay
+  documented: `ce-setup`, `debug-openshell-cluster`.
+- **MCP markitdown pin:** `setup/mcp.json.template`, `bin/full-audit.ps1` and
+  `bin/mcp-smoke-test.ps1` now use `uvx --python 3.13 markitdown-mcp@latest`; Python 3.15 has
+  no `onnxruntime` wheel, which made the markitdown MCP smoke test fail on this machine.
+- **Docs/counters:** README, AGENTS.md, SETUP_GUIDE.md and `.github/copilot-instructions.md`
+  reconciled to **314 bundled / 312 active / 312 on disk (310 active + 100x + unslop-text) /
+  23 CLIs / 66 mirrors / 39 baselines**; `check-bundle-integrity.ps1` passes (PASS 18, FAIL 0).
+
 ## [1.9.22] - 2026-11-20
 
 - **Fixed a real defect in `bin/full-audit.ps1` phase 1.** The MCP liveness probe started each

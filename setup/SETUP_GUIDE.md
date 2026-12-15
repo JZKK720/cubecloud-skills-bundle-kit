@@ -28,10 +28,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-global-skills.ps1 -I
 | 0c    | Create directory skeleton (~/.agents/skills, ~/.claude/skills, ~/dev/)                                                                                                                                                                                                                                                       | instant |
 | 1     | Install SkillSpector (security scanner) + skills-ref (spec validator)                                                                                                                                                                                                                                                        | ~2 min  |
 | 1b    | Copy install-skill.ps1 helper + SkillSpector suppression baselines to ~/dev/                                                                                                                                                                                                                                                | instant |
-| 2     | Install 21 CLI tools (uv tool + npm + bun + release binary)                                                                                                                                                                                                                                                                  | ~5 min  |
-| 3     | Clone 41 fork mirrors (22 JZKK720 mirrors + 8 evaluation mirrors + 11 single-repo clones: awesome-design-md, microsoft/SkillOpt, alibaba/open-code-review, EveryInc/compound-engineering-plugin, Shubhamsaboo/awesome-llm-apps, agentskills, tt-a1i/archify, virgiliojr94/book-to-skill, alchaincyf/huashu-design, semantica-agi/semantica, pranshuparmar/witr) (skip with -SkipForks) | ~2 min  |
+| 2     | Install 23 CLI tools (uv tool + npm + bun + release binary)                                                                                                                                                                                                                                                                  | ~5 min  |
+| 3     | Clone 66 fork mirrors (22 JZKK720 mirrors + 8 evaluation mirrors + 10 single-repo clones + 33 upstream mirrors; names may overlap across `$forks`/`$evaluationMirrors` and `$upstreamMirrors`) (skip with -SkipForks) | ~2 min  |
 | 3b    | **Opt-in** (`-IncludeArchifyCli`): write `~/.local/bin/archify.cmd` shim for the archify CLI. Runs `archify doctor` first; skips with a warning if the mirror is absent | instant |
-| 4     | Install 287 manifest entries (285 active + 2 disabled) through the security-gated pipeline; combined with extension/CLI-provisioned skills this yields 332 dirs in `~/.agents/skills/` (plus 3 parked in `skills._disabled/`)                                                                          | ~5 min  |
+| 4     | Install 314 manifest entries (312 active + 2 disabled) through the security-gated pipeline; on this machine 310 active rows + 2 CLI-owned helpers yield 312 dirs in `~/.agents/skills/` (plus 2 parked in `skills._disabled/`)                                                                          | ~5 min  |
 | 5     | Configure 12 MCP servers in VS Code User/mcp.json (and optional alternate editor profiles)                                                                                                                                                                                                                                   | instant |
 | 5b    | Pin Copilot utility models in VS Code User/settings.json (and optional alternate editor profiles)                                                                                                                                                                                                                            | instant |
 | 6     | Create governance docs (README, CONFLICTS, MEMORY_POLICY, UPDATE_POLICY, SCAN_LOG)                                                                                                                                                                                                                                           | instant |
@@ -76,16 +76,16 @@ winget install Microsoft.VisualStudioCode
 - `chat.utilitySmallModel = ollama-models/ornith:9b-q8_0`
 - `chat.byokUtilityModelDefault = mainAgent` (BYOK fallback when a utility flow needs a default)
 
-**21 CLI tools** (on permanent user PATH):
+**23 CLI tools** (on permanent user PATH):
 
 - skillspector, skills-ref, specify, skillopt-eval, agent-reach, graphify, markitdown, scrapling, semantica, skillevaluator (via uv)
-- uipro, firecrawl, loop, wigolo, ocr, **rea** (via npm)
+- uipro, firecrawl, loop, wigolo, ocr, **rea**, **rust-anything**, **100x** (via npm)
 - gbrain (via bun)
 - headroom, watch-skill (via uv; watch-skill from GitHub source)
 - witr (via GitHub release binary — Go binary, no Go toolchain needed)
 - git-wt (worktrunk, via winget — installed under its own name to avoid the `wt` alias conflict)
 
-**287 manifest entries (285 active + 2 disabled) + extension/CLI-provisioned and hand-ported skills = 332 dirs in `~/.agents/skills/`** (discovered by VS Code Copilot without configuration)
+**314 manifest entries (312 active + 2 disabled), yielding 312 dirs in `~/.agents/skills/` on this machine (310 active rows + `100x` + `unslop-text`)** (discovered by VS Code Copilot without configuration)
 
 - superpowers methodology (12 skills): TDD, systematic-debugging, writing/executing-plans, subagent-driven-development, code review, git-worktrees, finishing-branch, writing-skills, using-superpowers, dispatching-parallel-agents
 - ECC agent engineering (35 skills): safety-guard, token-budget-advisor, intent-driven-development, verification-loop, eval-harness, agent-self-evaluation, prompt-optimizer, rules-distill, knowledge-ops, codebase-onboarding, repo-scan, code-tour, search-first, blueprint, strategic-compact, enterprise-agent-ops, production-audit, error-handling, delivery-gate, coding-standards, context-budget, security-review, security-scan, security-bounty-hunter, brand-discovery, brand-voice, frontend-design-direction, make-interfaces-feel-better, continuous-agent-loop, cost-tracking, cost-aware-llm-pipeline, automation-audit-ops, connections-optimizer, mcp-server-patterns, backend-patterns
@@ -103,7 +103,12 @@ winget install Microsoft.VisualStudioCode
 - graphify (folder→knowledge graph, installed via its own CLI)
 - caveman (DISABLED — token compression, opt-in only)
 - oz-skills (14 active): analysis-artifacts, ci-fix, create-pull-request, dbt-model-index, docs-update, github-bug-report-triage, github-issue-dedupe, mcp-builder, scheduler, seo-aeo-audit, slack-qa-investigate, terraform-style-check, web-accessibility-audit, web-performance-audit
-- ui-skills (7 active): ui-skills-root, baseline-ui, create-design-md, fixing-accessibility, fixing-metadata, fixing-motion-performance, improve-ui
+- ui-skills (13 active): ui-skills-root, baseline-ui, create-design-md, fixing-accessibility, fixing-metadata, fixing-motion-performance, improve-ui, component-canvas, create-canvas, device-frames, filming-software, photographing-software, refine-taste
+- rust-anything (1 active): rust-anything — requires `npm install -g rust-anything`
+- leanrea (1 active): leanrea — plain-CLI reverse engineering
+- icm-architect (1 active): icm-architect — folder-structure agent architecture
+- 100x-engineer-skill (13 active): 100x-adhd, 100x-bakeoff, 100x-continue, 100x-grind, 100x-judge, 100x-mockup, 100x-overnight, 100x-report, 100x-setup, 100x-solo, 100x-status, 100x-wrapup, prove-it — requires `npm install -g github:DeadInternetStudios/100x-engineer-skill`; root `100x` skill is gate-blocked
+- TokenEconomizer (5 active): config, microskills, repos, status, toolprune — expect `~/.tokeneconomizer/bin/te.json` after plugin initialization
 - agent-skills (23 active, unique entries): api-and-interface-design, browser-testing-with-devtools, ci-cd-and-automation, code-review-and-quality, code-simplification, context-engineering, debugging-and-error-recovery, deprecation-and-migration, documentation-and-adrs, doubt-driven-development, frontend-ui-engineering, git-workflow-and-versioning, idea-refine, incremental-implementation, interview-me, observability-and-instrumentation, performance-optimization, planning-and-task-breakdown, security-and-hardening, shipping-and-launch, source-driven-development, spec-driven-development, using-agent-skills
 - loop-engineering (5 active): loop-triage, minimal-fix, loop-constraints, loop-verifier, loop-budget
 - changelog-generator (1 active): from ComposioHQ/awesome-claude-skills

@@ -1,0 +1,58 @@
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:3a18019d9aed053e89f04507c45d963999b69b7cf8d4286a8c54158e57212fad
+  rule_id: AST4
+  file: scripts/packs-resolve.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/packs-resolve.py'
+- hash: sha256:fd229dd8dd641c221be390d669c68a768266bdfb104daf30a38a119bb647716d
+  rule_id: AST4
+  file: scripts/packs-resolve.py
+  reason: 'reviewed 2026-12-15 against current upstream source: AST4 on scripts/packs-resolve.py'
+- hash: sha256:e3c39200e39afa6f3e3a28d176ecd5cadb2c33344cb3d0fce1c8b8abdb81693a
+  rule_id: TT2
+  file: scripts/packs-resolve.py
+  reason: 'reviewed 2026-12-15 against current upstream source: TT2 on scripts/packs-resolve.py'
+- hash: sha256:42dc582357ef7381654d2e64d7802e5b0d52a604b774f7824b8a791093036592
+  rule_id: LP3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:4f09a8b568b71100010e87ac46aad4b29bbc64c3c0e805ae363192752993c1bd
+  rule_id: AR2
+  file: references/post-fix-handoff.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on references/post-fix-handoff.md'
+- hash: sha256:c1bb2d7de19399d56d7adfdd64063a489a19853aa57bf821ff563f8be2039b10
+  rule_id: E2
+  file: scripts/packs-resolve.py
+  reason: 'reviewed 2026-12-15 against current upstream source: E2 on scripts/packs-resolve.py'
+- hash: sha256:3ef1b352b61f880e8b1fcd274ab5c7ad58b589000c938d31fb22053f9fa598db
+  rule_id: EA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:ce84538d4c8f7f7d36df7dcb8a9e0866373de6e8186ced26f6088f510086ab6d
+  rule_id: EA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:e30b99433675e6232160bd432539c5c43511fa6454695bfe34766c33dbeafec1
+  rule_id: EA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:995f99bfef695396e2543acebf5374949c65d651a56b2b6fe9d4f8737c4a5dcb
+  rule_id: EA2
+  file: references/investigate.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/investigate.md'
+- hash: sha256:bcef8ea37a45d10a27394754c1637ce99615ec041325f8fd3b79860a3d8dbb92
+  rule_id: EA2
+  file: references/pipeline-mode.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/pipeline-mode.md'
+- hash: sha256:c0922f882bc177767b90480da792d4fe304aa845a058a23dbe4f97f420d20f8a
+  rule_id: EA2
+  file: references/post-fix-handoff.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/post-fix-handoff.md'
+- hash: sha256:6e448b76ca34b7a42862154099648cd6bc2b9701321e2bda18ff46d9b4030446
+  rule_id: EA2
+  file: references/return-to-caller.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on references/return-to-caller.md'

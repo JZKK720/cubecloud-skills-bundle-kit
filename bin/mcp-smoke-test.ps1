@@ -39,7 +39,7 @@ if ($proxyOverride) {
 }
 
 $servers = @(
-  @{name="markitdown"; cmd="python"; args="`"$PSScriptRoot\mcp-handshake-probe.py`" 120 uvx markitdown-mcp@latest"; timeout=150},
+  @{name="markitdown"; cmd="python"; args="`"$PSScriptRoot\mcp-handshake-probe.py`" 120 uvx --python 3.13 markitdown-mcp@latest"; timeout=150},
   @{name="skillspector"; cmd="skillspector"; args="--help"; timeout=15},
   @{name="firecrawl"; cmd="npm"; args="view firecrawl-mcp version"; timeout=15},
   @{name="scrapling"; cmd="scrapling"; args="mcp --help"; timeout=15},

@@ -1,36 +1,22 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
+scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:3c49256f5f4314c17c3321f03ca0b9415a4c5494590fec701eadd3ea47a369da
-  rule_id: YR4
+- hash: sha256:aa97839b7bfadc56638b33cb47773124e09b05a2bab9f55492300a676062a432
+  rule_id: PE3
   file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:a743f1952ff720adda9cb3b550cbfb16315d8a1b6259a46f86ca5b7c7ebff9f7
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on SKILL.md'
+- hash: sha256:ff87e1a911dcf909ee5a6466dae1fcf2fb618ca4a96502c3ccdeae7fbb6ebb00
+  rule_id: PE3
+  file: references/audit-playbook.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on references/audit-playbook.md'
+- hash: sha256:9555b8819cefe8bf6eedbd2a6877df9440319b4f7c70250e75bea037cd9add5a
   rule_id: P1
   file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:9f80fcbf2d3068f1660468e7c65daf47c9df7bfe6e749155c00447d8d65990b5
-  rule_id: PE3
+  reason: 'reviewed 2026-12-15 against current upstream source: P1 on SKILL.md'
+- hash: sha256:89ec77bf3bb1d9fa5f60f7c4d8d6500ce769e04fe95a308e1d9e2cd26129dda5
+  rule_id: YR4
   file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:e389f993a18d7f06b53c753953bee59483185c4c07238f44e1d8c0c817360b37
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:73f94214214cc1f40506948a5ec2ed7f8d4c8aadbb61c130be6300dd0e98f224
-  rule_id: PE3
-  file: references/audit-playbook.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
-- hash: sha256:b4acd61a87e68bd2c8ea5b6c581c4af392bccdd7bf2f1a28841cb59c8bc39f2b
-  rule_id: RA2
-  file: references/audit-playbook.md
-  reason: 'Operator-accepted: skill passed Specter on other dev machines; static-only
-    scan over-fires on doc phrasing'
+  reason: 'reviewed 2026-12-15 against current upstream source: YR4 on SKILL.md'

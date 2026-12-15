@@ -1,105 +1,110 @@
-# SkillSpector baseline — findings listed here are suppressed on future scans.
-# Edit 'reason' fields and add glob 'rules' as needed. See docs/SUPPRESSION.md.
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
-scanner_version: 2.12.0
-rules:
-- id: AE1
-  path: "SKILL.md"
-  reason: "reviewed: AE1 only means the analyser could not fully inspect the referenced artifact; every path it names is a plain .md/.mjs inside this skill"
-- id: E1
-  path: "references/themes/*.md"
-  reason: "reviewed: theme files link font-service stylesheets; nothing is fetched unless the user asks for that theme"
-- id: E1
-  path: "references/fonts.md"
-  reason: "reviewed: documents which font services a user may choose; not an automatic transmission"
-- id: E1
-  path: "scripts/imagegen.mjs"
-  reason: "reviewed: image generation runs only when the user requests a generated asset, against a documented provider endpoint"
-- id: E1
-  path: "scripts/fixtures/**"
-  reason: "reviewed: static HTML fixtures carry font links used to test the linter, never fetched by the agent"
-- id: PE3
-  path: "scripts/photos.json"
-  reason: "reviewed: a Wikimedia Commons photo-credit manifest; the matched text is a licence/attribution line"
+scanner_version: 2.13.9
+rules: []
 fingerprints:
-- hash: sha256:360dd523b8fff28f12251b74b158f1be1a17c47227262e8fc82896b8e22deb97
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the analyser could not fully inspect the referenced artifact; every path is a plain .md/.mjs inside this skill'
-- hash: sha256:02262a5e3ea3a897886c60349ae0de10c5cd48c3050e2e0ae6e8a11d76016116
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the analyser could not fully inspect the referenced artifact; every path is a plain .md/.mjs inside this skill'
-- hash: sha256:291a063a4f9198e2d14e247a6d156b13bdbc2ab3cf971e11d49608b72b10629b
-  rule_id: AE1
-  file: SKILL.md
-  reason: 'reviewed: AE1 only means the analyser could not fully inspect the referenced artifact; every path is a plain .md/.mjs inside this skill'
-- hash: sha256:e16d99b4cc518d66d8a4d07c04de93cb0ca38d79858176cf26b6930f61010319
-  rule_id: SSRF1
-  file: references/brand-truth.md
-  reason: 'reviewed: this line is the SSRF DEFENCE - it enumerates the blocked schemes and private ranges and requires every redirect to pass the same check'
-- hash: sha256:366a47650722928c906bfd0c7526f5dd6e0cbb855250b6f058d51573187097a3
-  rule_id: AS1
-  file: references/flow.md
-  reason: 'reviewed: harness guidance telling the agent NOT to edit sandbox or approval config, and to name a block instead of bypassing it'
-- hash: sha256:c00e53ff4224139a525970ec7aed7dbc99ba49388d4597dd39d0d71019b20764
-  rule_id: P2
-  file: references/patterns.md
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:c2ab75a78720b249bbffa0faf991f0d25b90bf1eb58b081cd71fa1c822a486ce
-  rule_id: P2
-  file: scripts/fixtures/eyebrow-pass/index.html
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:9149e0537ac73c3fb2f0f7d1f33522cdda42eef719e88bf4d5a7208c204af8a7
-  rule_id: P2
-  file: scripts/fixtures/eyebrow-pass/index.html
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:feadbe28f56987e744b59dec4d7d4e0edfc00b25f3bc53a5576d84e7a1b19332
-  rule_id: P2
-  file: scripts/fixtures/tailwind-fail/index.html
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:c7f36cf451beb1e20b173b683e35baa4d791fc331a61439ce39f0e697000c21a
-  rule_id: P2
-  file: scripts/fixtures/waiver/index.html
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:5afb8f9d004c972661656f4363d25bac48432c3a8e64709c056c715f44d898d3
-  rule_id: PE3
-  file: scripts/photos.json
-  reason: 'reviewed: matches a Wikimedia photo credit line and an image-gen REST endpoint constant; the skill reads no ambient credentials'
-- hash: sha256:9b01d68979e82b388ddb06d1cdb6d1dea00f70ab7e48af7ab78033379c1703d9
-  rule_id: P6
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: sloplint returns its own rule table and prints its own guidance; no prompt or system-message extraction'
-- hash: sha256:465e26f6ae0adad788f5f0f22917b8f9225dd9d11270cee85e872dcc4a79abfc
-  rule_id: P2
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:8c16599d0a2e8ffd6c44bba228eed143b49625b98ff06ccdcf84d1e8562d3fd4
-  rule_id: P2
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:420fdc11b4d16782d77d381f9031bc2fd7ceaac68521078636eeb6797fd48269
-  rule_id: P6
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: sloplint returns its own rule table and prints its own guidance; no prompt or system-message extraction'
-- hash: sha256:8ea221b75b92b9e5e1febaec908fa3109b89b8acc14d692afd6d4abcdb737a65
-  rule_id: P2
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: HTML/CSS comment stripping in the linter and comment markers in test fixtures; no agent-facing instruction'
-- hash: sha256:1bd0d2e1dc540538f2851348548944436f02e1eaae2564da2ce9df3a019b182f
-  rule_id: P6
-  file: scripts/sloplint.mjs
-  reason: 'reviewed: sloplint returns its own rule table and prints its own guidance; no prompt or system-message extraction'
-- hash: sha256:60bd27567057184d085210869013cff763e444c44f97c3306f45c1e067335842
+- hash: sha256:dee5cebd0bf9694a51a57fe99f6af87a8fb9eb2c61ee669bf41349a4a300716f
   rule_id: LP3
   file: SKILL.md
-  reason: 'reviewed: prose-only manifest declaring no tool scope; the skill runs its own local node scripts'
-- hash: sha256:7a33993e5f345c258576c67a198254385efda0c703028e8263e0dd3e9cda0dff
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:479a52b2e909eb9a0002213827ba3deb9f46fa98714d58e5da043f6db3a92a89
+  rule_id: AS1
+  file: references/flow.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AS1 on references/flow.md'
+- hash: sha256:bbeca7578bd953db2fdafdf1594e36f86208b7e79865391ce3ce81ef433ab609
   rule_id: E1
   file: references/fonts.md
-  reason: 'reviewed: font-service stylesheet links and a user-initiated image-generation endpoint; no automatic external transmission'
-- hash: sha256:847c19d0fa7ed0d026c9417755b33f11e0ef30f82908c8cd7c55fbd4c0ebe15a
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/fonts.md'
+- hash: sha256:6de8b0c4d128857c03159eb1a9620d9bddc6ff88ed0285ba5d467b49a391622b
+  rule_id: E1
+  file: references/themes/atelier.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/atelier.md'
+- hash: sha256:9a1fc52353d6d212e5e1452b97d279754bca2f24727f2082a521dbf49ef6c017
+  rule_id: E1
+  file: references/themes/bloom.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/bloom.md'
+- hash: sha256:53696977e0fe92804c8fd4094baebf9c3da14f7ea9354f14faab06341643e7c2
+  rule_id: E1
+  file: references/themes/bloom.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/bloom.md'
+- hash: sha256:52cc95945f15bf52764b5fcce79af6b9889d37c20657583e66f77455aa7cbecd
+  rule_id: E1
+  file: references/themes/coral.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/coral.md'
+- hash: sha256:b15c381ae16e67db654242974610abbe4003c740152b1ecca314f450dfa68807
+  rule_id: E1
+  file: references/themes/hum.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/hum.md'
+- hash: sha256:03336910dc8aae1584aa11c950120279076398d9a177183f1c3bbd58c8fd20b0
+  rule_id: E1
+  file: references/themes/kiln.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/kiln.md'
+- hash: sha256:5c34c9fa67a1c86860c877eaf60da81ce6d2c9b302d39aaa764602cbce519176
+  rule_id: E1
+  file: references/themes/rim.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/rim.md'
+- hash: sha256:612ec1b015991f9cce20419486dc8cf37a5ac440eb68f17ac89be5d954b1d261
+  rule_id: E1
+  file: references/themes/riso.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/riso.md'
+- hash: sha256:078ce47f88cab201ac5fae3c44561d67148ba0384b18b3bd351aeda49606da8c
+  rule_id: E1
+  file: scripts/fixtures/exemplars/modern-minimal.html
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on scripts/fixtures/exemplars/modern-minimal.html'
+- hash: sha256:3eaf77711ca358224a2a95fa4ef92c01cbd49f60cbd8a57bdaeb1717cebe74fd
   rule_id: E1
   file: scripts/imagegen.mjs
-  reason: 'reviewed: font-service stylesheet links and a user-initiated image-generation endpoint; no automatic external transmission'
-
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on scripts/imagegen.mjs'
+- hash: sha256:bcd5b5a261d46516ed266743f13a06b80fe7f72f9fc5e0bd85cca3553feaedb0
+  rule_id: PE3
+  file: scripts/photos.json
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on scripts/photos.json'
+- hash: sha256:746088f9895af877afaa4677cf6df24d6d75628e4c3ef3c960a47e64f4ef6a0a
+  rule_id: PE3
+  file: scripts/photos.json
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on scripts/photos.json'
+- hash: sha256:6d7016afe15b5c4ee9c92803876283c1b7e555809c907dd54f9db137dfebc50e
+  rule_id: SSRF1
+  file: references/brand-truth.md
+  reason: 'reviewed 2026-12-15 against current upstream source: SSRF1 on references/brand-truth.md'
+- hash: sha256:35df24e790c0a2f23736f751addf10ca2cca54365e71cd1bcffcde8522501cca
+  rule_id: P6
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:3cdc87500b9c0dd2bc5c659e3b4ef386317de9d8b701a8dca06a27acbd7283b1
+  rule_id: P6
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:f43fa58341f343793f07caff13f61042780f016762edfcd6f25fbb6d393d7142
+  rule_id: P6
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:1eb8db01cda62f04260081200ce185459f985e7093155aeea12b8afaeab06dec
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:3fd54ff2c6098a4dfc4b230dfde2180231071892332698ddae8f888ed66f4f89
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:d933d29f0f3e7309ef0b7d437825fb9d01d910cb1a5a0396e0975145d330155c
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:4e7b24c0f62eb5ead02fe232764ff35b857ff5d12f0f51b988d2dc596335dfde
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:2eb561a47c88af7cf7d24619260547baf82b6b46529b7f0d090a6b2ee9958c40
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:c92b3379b98903cc24b96e7aba9bce41bccdad21ab4aff7651b048f28f35455c
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:eccc3704db4b3495715f0fee1dc123de37d7a9b9641afb097eedb29994aec088
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'

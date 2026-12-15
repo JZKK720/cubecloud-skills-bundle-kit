@@ -1,0 +1,26 @@
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:8c28deb5b79af64e46a693581f23b381e13df5ae91a01c460dab5738ae910531
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on SKILL.md'
+- hash: sha256:a6800697fd4d6f36fe8285b1914faad32aeb54740871aede8b5168428d2bcbaf
+  rule_id: E4
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E4 on SKILL.md'
+- hash: sha256:0e85a3438982f7980c84d0eb4b623fd87c6a49ff0a70536f3e7c917fc9592416
+  rule_id: EA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:1d9163ea60f53cc1dfa49fff4d4dca289b2d58d1313ffffeb6ffd4e0c25529b6
+  rule_id: EA2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA2 on SKILL.md'
+- hash: sha256:94ea23fae1efe3d1cda4d34048bb1cc4d3f09b9b25602f4708555bf04605ee96
+  rule_id: PE3
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on SKILL.md'

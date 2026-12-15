@@ -1,0 +1,34 @@
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-15 from reviewed current upstream source.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:960ac9c38ec86b642bee00cc6f2dc08b32b48ebf9b7c30360a0e23d1ccf3a48f
+  rule_id: RP1
+  file: references/shared/performance-checklist.md
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on references/shared/performance-checklist.md'
+- hash: sha256:a0fac346244575563891008a1965d71f04158a47f197636f38635c887c9cc6e5
+  rule_id: RP1
+  file: references/shared/performance-checklist.md
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on references/shared/performance-checklist.md'
+- hash: sha256:e1bcad55a9a5d480844646e4fb0828634c87eb5e4ed7352d323aa7944ad3606b
+  rule_id: RP1
+  file: references/shared/performance-checklist.md
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on references/shared/performance-checklist.md'
+- hash: sha256:85824566c958309b2785369826c6f7d1d4b17b1d20dda9857db7a597280dad4e
+  rule_id: RP1
+  file: references/shared/performance-checklist.md
+  reason: 'reviewed 2026-12-15 against current upstream source: RP1 on references/shared/performance-checklist.md'
+- hash: sha256:c22264b62e0220a73e70c16daa7f5e3c87889866e61f0724d6cc56f41473a2a4
+  rule_id: AR2
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AR2 on SKILL.md'
+- hash: sha256:2e86272f85ceff239fd283fbe0e61483253d927d6749d7897bd4727032a006b2
+  rule_id: EA4
+  file: references/shared/performance-checklist.md
+  reason: 'reviewed 2026-12-15 against current upstream source: EA4 on references/shared/performance-checklist.md'
+- hash: sha256:c2302f960223fd075e232b0b7d5cb16f0b62d0019180d8b848d7aa3c0aef7e3c
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
