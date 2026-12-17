@@ -130,6 +130,35 @@ function Set-JsoncSetting([string]$Path, [hashtable]$Values) {
   [System.IO.File]::WriteAllText($Path, $content, [System.Text.UTF8Encoding]::new($false))
 }
 
+# VS Code does NOT substitute ${env:NAME} in mcp.json server definitions (verified 2026-12-17:
+# the skillopt entry using ${env:USERPROFILE} was dropped from the synced customization bundle,
+# while the same entry with a literal path was included). Expand placeholders at write time so
+# the template can stay portable and the live file stays loadable.
+function Expand-McpEnvPlaceholders($Value) {
+  if ($null -eq $Value) { return $null }
+  if ($Value -is [string]) {
+    return [regex]::Replace($Value, '\$\{env:([^}]+)\}', {
+      param($m)
+      $name = $m.Groups[1].Value
+      $resolved = [Environment]::GetEnvironmentVariable($name)
+      if ([string]::IsNullOrEmpty($resolved)) { $m.Value } else { $resolved }
+    })
+  }
+  if ($Value -is [pscustomobject]) {
+    $copy = [ordered]@{}
+    foreach ($p in $Value.PSObject.Properties) {
+      $copy[$p.Name] = Expand-McpEnvPlaceholders $p.Value
+    }
+    return [pscustomobject]$copy
+  }
+  if ($Value -is [System.Collections.IEnumerable]) {
+    $items = New-Object System.Collections.ArrayList
+    foreach ($item in $Value) { [void]$items.Add((Expand-McpEnvPlaceholders $item)) }
+    return ,$items.ToArray()
+  }
+  return $Value
+}
+
 # ============================================================
 # PHASE 0: PREREQUISITES
 # ============================================================
@@ -804,27 +833,38 @@ if (Test-Path $mcpTemplate) {
     $profileName = Split-Path (Split-Path $editorUserDir -Parent) -Leaf
     $mcpDest = Join-Path $editorUserDir "mcp.json"
 
+    # Expand ${env:NAME} placeholders before writing: VS Code does not resolve them in mcp.json
+    # server definitions, so a placeholder path makes VS Code drop the server (2026-12-17).
+    $template = Get-Content $mcpTemplate -Raw | ConvertFrom-Json
+    foreach ($prop in $template.servers.PSObject.Properties) {
+      $prop.Value = Expand-McpEnvPlaceholders $prop.Value
+    }
+
     # Preserve existing servers if mcp.json already exists
     if (Test-Path $mcpDest) {
       try {
         $existing = Get-Content $mcpDest -Raw | ConvertFrom-Json
-        $template = Get-Content $mcpTemplate -Raw | ConvertFrom-Json
-        # Merge: add template servers that don't exist
+        # Add template servers that don't exist, and refresh any entry that still carries an
+        # unexpanded ${env:...} placeholder (written by an earlier installer run).
         foreach ($prop in $template.servers.PSObject.Properties) {
-          if (-not $existing.servers.PSObject.Properties[$prop.Name]) {
+          $current = $existing.servers.PSObject.Properties[$prop.Name]
+          if (-not $current) {
             $existing.servers | Add-Member -MemberType NoteProperty -Name $prop.Name -Value $prop.Value
+          }
+          elseif (($current.Value | ConvertTo-Json -Depth 10) -match '\$\{env:') {
+            $current.Value = $prop.Value
           }
         }
         $existing | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
         Write-OK "[$profileName] Merged MCP servers into existing mcp.json"
       }
       catch {
-        Copy-Item $mcpTemplate $mcpDest -Force
+        $template | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
         Write-OK "[$profileName] Replaced mcp.json with template (existing was invalid)"
       }
     }
     else {
-      Copy-Item $mcpTemplate $mcpDest -Force
+      $template | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
       Write-OK "[$profileName] Created mcp.json from template"
     }
   }

@@ -4,6 +4,14 @@ All notable changes to the CubeCloud Skills Bundle.
 
 ## [Unreleased] - 2026-12-17
 
+- **`skillopt` MCP server was silently dropped by VS Code.** Its `mcp.json` entry used
+  `${env:USERPROFILE}` placeholders, and VS Code does not substitute that syntax in `mcp.json`
+  server definitions — every synced customization bundle carried the other 13 servers and
+  omitted `skillopt` (proved by experiment: replacing the placeholders with the literal path
+  made the next sync include it). The installer's Phase 5 now expands `${env:NAME}` in the
+  template before writing `mcp.json` (and refreshes any existing entry that still has a
+  placeholder), and `bin/validate-mcp.ps1` fails when a server entry contains an unexpanded
+  placeholder so this cannot regress silently.
 - **`watch-skill` MCP server was dead on this machine.** Upstream lists `fastmcp` in its
   optional `[mcp]` extra, so the bare `uv tool install` in the installer produces a CLI that
   answers `serve --help` yet dies at runtime with `ModuleNotFoundError: No module named

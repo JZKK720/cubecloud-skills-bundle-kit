@@ -44,6 +44,18 @@ Write-Output ""
 Write-Output "scrapling args: $($m.servers.scrapling.args -join ', ')"
 Write-Output "graphify args: $($m.servers.graphify.args -join ', ')"
 
+# VS Code does not substitute ${env:NAME} in mcp.json server definitions: an entry whose
+# args/env still carry a placeholder is silently dropped from the agent-host MCP inventory
+# (verified 2026-12-17 with skillopt). The installer expands placeholders before writing, so
+# this should never fire on a config it produced.
+foreach ($prop in $m.servers.PSObject.Properties) {
+  $json = $prop.Value | ConvertTo-Json -Depth 10
+  if ($json -match '\$\{env:') {
+    Write-Output "FAIL server '$($prop.Name)' still has an unexpanded `${env:...} placeholder; VS Code will not load it"
+    exit 1
+  }
+}
+
 # Expected bundle servers are declared once, in setup/mcp.json.template. Read them from there
 # instead of hardcoding a second copy that silently drifts.
 $repoRoot = Get-BundleRoot $PSScriptRoot
