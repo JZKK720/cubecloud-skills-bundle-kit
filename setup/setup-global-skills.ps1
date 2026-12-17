@@ -855,16 +855,16 @@ if (Test-Path $mcpTemplate) {
             $current.Value = $prop.Value
           }
         }
-        $existing | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
+        [System.IO.File]::WriteAllText($mcpDest, ($existing | ConvertTo-Json -Depth 10) + "`r`n", [System.Text.UTF8Encoding]::new($false))
         Write-OK "[$profileName] Merged MCP servers into existing mcp.json"
       }
       catch {
-        $template | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
+        [System.IO.File]::WriteAllText($mcpDest, ($template | ConvertTo-Json -Depth 10) + "`r`n", [System.Text.UTF8Encoding]::new($false))
         Write-OK "[$profileName] Replaced mcp.json with template (existing was invalid)"
       }
     }
     else {
-      $template | ConvertTo-Json -Depth 10 | Out-File $mcpDest -Encoding UTF8
+      [System.IO.File]::WriteAllText($mcpDest, ($template | ConvertTo-Json -Depth 10) + "`r`n", [System.Text.UTF8Encoding]::new($false))
       Write-OK "[$profileName] Created mcp.json from template"
     }
   }
