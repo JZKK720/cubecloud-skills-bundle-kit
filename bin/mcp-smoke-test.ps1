@@ -50,7 +50,9 @@ $servers = @(
   # launches `npx -y @cobusgreyling/loop-mcp-server@1.0.0`. Probe the real command with a real
   # initialize, so this cannot pass/fail on a stale path.
   @{name="loop-engineering"; cmd="python"; args="`"$PSScriptRoot\mcp-handshake-probe.py`" 120 npx -y @cobusgreyling/loop-mcp-server@1.0.0"; timeout=150},
-  @{name="watch-skill"; cmd="watch-skill"; args="serve --help"; timeout=15},
+  # `serve --help` only imports the CLI layer and exits 0 even when the MCP server cannot
+  # start (fastmcp missing). Probe the real server with an initialize + tools/list handshake.
+  @{name="watch-skill"; cmd="python"; args="`"$PSScriptRoot\mcp-handshake-probe.py`" 120 watch-skill serve"; timeout=150},
   @{name="wigolo"; cmd="npx"; args="-y wigolo --help"; timeout=20},
   @{name="skillopt"; cmd="python"; args="`"$PSScriptRoot\skillopt-mcp-probe.py`""; timeout=20},
   # A stdio MCP server never answers `--help`; it blocks on stdin, so that probe could only

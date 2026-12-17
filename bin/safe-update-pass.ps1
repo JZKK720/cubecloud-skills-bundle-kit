@@ -88,6 +88,18 @@ Invoke-Logged "Repair skills-ref deterministically" {
   Write-OK "skills-ref reinstalled"
 }
 
+Invoke-Logged "Repair watch-skill deterministically (fastmcp extra)" {
+  # Upstream lists fastmcp in its optional [mcp] extra, so a bare install leaves
+  # `watch-skill serve` dying with ModuleNotFoundError: fastmcp. Verified 2026-12-17.
+  try { uv tool uninstall watch-skill | Out-Null } catch {}
+  uv tool install --python 3.13 --with "fastmcp>=3.4,<4" "git+https://github.com/oxbshw/watch-skill.git"
+  if ($LASTEXITCODE -ne 0) {
+    Write-Fail "watch-skill reinstall failed"
+    exit 1
+  }
+  Write-OK "watch-skill reinstalled with fastmcp"
+}
+
 Invoke-Logged "Repair scrapling deterministically (mcp pinned < 2)" {
   # scrapling[ai] declares `mcp>=1.27.0` with no upper bound. A plain `uv tool upgrade --all`
   # therefore pulls mcp 2.x, which renamed `mcp.server.fastmcp` -> `mcp.server.mcpserver`;

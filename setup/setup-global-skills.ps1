@@ -86,13 +86,18 @@ function Set-JsoncSetting([string]$Path, [hashtable]$Values) {
   foreach ($entry in $Values.GetEnumerator()) {
     $escapedKey = [regex]::Escape($entry.Key)
     $pattern = '(?m)^\s*"' + $escapedKey + '"\s*:\s*"[^"]*"\s*,?\s*$'
-    $replacementLine = "  `"$($entry.Key)`": `"$($entry.Value)`","
+    $lineBody = "  `"$($entry.Key)`": `"$($entry.Value)`""
 
-    if ($content -match $pattern) {
-      $content = [regex]::new($pattern).Replace($content, $replacementLine, 1)
+    $match = [regex]::Match($content, $pattern)
+    if ($match.Success) {
+      # Keep the original trailing comma state so replacing the last property does not
+      # introduce a trailing comma before the closing brace (invalid JSON, seen 2026-12-17).
+      $keepsComma = $match.Value.TrimEnd().EndsWith(',')
+      $replacement = $lineBody + $(if ($keepsComma) { ',' } else { '' })
+      $content = [regex]::new($pattern).Replace($content, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $replacement }, 1)
     }
     else {
-      $null = $missingLines.Add($replacementLine)
+      $null = $missingLines.Add($lineBody + ',')
     }
   }
 
@@ -101,9 +106,17 @@ function Set-JsoncSetting([string]$Path, [hashtable]$Values) {
     $insertBlock = ($missingLines -join "`r`n")
     if ($content.EndsWith('}')) {
       $content = $content.Substring(0, $content.Length - 1).TrimEnd()
+      # Without a separator the appended entries produce invalid JSON; VS Code then
+      # fails to parse settings.json (observed 2026-12-17).
+      if (-not $content.EndsWith('{') -and -not $content.EndsWith(',')) {
+        $content += ','
+      }
       if (-not $content.EndsWith("`r`n") -and -not $content.EndsWith("`n")) {
         $content += "`r`n"
       }
+      # The replacement lines each carry a trailing comma; the last one in the block
+      # directly precedes the closing brace, so drop it.
+      $insertBlock = $insertBlock.TrimEnd().TrimEnd(',')
       $content += $insertBlock + "`r`n}`r`n"
     }
     else {
@@ -326,7 +339,10 @@ $pyTools = @(
   # gate - see the comment in Phase 1. Adds quality scoring, harness compatibility and
   # semantic overlap on top of the skillspector scan the bundle already runs.
   @{name = "skillevaluator"; pkg = "skillevaluator"; py = "3.13" },
-  @{name = "watch-skill"; pkg = "git+https://github.com/oxbshw/watch-skill.git"; py = "3.13" },
+  # watch-skill declares fastmcp under its optional [mcp] extra, so the bare package
+  # installs without it and `watch-skill serve` dies with ModuleNotFoundError: fastmcp.
+  # Verified 2026-12-17: --with fastmcp>=3.4,<4 makes the MCP server answer (39 tools).
+  @{name = "watch-skill"; pkg = "git+https://github.com/oxbshw/watch-skill.git"; py = "3.13"; with = @("fastmcp>=3.4,<4") },
   # semantica (semantica-agi/semantica, MIT): Python knowledge-graph library.
   # Ships 17 plugin skills at plugins/skills/*/SKILL.md. Requires Python 3.10+.
   @{name = "semantica"; pkg = "semantica"; py = "3.13" }

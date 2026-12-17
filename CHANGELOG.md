@@ -2,6 +2,24 @@
 
 All notable changes to the CubeCloud Skills Bundle.
 
+## [Unreleased] - 2026-12-17
+
+- **`watch-skill` MCP server was dead on this machine.** Upstream lists `fastmcp` in its
+  optional `[mcp]` extra, so the bare `uv tool install` in the installer produces a CLI that
+  answers `serve --help` yet dies at runtime with `ModuleNotFoundError: No module named
+  'fastmcp'` — which is exactly what VS Code logged for the `watch-skill` server. Fixed the
+  install entry to pass `--with fastmcp>=3.4,<4` (verified: handshake returns 39 tools), added
+  the same deterministic repair to `bin/safe-update-pass.ps1` (a plain `uv tool upgrade --all`
+  re-breaks it), and replaced the smoke-test's `serve --help` probe with a real JSON-RPC
+  handshake so a dead server can no longer pass.
+- **`Set-JsoncSetting` could emit invalid JSON.** Appending missing settings without a comma
+  after the previous property, or replacing the last property with a trailing comma, produced
+  an unparseable `settings.json` (VS Code logged `MCP migration: Failed to parse MCP config …
+  Expected ',' or '}'`). Separator handling is now added and the trailing comma is preserved
+  from the replaced line; verified against five JSON edge cases.
+- **VS Code `settings.json` on this machine repaired** (it was invalid from the earlier write),
+  original kept as `settings.json.bak-20261217`.
+
 ## [Unreleased] - 2026-12-15
 
 - **Upstream refresh:** all 66 mapped fork mirrors provisioned under `~/dev/forks/JZKK720/`
