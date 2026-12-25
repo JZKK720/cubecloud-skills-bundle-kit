@@ -1109,11 +1109,13 @@ RinDig/icm-architect|icm-architect|.|
 
 # --- 100x-engineer-skill (DeadInternetStudios/100x-engineer-skill, MIT) ---
 # Root `100x` skill is SkillSpector exit 1 CRITICAL (18 findings: AS1/EA5/PE3/RA1); parked.
-# The 12 mode skills each gate exit 0 (0-7/100 LOW) and validate with skills-ref.
+# The 13 mode skills each gate exit 0 (0-7/100 LOW) and validate with skills-ref.
+# Upstream added `100x-cook` in v0.2.0 (2026-12-24 refresh); gate exit 0, 0/100 LOW.
 # Requires the `100x` CLI on PATH (npm github:DeadInternetStudios/100x-engineer-skill) + Node 22.
 DeadInternetStudios/100x-engineer-skill|100x-adhd|skills/100x-adhd|
 DeadInternetStudios/100x-engineer-skill|100x-bakeoff|skills/100x-bakeoff|
 DeadInternetStudios/100x-engineer-skill|100x-continue|skills/100x-continue|
+DeadInternetStudios/100x-engineer-skill|100x-cook|skills/100x-cook|
 DeadInternetStudios/100x-engineer-skill|100x-grind|skills/100x-grind|
 DeadInternetStudios/100x-engineer-skill|100x-judge|skills/100x-judge|
 DeadInternetStudios/100x-engineer-skill|100x-mockup|skills/100x-mockup|
@@ -1124,7 +1126,8 @@ DeadInternetStudios/100x-engineer-skill|100x-solo|skills/100x-solo|
 DeadInternetStudios/100x-engineer-skill|100x-status|skills/100x-status|
 DeadInternetStudios/100x-engineer-skill|100x-wrapup|skills/100x-wrapup|
 # Standalone companion skill: gate exit 0, 0/100 LOW; MIT, no runtime dependency.
-DeadInternetStudios/100x-engineer-skill|prove-it|standalone/prove-it|
+# MOVED UPSTREAM 2026-12-23 (commit 908b8e84): standalone/prove-it -> test/standalone/prove-it.
+DeadInternetStudios/100x-engineer-skill|prove-it|test/standalone/prove-it|
 # PARKED (2026-12-15): CRITICAL do_not_install (AS1/EA5/PE3/RA1 across references/).
 # DeadInternetStudios/100x-engineer-skill|100x|skills/100x|
 

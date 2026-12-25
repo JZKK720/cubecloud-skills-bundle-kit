@@ -8,7 +8,8 @@
 #
 # RULE: a row here must correspond to a directory that actually exists. When a skill is removed
 # or adopted as a manifest row, delete its row here in the same change. On this checkout, only
-# the two CLI-owned helpers below are on disk.
+# the two CLI-owned helpers and the hand-authored gstack-review port are on disk.
 
 100x|cli-owned|created by the 100x CLI (`100x install`) from DeadInternetStudios/100x-engineer-skill; the root skill stays comment-parked in the manifest because it gates CRITICAL
 unslop-text|cli-owned|pinned helper skill linked by `100x install` from the 100x-engineer-skill vendor/ tree
+gstack-review|hand-port|authored in this bundle (README documents it as a custom implementation; vendored at upstream/gstack-review, no manifest row — the manifest comment explains why)

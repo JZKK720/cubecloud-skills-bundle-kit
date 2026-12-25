@@ -1,8 +1,8 @@
 # 🧊 CubeCloud Skills Bundle
 
-> One-command setup for a full **VS Code Copilot Chat** agent-skills stack on Windows — 314 bundled skills (314 on disk), 23 CLIs, 12 MCP servers, and a 74-site design-system library, all security-gated.
+> One-command setup for a full **VS Code Copilot Chat** agent-skills stack on Windows — 315 bundled skills (343 on disk), 23 CLIs, 12 MCP servers, and a 74-site design-system library, all security-gated.
 
-[![Skills](https://img.shields.io/badge/skills-314%20bundled-2ea44f)](#what-you-get)
+[![Skills](https://img.shields.io/badge/skills-315%20bundled-2ea44f)](#what-you-get)
 [![CLIs](https://img.shields.io/badge/CLIs-23-blue)](#clis-installed)
 [![MCP servers](https://img.shields.io/badge/MCP%20servers-12-purple)](#mcp-servers)
 [![Security gate](https://img.shields.io/badge/security%20gate-SkillSpector-green)](#security-model)
@@ -22,8 +22,8 @@ VS Code Copilot Chat gets dramatically more powerful when you give it **skills**
 
 |                    | Count   | What                                                                                                                                                                                                                                                                                                                                                                                            |
 | ------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🧠 Skills on disk  | **314** | In `~/.agents/skills/`, so Copilot discovers them without configuration. **314** are bundle-installed from `skills-list.csv` (**312 active + 2 disabled**), of which **312 active rows are actually present** (both previously blocked rows `ce-setup` and `debug-openshell-cluster` now install under reviewed baselines); the other **2** are CLI-owned helpers (`100x`, `unslop-text`) declared in [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt). 312 + 2 = 314, plus the 2 parked dirs. Covers superpowers methodology, ui-skills, agent-skills, ECC agent engineering, Azure patterns, design systems, code review, debugging, archify diagrams, jev typed-decision skills + the local laya decision model, the impeccable design-methodology series, the writing-quality / anti-AI-slop suite (humanizer, no-ai-slop, stop-slop, humanize, unslop, deslop), the mattpocock engineering/productivity series (grilling, grill-me, handoff, writing-for-agents, wizard, retro, domain-modeling, codebase-design), the NVIDIA OpenShell sandbox-security series (openshell-cli, generate-sandbox-policy, debug-inference — `debug-openshell-cluster` is gate-blocked), local FFmpeg video/audio editing (`ffmpeg-skill`, 42 tools), the Elephant & Goldfish spec-first workflow (`egm-lite`/`egm-draft`/`egm-resolve`/`egm-drift-report`), strategic SEO (`seo-plan`/`seo-competitor-pages`/`seo-hreflang`), and REA reverse-engineering (reverse-engineer-anything, installed under a reviewed suppression baseline — see `baselines/`) |
-| 🅿️ Parked skills   | **2**   | In `~/.agents/skills._disabled/` (SKILL.md → SKILL.md.disabled), so Copilot does not discover them: `caveman` (disabled upstream) and `build-mcp` (2026-11-20 Tier 2 duplicate at **0.970** vs `mcp-builder`) — both are manifest rows flagged `disabled`. Earlier releases also parked 12 research-integrity forensics skills and the retired `crucible` snapshot; those are not present on this install. Parked, not deleted — reversible by a directory move, see v1.9.10 |
+| 🧠 Skills on disk  | **343** | In `~/.agents/skills/`, so Copilot discovers them without configuration. **315** are bundle-installed from `skills-list.csv` (**313 active + 2 disabled**), of which **313 active rows are actually present** (both previously blocked rows `ce-setup` and `debug-openshell-cluster` now install under reviewed baselines); plus the **2** CLI-owned helpers (`100x`, `unslop-text`) and the **1** hand-authored port (`gstack-review`) declared in [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt), plus **27** VS Code extension-provided Azure/Entra/Foundry skills. 313 + 2 + 1 + 27 = 343. Covers superpowers methodology, ui-skills, agent-skills, ECC agent engineering, Azure patterns, design systems, code review, debugging, archify diagrams, jev typed-decision skills + the local laya decision model, the impeccable design-methodology series, the writing-quality / anti-AI-slop suite (humanizer, no-ai-slop, stop-slop, humanize, unslop, deslop), the mattpocock engineering/productivity series (grilling, grill-me, handoff, writing-for-agents, wizard, retro, domain-modeling, codebase-design), the NVIDIA OpenShell sandbox-security series (openshell-cli, generate-sandbox-policy, debug-inference — `debug-openshell-cluster` is gate-blocked), local FFmpeg video/audio editing (`ffmpeg-skill`, 42 tools), the Elephant & Goldfish spec-first workflow (`egm-lite`/`egm-draft`/`egm-resolve`/`egm-drift-report`), strategic SEO (`seo-plan`/`seo-competitor-pages`/`seo-hreflang`), and REA reverse-engineering (reverse-engineer-anything, installed under a reviewed suppression baseline — see `baselines/`) |
+| 🅿️ Parked skills   | **17**  | In `~/.agents/skills._disabled/` (SKILL.md → SKILL.md.disabled), so Copilot does not discover them: `caveman` (disabled upstream), `build-mcp` (2026-11-20 Tier 2 duplicate at **0.970** vs `mcp-builder`), `jev-ui`/`jev-simulation` (deleted upstream, folded into `jev-act`), the 12 research-integrity forensics skills, and the retired `crucible` snapshot. `caveman` and `build-mcp` are manifest rows flagged `disabled`. Parked, not deleted — reversible by a directory move, see v1.9.10 |
 | 🔧 CLIs            | **23**  | On PATH: `skillspector`, `skills-ref`, `specify`, `agent-reach`, `graphify`, `markitdown`, `gbrain`, `scrapling`, `uipro`, `firecrawl`, `skillopt-eval`, `headroom`, `loop`, `watch-skill`, `wigolo`, `ocr`, `semantica`, `witr`, `git-wt` (worktrunk), `rea`, `rust-anything`, `100x`, `skillevaluator` (optional advisory — quality/harness/overlap checks; `skillspector` remains the only blocking gate) |
 | 🔌 MCP servers     | **12**  | All 12 verified on this machine: `bin/mcp-smoke-test.ps1` performs a real JSON-RPC handshake (`initialize` + `tools/list`) per server, not a `--help` probe. Configured in VS Code `mcp.json`: markitdown, skillspector, firecrawl, scrapling, gbrain, graphify, headroom, loop-engineering, watch-skill, wigolo, skillopt, rea |
 | 📚 Fork mirrors    | **66**  | Read-only backups under `~/dev/forks/JZKK720/`. The installer provisions **66** (22 in `$forks`, 8 in `$evaluationMirrors`, 10 single-repo clones, plus the unique mirrors in `$upstreamMirrors`, including 7 previously provisioned JZKK720 mirrors kept current); **66** are present on this machine. Covers Gskills, ECC, agent-skills, agentskills, archify, awesome-design-md, book-to-skill, caveman, EverOS, firecrawl, gbrain, graphify, hallmark, huashu-design, improve, last30days-skill, llm_wiki, loop-engineering, markitdown, oz-skills, ponytail, Scrapling, semantica, SkillOpt, spec-kit, superpowers, taste-skill, witr, plus the 2026-12-15 upstreams: 100x-engineer-skill, TokenEconomizer, rust-anything, leanrea, icm-architect, ibelick-skills, mattpocock-skills, OpenShell, rea, hyperframes and the missing source mirrors |
@@ -48,7 +48,7 @@ graph TB
         EXT["extensions · presets · bundles"]
     end
 
-    subgraph L2["LAYER 2 — Skills (314 bundled)"]
+    subgraph L2["LAYER 2 — Skills (315 bundled)"]
         direction LR
         METH["superpowers (12)"] --> COPILOT["VS Code Copilot Chat"]
         DSN["design systems (74)"] --> COPILOT
@@ -140,21 +140,21 @@ threshold — no network egress, no provider key. Latest run: **4 pairs, 0 exact
 
 ## What's included
 
-### Skills (314 bundled — 312 active + 2 disabled)
+### Skills (315 bundled — 313 active + 2 disabled)
 
 > **Why the "skills on disk" number differs from the bundle count.** The installer ends with
 > `(Get-ChildItem ~/.agents/skills -Directory).Count`, which counts *everything* in that
-> folder — on this provisioned checkout it contains the **312 installed active manifest rows**
-> plus the **2 CLI-owned helpers** declared in
-> [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt) (`100x`, `unslop-text`), for
-> **314** directories. A standard VS Code install may additionally receive **27 extension-provided
-> skills** for Azure/Entra/Foundry/GCP, declared in the README §"Azure & cloud"; the bundle
-> neither writes nor removes them.
-> All **312 active manifest rows are installed**; the two previously blocked rows (`ce-setup`,
-> `debug-openshell-cluster`) now install under regenerated reviewed baselines: 312 + 2 = **314**.
+> folder — on this provisioned checkout it contains the **313 installed active manifest rows**
+> plus the **2 CLI-owned helpers** (`100x`, `unslop-text`) and the **1 hand-authored port**
+> (`gstack-review`) declared in
+> [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt), plus the **27 extension-provided
+> skills** for Azure/Entra/Foundry/GCP listed in the README §"Azure & cloud" — 313 + 2 + 1 + 27
+> = **343** directories. The bundle neither writes nor removes the extension skills.
+> All **313 active manifest rows are installed**; the two previously blocked rows (`ce-setup`,
+> `debug-openshell-cluster`) now install under regenerated reviewed baselines: 313 + 2 = **315**.
 > Dot-directories under `~/.agents/skills` are staging folders and are excluded by every audit.
 >
-> The **2 disabled** rows are a *different* set from the 312 active ones and are not installed:
+> The **2 disabled** rows are a *different* set from the 313 active ones and are not installed:
 > `caveman` (deliberately disabled upstream) and `build-mcp` (parked 2026-11-20 after Tier 2
 > duplicate detection scored it **0.970** against `mcp-builder` — keep one, not both).
 > `unlazy` is parked in the same folder but has no manifest row at all.
@@ -164,7 +164,7 @@ counted above) with a per-skill reason code — 10 gate-blocked, 5 curated-out o
 blocked for a second reason recorded inline. See the blocked-skills table.
 
 Two previously blocked manifest rows are documented in §"Blocked by SkillSpector" below,
-and the 2 installed skills that carry no manifest row are listed in
+and the 3 installed skills that carry no manifest row are listed in
 §"Skills on disk that are not in the manifest".
 
 **Superpowers methodology (12 skills)** from [obra/superpowers](https://github.com/obra/superpowers):
@@ -183,7 +183,7 @@ ui-skills-root · baseline-ui · create-design-md · fixing-accessibility · fix
 - **rust-anything** (1) — `rust-anything` from erkamyaman/rust-anything; requires `npm install -g rust-anything`
 - **leanrea** (1) — `leanrea` from aicodeking/leanrea; plain-CLI reverse engineering without REA's MCP layer
 - **icm-architect** (1) — `icm-architect` from RinDig/icm-architect; folder-structure agent architecture, stdlib Python scripts
-- **100x-engineer-skill** (13) — 12 `100x-*` mode skills + `prove-it` from DeadInternetStudios/100x-engineer-skill; requires `npm install -g github:DeadInternetStudios/100x-engineer-skill`; the root `100x` skill is gate-blocked (CRITICAL) and stays parked
+- **100x-engineer-skill** (14) — 13 `100x-*` mode skills (`100x-cook` added upstream 2026-12-24) + `prove-it` from DeadInternetStudios/100x-engineer-skill; requires `npm install -g github:DeadInternetStudios/100x-engineer-skill`; the root `100x` skill is gate-blocked (CRITICAL) and stays parked
 - **TokenEconomizer** (5) — `config`, `microskills`, `repos`, `status`, `toolprune` from microsoft/TokenEconomizer; expect the TokenEconomizer plugin hooks to have initialized `~/.tokeneconomizer/bin/te.json`
 
 **Skipped in the 2026-12-15 evaluation:** anomalyco/rune (native UI framework, no SKILL.md) and baidu/Unlimited-SVG (inference scripts + assets, no SKILL.md); ibelick/skills `extract-taste` and `session-reels` are gate-blocked (HIGH/CRITICAL, no baseline) and remain comment-parked in the manifest.
@@ -345,8 +345,8 @@ regenerated reviewed baselines)** — rows kept in the manifest and now present 
 | `stow`                          | kunchenguid/firstmate                      | HIGH `E4` — context leakage                                   |
 
 **Unblocked 2026-12-15:** both rows below were re-reviewed against the current upstream source
-and installed under regenerated `baselines/<name>.baseline.yaml` files (all 312 active manifest
-rows are now part of the 314 on-disk count).
+and installed under regenerated `baselines/<name>.baseline.yaml` files (all 313 active manifest
+rows are now part of the 343 on-disk count).
 
 | Skill | Source | Blocking findings |
 | --- | --- | --- |
@@ -425,7 +425,7 @@ excluded"). Excluding them keeps the bundle coherent.
 | `marketingskills` `tools/` tree (60+ scripts)                                    | Optional third-party integration surface — should not land on a user machine silently |
 | `openai/skills` `.system` (5 skills)                                             | Blocked/high-risk **and** Codex-internal (they describe Codex's own skill system) |
 
-### Skills on disk that are not in the manifest (2)
+### Skills on disk that are not in the manifest (3)
 
 Installed by an extension or a CLI, hand-ported, or surviving a gate block - present in
 `~/.agents/skills/` but carrying no `skills-list.csv` row, so `install-missing-skills.ps1`
@@ -433,7 +433,7 @@ neither refreshes nor removes them. Extension-provisioned skills (Azure/GCP/hype
 prefix and not listed individually (see the "Skills on disk" row above).
 
 **This set is machine-checked, not prose.** [`setup/skills-unmanaged.txt`](setup/skills-unmanaged.txt)
-declares both with a disposition and provenance, and `bin/check-bundle-integrity.ps1`
+declares all three with a disposition and provenance, and `bin/check-bundle-integrity.ps1`
 asserts the partition: every directory in `~/.agents/skills/` must be a manifest row, a VS Code
 extension skill, or an allowlisted entry. An undocumented directory **fails the gate**
 (`undocumented skill '<name>'`, exit 1), and an allowlist row whose skill no longer exists
@@ -441,9 +441,9 @@ extension skill, or an allowlisted entry. An undocumented directory **fails the 
 
 | Disposition | Count | What it is |
 | --- | --- | --- |
-| `extension` | 0 | No extension-only skills are installed on this checkout; the README prose above describes the full VS Code extension set. |
+| `extension` | 0 | No extension-only skills are listed here; the 27 Azure/Entra/Foundry extension skills are recognized by prefix (see §"Azure & cloud") and excluded from the allowlist partition. |
 | `cli-owned` | 2 | `100x` and `unslop-text`, linked by `100x install` from the 100x-engineer-skill package. (`hyperframes` itself **is** a manifest row - it is the router; its 7 workflow skills are pulled by the router on machines that run it) |
-| `hand-port` | 0 | None on this checkout. |
+| `hand-port` | 1 | `gstack-review` — the manifest comment-documented port vendored at `upstream/gstack-review`. |
 | `duplicate` | 0 | None on this checkout. |
 
 **History - 38 of these rows were stale until 2026-11-19.** The file used to declare 39 entries:
@@ -570,7 +570,7 @@ A skill that the gate blocks on a rule you have deliberately accepted is install
 **explicit baseline** rather than a blanket exception. `setup/install-skill.ps1` resolves one in
 this order: `-BaselinePath` → `<repoRoot>\baselines\<name>.baseline.yaml` →
 `~/dev/baselines/<name>.baseline.yaml` → `$env:SKILL_BASELINES_DIR\<name>.baseline.yaml`, and the
-scan-log row records `baseline:<file>|none` for traceability. **40 baselines** ship in
+scan-log row records `baseline:<file>|none` for traceability. **41 baselines** ship in
 [`baselines/`](baselines) and are deployed to `~/dev/baselines/` by installer phase 1b.
 Verified end-to-end: `diagram-design` exits 1 without its baseline and 0 with it.
 
@@ -605,8 +605,8 @@ cubecloud-skills-bundle-kit/          # git clone target — run installers from
 ├── setup/                            # the one-command installer + config
 │   ├── setup-global-skills.ps1       # master installer (run this)
 │   ├── install-skill.ps1             # security-gated skill install helper
-│   ├── skills-list.csv               # manifest of 314 entries (312 active + 2 disabled)
-│   ├── skills-unmanaged.txt          # 2 allowlisted on-disk skills that have no manifest row
+│   ├── skills-list.csv               # manifest of 315 entries (313 active + 2 disabled)
+│   ├── skills-unmanaged.txt          # 3 allowlisted on-disk skills that have no manifest row
 │   ├── mcp.json.template             # 12 MCP server config
 │   ├── skillspector-ollama-models.yaml  # token-budget metadata for local Ollama scans
 │   └── SETUP_GUIDE.md                # detailed guide
@@ -622,7 +622,7 @@ cubecloud-skills-bundle-kit/          # git clone target — run installers from
 │   └── make-release.ps1              # stamp CHANGELOG once + guarded tag/publish
 ├── upstream/                         # 62 vendored sources for local/* manifest rows + governance docs
 │   └── SCAN_LOG.md                   # SkillSpector verdict history
-├── baselines/                        # 40 reviewed suppression baselines (skillspector --baseline)
+├── baselines/                        # 41 reviewed suppression baselines (skillspector --baseline)
 ├── docs/plans/                       # dated evaluation, adoption and deprecation reports
 ├── plans/                            # numbered fix plans (001 = local/* source-path, closed)
 ├── DEPRECATIONS.md                   # the retirement/deprecation ledger (11 sections)

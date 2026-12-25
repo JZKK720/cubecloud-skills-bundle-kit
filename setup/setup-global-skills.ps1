@@ -262,7 +262,12 @@ $env:PATH = "$env:USERPROFILE\.local\bin;$env:PATH"
 try { $null = & skillspector --version 2>&1; Write-OK "skillspector: $(skillspector --version 2>&1)" }
 catch {
   Write-Host "  Installing skillspector[mcp]..." -NoNewline
-  cmd /c "uv tool install --python 3.13 `"skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git`" >nul 2>nul"
+  # Pin the scanner to v2.13.9: the committed baselines under baselines/ were generated with
+  # v2.13.9 and SkillSpector refuses to apply exact fingerprints from a different scanner version
+  # (v2.14.0 warned "scanner version 2.13.9 does not match current 2.14.0; exact fingerprints will
+  # not suppress findings" and re-blocked every reviewed skill). Bump this pin together with a
+  # baseline regeneration pass.
+  cmd /c "uv tool install --python 3.13 `"skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git@v2.13.9`" >nul 2>nul"
   cmd /c "uv tool update-shell >nul 2>nul"
   $env:PATH = "$env:USERPROFILE\.local\bin;$env:PATH"
   Write-OK "skillspector installed"

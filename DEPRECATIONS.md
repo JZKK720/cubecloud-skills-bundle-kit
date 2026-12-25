@@ -33,6 +33,7 @@ re-install with `setup/install-skill.ps1 -Disabled`.
 | `caveman` | — | Upstream-disabled. Manifest row flagged `disabled=true` |
 | `build-mcp` | 2026-11-20 | **Tier 2 exact duplicate (0.970)** of `mcp-builder`: 1 file vs 6, identical section structure. Copilot must not see both |
 | `unlazy` | 2026-09-22 | Upstream divergence |
+| `jev-ui`, `jev-simulation` | 2026-12-25 | Deleted upstream; rows replaced by `jev-act`. Both directories parked in `~/.agents/skills._disabled/` (SKILL.md -> SKILL.md.disabled) during the 2026-12-25 sync reconciliation |
 | `crucible` (pre-rename snapshot) | 2026-09-22 | Superseded by `claudex-loop`, which answers the legacy trigger. **Not present on this install** |
 
 Earlier releases also parked 12 research-integrity forensics skills. Those are **not** on this

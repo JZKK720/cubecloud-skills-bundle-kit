@@ -9,13 +9,14 @@ outside this repo**: skills into `~/.agents/skills/` (mirrored to `~/.claude/ski
 governance docs/scan logs into `~/.agents/` and `~/dev/upstream/`. Editing code here means editing
 the installer, the skill manifest, the verification scripts, or the vendored skill sources.
 
-Headline shape (v1.9.23): the manifest has **314 rows** (**312 active + 2 disabled**), and a
-provisioned reference machine has **314 skill directories on disk** (312 installed active rows +
-2 CLI-owned unmanaged skills declared in
-[../setup/skills-unmanaged.txt](../setup/skills-unmanaged.txt)), **23 CLIs**, **12 MCP servers**,
+Headline shape (v1.9.24): the manifest has **315 rows** (**313 active + 2 disabled**), and a
+provisioned reference machine has **343 skill directories on disk** (313 installed active rows +
+3 unmanaged skills declared in
+[../setup/skills-unmanaged.txt](../setup/skills-unmanaged.txt) (2 CLI-owned helpers `100x`/`unslop-text` + 1 hand-port `gstack-review`) + 27 extension-provided skills),
+**23 CLIs**, **12 MCP servers**,
 **66 fork mirrors provisioned** (66 present on this machine), **74 DESIGN.md files**,
 **59 `local/*` manifest rows** across **62 vendored directories** under
-[../upstream/](../upstream/), and **40 reviewed suppression baselines** under
+[../upstream/](../upstream/), and **41 reviewed suppression baselines** under
 [../baselines/](../baselines/).
 
 **[../README.md](../README.md) is the single source of truth for published counts**;
@@ -119,8 +120,9 @@ repositories to `origin/main`:
   [../docs/plans/2026-11-19-upstream-skill-adoption-eval.md](../docs/plans/2026-11-19-upstream-skill-adoption-eval.md);
   the duplicate review is in
   [../docs/plans/2026-11-20-skill-duplicates.md](../docs/plans/2026-11-20-skill-duplicates.md).
-- **Local-state caveat:** this checkout is provisioned on this machine (`~/.agents/skills` = 312
-  dirs, `~/.claude/skills` = 314, 66 fork mirrors, live `mcp.json` with 12 servers). Re-run
+- **Local-state caveat:** this checkout is provisioned on this machine (`~/.agents/skills` = 343
+  non-dot dirs (313 active + 2 CLI-owned + 1 hand-port + 27 extension), `~/.claude/skills` = 583,
+  66 fork mirrors, live `mcp.json` with 12 servers). Re-run
   `full-audit` / `verify-state` / `mcp-smoke-test` after any change; do not claim an
   installed-machine audit passed from stale output.
 - **Documentation truth:** README is the published counter source, the manifest is the raw truth,

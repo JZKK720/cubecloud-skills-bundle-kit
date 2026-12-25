@@ -8,8 +8,12 @@ triggers:
   - "tell me about"
 mutating: false
 writes_pages: false
-writes_to: []
-tools: [get_page, query, graph, backlinks]
+writes_to: none
+tools:
+  - get_page
+  - query
+  - graph
+  - backlinks
 ---
 
 # Retrieval Reflex — retrieve on demand, when an entity is salient

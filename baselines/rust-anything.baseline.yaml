@@ -1,0 +1,31 @@
+# SkillSpector baseline - findings listed here are suppressed on future scans.
+# Regenerated 2026-12-25 from reviewed current upstream source.
+version: 2
+scanner_version: 2.13.9
+rules: []
+fingerprints:
+- hash: sha256:83bb016f60bd0bf25b56b204df96e055e1a8a887b7da64607b3b5fe0cb9e70b7
+  rule_id: RP1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-25 against current upstream source: AE1 static_parse_limit
+    on whole-app.md doc refs, RP1 on documented npx jest in prose'
+- hash: sha256:e7182eb2df769843ca84696a5223efad092820a6097c8999f43eba378cc52637
+  rule_id: RP1
+  file: languages/typescript.md
+  reason: 'reviewed 2026-12-25 against current upstream source: AE1 static_parse_limit
+    on whole-app.md doc refs, RP1 on documented npx jest in prose'
+- hash: sha256:ec402da3a6a4aac8662ebb20ab6e8a6a4d6ef13ae1380bc7603657fa3e6155f7
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-25 against current upstream source: AE1 static_parse_limit
+    on whole-app.md doc refs, RP1 on documented npx jest in prose'
+- hash: sha256:af1e07a56d6aed51896fb91637be7a9e8e0d14f83eef5c40d089d51f29440bd4
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-25 against current upstream source: AE1 static_parse_limit
+    on whole-app.md doc refs, RP1 on documented npx jest in prose'
+- hash: sha256:f310963769903eecfbde7af64cd69011e601b2756863204c658875181cd36214
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-25 against current upstream source: AE1 static_parse_limit
+    on whole-app.md doc refs, RP1 on documented npx jest in prose'

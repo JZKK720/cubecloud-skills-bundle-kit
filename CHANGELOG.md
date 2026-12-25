@@ -2,6 +2,31 @@
 
 All notable changes to the CubeCloud Skills Bundle.
 
+## [Unreleased] - 2026-12-25
+
+- **Upstream sync + full machine refresh.** The bundle-kit clone fast-forwarded 32 commits to
+  `37e1392` (v1.9.22 line), the installer provisioned/updated the 66 mapped fork mirrors,
+  installed the 38 missing manifest skills, refreshed 59 installed skills, and repaired
+  frontmatter across 343 skill dirs.
+- **`100x-engineer-skill` v0.2.0:** adopted the new `100x-cook` mode skill (gate exit 0,
+  0/100 LOW); `prove-it` moved upstream to `test/standalone/prove-it` (commit `908b8e84`) and
+  its manifest row was repointed. `100x` and `unslop-text` are linked by `100x install` and
+  declared in `setup/skills-unmanaged.txt`; `100x-cook` is now a manifest row.
+- **`rust-anything`** re-gated after the upstream sync: reviewed baseline
+  `baselines/rust-anything.baseline.yaml` (5 suppressed findings: AE1 static_parse_limit on
+  `whole-app.md` doc refs, RP1 on documented `npx jest` prose) and installed.
+- **SkillSpector pinned to v2.13.9.** The committed baselines were generated with 2.13.9 and
+  the scanner refuses exact fingerprints from a different version; an unpinned install pulled
+  2.14.0 and re-blocked every reviewed skill (`ffmpeg-skill`, `brainstorming`, `rust-anything`,
+  `prove-it`). The installer Phase 1 now pins `@v2.13.9`.
+- **Manifest 315** (313 active + 2 disabled); 41 baselines; `gstack-review` restored to the
+  unmanaged allowlist (hand-port); stale `jev-ui`/`jev-simulation` parked in
+  `~/.agents/skills._disabled/`; stale active `build-mcp` removed (parked copy retained).
+- **Machine state verified:** 343 dirs in `~/.agents/skills/` (313 active + 2 CLI-owned + 1
+  hand-port + 27 extension), Claude mirror parity restored (missing local ports copied,
+  2 YAML-flow frontmatter fixes in `retrieval-reflex`/`web-accessibility-audit`), 12 MCP
+  servers configured, 23 CLIs on PATH.
+
 ## [Unreleased] - 2026-12-17
 
 - **`skillopt` MCP server was silently dropped by VS Code.** Its `mcp.json` entry used
