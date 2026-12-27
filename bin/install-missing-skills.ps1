@@ -106,6 +106,12 @@ $forkRoot = "$env:USERPROFILE\dev\forks\JZKK720"
 $protected = @(
     'codex-review',
     'codex-build',
+    # 2026-12-27: upstream restructured crucible -> council. claudex-loop/claudex-route are now
+    # 9-line compatibility shims pointing at a sibling `council` skill that is NOT installed
+    # (it fails SkillSpector: exit 1, 35 findings). Refreshing would replace the working
+    # installed workflow with a pointer to a missing skill, so they are pinned like codex-*.
+    'claudex-loop',
+    'claudex-route',
     'hallmark',
     'taste-skill',
     'create-technical-design-doc',

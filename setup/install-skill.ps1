@@ -158,6 +158,25 @@ function Repair-SkillFrontmatter([string]$SkillMdPath, [string]$ExpectedName) {
       }
     }
 
+    # skills-ref's YAML parser rejects JSON-style inline flow lists (e.g.
+    # `tags: [accessibility, a11y, wcag, testing]`) with "ugly disallowed JSONesque flow
+    # mapping". Rewrite any `key: [a, b, c]` under metadata: into a block list.
+    $fixed = @()
+    $inMeta2 = $false
+    foreach ($l in $final) {
+      if ($l -match '^metadata:') { $inMeta2 = $true; $fixed += $l; continue }
+      elseif ($l -match '^\S') { $inMeta2 = $false }
+      if ($inMeta2 -and $l -match '^(\s+)([A-Za-z0-9_./-]+):\s*\[(.*)\]\s*$') {
+        $indent = $Matches[1]; $key = $Matches[2]; $items = $Matches[3]
+        $fixed += "$indent$key`:"
+        foreach ($it in ($items -split ',')) {
+          $v = $it.Trim()
+          if ($v) { $fixed += "$indent  - $v" }
+        }
+      } else { $fixed += $l }
+    }
+    $final = $fixed
+
     [System.IO.File]::WriteAllText($SkillMdPath, (($final + $lines[$end..($lines.Count - 1)]) -join "`n"), $utf8)
   } catch {
     Write-Warn "frontmatter normalisation skipped for $SkillMdPath ($($_.Exception.Message))"
@@ -173,6 +192,10 @@ function Install-SkillTree([string]$Source, [string]$Dest, [switch]$ParkDisabled
   if (Test-Path $staging) { Remove-Item $staging -Recurse -Force -ErrorAction SilentlyContinue }
   New-Item -ItemType Directory -Force -Path $staging | Out-Null
   Copy-Item -Path "$Source\*" -Destination $staging -Recurse -Force
+  # Never ship VCS metadata inside an installed skill: root-relative skills
+  # (SkillRelPath '.') otherwise drag the upstream .git directory along.
+  Get-ChildItem -LiteralPath $staging -Recurse -Force -Directory -Filter '.git' -ErrorAction SilentlyContinue |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
   # Normalise Claude-Code-only frontmatter keys before the tree lands.
   # `skills-ref validate` allows only name/description/license/compatibility/metadata/
   # allowed-tools, so a skill shipping `argument-hint`, `version`, `tags`, `tools` or

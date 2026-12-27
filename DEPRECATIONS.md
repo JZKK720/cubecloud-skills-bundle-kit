@@ -21,6 +21,8 @@ Review that produced this file:
 | `jev-ui`, `jev-simulation` | Deleted upstream. Purpose folded into the new `jev-act`, which passes the gate cleanly and replaced both rows (manifest 275 → 274) | 2026-10-28 against `JZKK720/jev-skill@main` and `wuyoscar/jev-skill@main` |
 | `crucible` | Renamed upstream in commit `a027430` (2026-09-06, *"rebrand: crucible → claudex-loop"*). `skills/crucible` → `skills/claudex-loop`; the legacy `/crucible` trigger survives only as a string in the new description. The old path 404s | 2026-09-06 |
 | `huashu-design` | `SKILL.md` sits at repo ROOT, not `skills/` (path bug, fixed with `SkillRelPath=.`), **and** a real block: HIGH SC4 on `sharp==0.34.5` (2 advisories). Pruned so the install pass stops retrying | 2026-09-13 |
+| `ce-compound-refresh`, `ce-promote`, `ce-test-xcode` | Removed upstream by EveryInc/compound-engineering-plugin commit `74fe68dd` (#2226, "refactor(skills): remove ce-compound-refresh, ce-promote and ce-test-xcode"). Rows comment-parked; manifest 315 → 311 (309 active + 2 disabled) | 2026-12-27 after mirror sync to `29fd09e` |
+| `taste-skill` | Upstream 2.6 grew to **3531 files / 112 MB** (`assets/` 104 MB, mostly Wikimedia photos). SkillSpector v2.13.9 hits its 64 MiB workflow byte budget — 411 `SC9` "executable content excluded from analysis" + 38 `P2` false positives on documented template HTML comments — so it cannot be gated or baselined. Comment-parked until upstream publishes a compact package (2.6 release notes point to one). Its 48-fingerprint baseline was deleted with the row | 2026-12-27 against `033b4aa` |
 
 ## 2. Parked, not deleted
 
@@ -35,6 +37,8 @@ re-install with `setup/install-skill.ps1 -Disabled`.
 | `unlazy` | 2026-09-22 | Upstream divergence |
 | `jev-ui`, `jev-simulation` | 2026-12-25 | Deleted upstream; rows replaced by `jev-act`. Both directories parked in `~/.agents/skills._disabled/` (SKILL.md -> SKILL.md.disabled) during the 2026-12-25 sync reconciliation |
 | `crucible` (pre-rename snapshot) | 2026-09-22 | Superseded by `claudex-loop`, which answers the legacy trigger. **Not present on this install** |
+| `ce-compound-refresh`, `ce-promote`, `ce-test-xcode` (comment rows) | 2026-12-27 | Removed upstream (#2226); comment-parked in `skills-list.csv`, never installed on this machine. No `skills._disabled/` directories exist for them (they failed install before) |
+| `claudex-loop`, `claudex-route` (upstream shims) | 2026-12-27 | Upstream `crucible` restructured into `council` (fails gate, 35 findings); the 4 `crucible` skills are now 9–16-line compatibility shims pointing at the missing `council`. Installer keeps the working pre-restructure copies; `install-missing-skills.ps1 -Refresh` pins `claudex-loop`/`claudex-route` beside `codex-*` so a refresh cannot downgrade them |
 
 Earlier releases also parked 12 research-integrity forensics skills. Those are **not** on this
 machine — verify before assuming; the on-disk count is the only truth.

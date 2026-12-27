@@ -38,7 +38,8 @@ local/watch-skill|watch-skill||upstream/watch-skill
 local/wigolo|wigolo||upstream/wigolo
 DietrichGebert/ponytail|ponytail||
 Nutlope/hallmark|hallmark||
-Leonxlnx/taste-skill|taste-skill|skills/taste-skill|
+# UPSTREAM PARK 2026-12-27: taste-skill 2.6 grew to 3531 files / 112 MB; SkillSpector v2.13.9 hits its 64 MiB bundle byte limit (411 SC9 uninspected files) plus 38 P2 false positives on template HTML comments. Cannot be gated or re-baselined; parked as comment until a compact package is published.
+# Leonxlnx/taste-skill|taste-skill|skills/taste-skill|
 JuliusBrussee/caveman|caveman||true
 JZKK720/andrej-karpathy-skills|karpathy-guidelines||
 # i-have-adhd (ayghri/i-have-adhd, MIT): ADHD-aware output-shape guidance.
@@ -347,7 +348,8 @@ EveryInc/compound-engineering-plugin|ce-ideate|skills/ce-ideate|
 # EveryInc/compound-engineering-plugin|ce-babysit-pr|skills/ce-babysit-pr|
 EveryInc/compound-engineering-plugin|ce-strategy|skills/ce-strategy|
 EveryInc/compound-engineering-plugin|ce-product-pulse|skills/ce-product-pulse|
-EveryInc/compound-engineering-plugin|ce-compound-refresh|skills/ce-compound-refresh|
+# UPSTREAM REMOVAL 2026-12-27: removed by EveryInc/compound-engineering-plugin commit 74fe68dd (#2226).
+# EveryInc/compound-engineering-plugin|ce-compound-refresh|skills/ce-compound-refresh|
 EveryInc/compound-engineering-plugin|ce-explain|skills/ce-explain|
 EveryInc/compound-engineering-plugin|ce-debug|skills/ce-debug|
 EveryInc/compound-engineering-plugin|ce-simplify-code|skills/ce-simplify-code|
@@ -355,7 +357,8 @@ EveryInc/compound-engineering-plugin|ce-commit|skills/ce-commit|
 EveryInc/compound-engineering-plugin|ce-commit-push-pr|skills/ce-commit-push-pr|
 EveryInc/compound-engineering-plugin|ce-worktree|skills/ce-worktree|
 EveryInc/compound-engineering-plugin|ce-handoff|skills/ce-handoff|
-EveryInc/compound-engineering-plugin|ce-promote|skills/ce-promote|
+# UPSTREAM REMOVAL 2026-12-27: removed by EveryInc/compound-engineering-plugin commit 74fe68dd (#2226).
+# EveryInc/compound-engineering-plugin|ce-promote|skills/ce-promote|
 EveryInc/compound-engineering-plugin|ce-setup|skills/ce-setup|
 EveryInc/compound-engineering-plugin|ce-retune|skills/ce-retune|
 EveryInc/compound-engineering-plugin|ce-test-browser|skills/ce-test-browser|
@@ -368,7 +371,8 @@ EveryInc/compound-engineering-plugin|lfg|skills/lfg|
 #     handled. Gate result per skill recorded below.
 EveryInc/compound-engineering-plugin|ce-bakeoff|skills/ce-bakeoff|
 EveryInc/compound-engineering-plugin|ce-noslop|skills/ce-noslop|
-EveryInc/compound-engineering-plugin|ce-test-xcode|skills/ce-test-xcode|
+# UPSTREAM REMOVAL 2026-12-27: removed by EveryInc/compound-engineering-plugin commit 74fe68dd (#2226).
+# EveryInc/compound-engineering-plugin|ce-test-xcode|skills/ce-test-xcode|
 EveryInc/compound-engineering-plugin|wtf|skills/wtf|
 # Gate-blocked, NOT tracked (do not add without a reviewed baseline):
 #   ce-babysit-pr ce-brainstorm ce-code-review ce-compound ce-doc-review ce-dogfood ce-optimize

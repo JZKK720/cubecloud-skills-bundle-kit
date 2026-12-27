@@ -443,7 +443,12 @@ if ($npm) {
     if (Test-Path $winget) {
       Write-Host "  Installing worktrunk (winget)..." -NoNewline
       cmd /c "`"$winget`" install --id max-sixty.worktrunk --silent --accept-source-agreements --accept-package-agreements --disable-interactivity >nul 2>nul"
-      if ($LASTEXITCODE -eq 0) { Write-OK "" } else { Write-Fail "exit $LASTEXITCODE" }
+      if ($LASTEXITCODE -eq 0) {
+        # winget writes the package shim into the persisted user PATH; refresh this
+        # process PATH so the rest of the script (and Phase 7 audit) can see git-wt.
+        $env:PATH = [System.Environment]::GetEnvironmentVariable("PATH", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("PATH", "User")
+        Write-OK ""
+      } else { Write-Fail "exit $LASTEXITCODE" }
     } else {
       Write-Warn "winget not found; skipping worktrunk. Install: winget install max-sixty.worktrunk"
     }
@@ -825,6 +830,45 @@ foreach ($line in $lines) {
 }
 Write-OK "Installed: $installed, Blocked: $blocked, Skipped (already present): $skipped"
 
+# --- Phase 4b: provision the unmanaged skills declared in setup/skills-unmanaged.txt ---
+# The integrity gate requires every allowlisted entry to exist on disk, so the installer
+# must create them: the hand-authored gstack-review port (vendored under upstream/) and
+# the two CLI-owned helpers linked by the 100x CLI (`100x install`).
+Write-Step "Phase 4b: Unmanaged skills (gstack-review, 100x, unslop-text)"
+
+$gstackSrc = Join-Path (Split-Path $PSScriptRoot -Parent) "upstream\gstack-review"
+$gstackDest = "$env:USERPROFILE\.agents\skills\gstack-review"
+if (Test-Path (Join-Path $gstackSrc "SKILL.md")) {
+  if (Test-Path $gstackDest) {
+    Write-OK "gstack-review already installed"
+  } else {
+    $gsOut = cmd /c "powershell -NoProfile -ExecutionPolicy Bypass -File `"$helper`" -SourcePath `"$gstackSrc`" -Name `"gstack-review`" 2>&1" | Out-String
+    if ($gsOut -match "complete:.*active") { Write-OK "gstack-review installed via security gate" }
+    else { Write-Warn "gstack-review install did not complete; check SkillSpector output" }
+  }
+} else {
+  Write-Warn "gstack-review vendored source missing at $gstackSrc"
+}
+
+$hundredX = Get-Command 100x -ErrorAction SilentlyContinue
+if (-not $hundredX) {
+  $hxCmd = "$env:APPDATA\npm\100x.cmd"
+  if (Test-Path $hxCmd) { $hundredX = $hxCmd }
+}
+if ($hundredX -and -not (Test-Path "$env:USERPROFILE\.agents\skills\100x")) {
+  # 100x install links its own root `100x` skill + vendor/unslop-text into ~/.agents/skills
+  # and (with --also claude) into ~/.claude/skills. --no-bin keeps npm's existing shim.
+  $hxPath = if ($hundredX.Source) { $hundredX.Source } else { $hundredX }
+  $hxOut = cmd /c "`"$hxPath`" install --also claude --no-bin 2>&1" | Out-String
+  if ((Test-Path "$env:USERPROFILE\.agents\skills\100x") -and (Test-Path "$env:USERPROFILE\.agents\skills\unslop-text")) {
+    Write-OK "100x CLI-owned helpers linked (100x, unslop-text)"
+  } else {
+    Write-Warn "100x install did not link the helper skills; output: $hxOut"
+  }
+} else {
+  Write-OK "100x/unslop-text already linked or 100x CLI unavailable"
+}
+
 # ============================================================
 # PHASE 5: MCP CONFIG
 # ============================================================
@@ -914,8 +958,32 @@ if ($sleepBin) {
     Write-OK "SkillOpt-Sleep scheduled nightly at 03:17 for $sleepProject (backend=mock)"
   }
   else {
-    Write-Warn "skillopt-sleep schedule did not confirm success. Output:"
-    Write-Host $sleepOut
+    # skillopt-sleep implements crontab only; on Windows fall back to a native Scheduled Task.
+    $sleepPkgPyw = "$env:APPDATA\uv\tools\skillopt\Scripts\python.exe"
+    $sleepDir = Join-Path $sleepProject ".skillopt-sleep"
+    if ((Test-Path $sleepPkgPyw) -and ($env:OS -eq 'Windows_NT')) {
+      New-Item -ItemType Directory -Force -Path $sleepDir | Out-Null
+      $sleepWrapper = Join-Path $sleepDir "run-nightly.cmd"
+      $sleepLog = Join-Path $sleepDir "cron.log"
+      @(
+        "@echo off",
+        "chcp 65001 >nul",
+        "`"$sleepPkgPyw`" -m skillopt_sleep run --project `"$sleepProject`" --scope invoked --backend mock >> `"$sleepLog`" 2>&1"
+      ) | Out-File -FilePath $sleepWrapper -Encoding ASCII
+      $sleepTaskName = "SkillOpt-Sleep-$($sleepProject -replace '[^A-Za-z0-9]+','-')"
+      $null = & schtasks.exe /Create /SC DAILY /ST 03:17 /TN $sleepTaskName /TR "`"$sleepWrapper`"" /F 2>&1
+      if ($LASTEXITCODE -eq 0) {
+        Write-OK "SkillOpt-Sleep scheduled nightly at 03:17 for $sleepProject via Windows Task Scheduler ($sleepTaskName, backend=mock)"
+      }
+      else {
+        Write-Warn "Could not create Windows Scheduled Task $sleepTaskName. skillopt-sleep output:"
+        Write-Host $sleepOut
+      }
+    }
+    else {
+      Write-Warn "skillopt-sleep schedule did not confirm success. Output:"
+      Write-Host $sleepOut
+    }
   }
 }
 else {

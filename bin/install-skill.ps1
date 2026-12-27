@@ -91,6 +91,9 @@ function Install-SkillTree([string]$Source, [string]$Dest, [switch]$ParkDisabled
   if (Test-Path $staging) { Remove-Item $staging -Recurse -Force -ErrorAction SilentlyContinue }
   New-Item -ItemType Directory -Force -Path $staging | Out-Null
   Copy-Item -Path "$Source\*" -Destination $staging -Recurse -Force
+  # Never ship VCS metadata inside an installed skill.
+  Get-ChildItem -LiteralPath $staging -Recurse -Force -Directory -Filter '.git' -ErrorAction SilentlyContinue |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
   if ($ParkDisabled) {
     $sf = Join-Path $staging 'SKILL.md'
     if (Test-Path $sf) { Rename-Item $sf 'SKILL.md.disabled' -Force }

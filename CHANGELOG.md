@@ -6,7 +6,7 @@ All notable changes to the CubeCloud Skills Bundle.
 
 - **Six-repo evaluation, one adoption.** `headroomlabs-ai/headroom` adopted: `headroom` skill
   (skills/headroom) gates exit 0 and validates clean; the `headroom` CLI and MCP server were
-  already provisioned. Manifest 315 → **316** (314 active + 2 disabled); on-disk **344**.
+  already provisioned. Manifest 315 → 316 (314 active + 2 disabled); on-disk 344. *(Later on 2026-12-27 four dead rows were parked, leaving the manifest at **312** = 310 active + 2 disabled — see the next entry.)*
 - **Rejected with reasons:** `meta/astryx` (React 19 vs web React 18, needs `@astryxdesign/cli`,
   duplicates design-md-library/baseline-ui/improve-ui), `MengTo/Skills` (310 skills / 209 MB demo
   library — selective only), `Leonxlnx/cinetic` (`cinetic-studio` gates clean but needs
@@ -26,6 +26,44 @@ All notable changes to the CubeCloud Skills Bundle.
   `Repair-SkillFrontmatterText` to `bin/lib/bundle-common.ps1` (dot-sourced by the script,
   mirrors `install-skill.ps1`'s key list) and the refresh path now normalizes before writing.
   Preview: would-refresh 46 → 25, and the four loop skills report "up to date".
+- **Fresh-machine provisioning on a new Windows host.** `setup-global-skills.ps1 -IncludeArchifyCli`
+  ran end-to-end: 23 CLIs, 66 fork mirrors, 12 MCP servers merged into VS Code `mcp.json`
+  (plus the existing `github` Docker server = 13), utility model pins kept, 41 → 39 baselines
+  deployed, `~/dev/upstream/SCAN_LOG.md` written. (After merging `origin/main` `b8a6815`, the adopted `headroom` skill was also installed.)
+- **66 fork mirrors synced to upstream** (`Synced: 29, up-to-date/skipped: 37, Failed: 0`).
+  Notable upstream moves: EveryInc removed `ce-compound-refresh`/`ce-promote`/`ce-test-xcode`
+  (#2226, `74fe68dd`); `taste-skill` 2.6 grew to 112 MB / 3531 files; `crucible` restructured
+  into `council`; `humanizer` 5.0.2; `superpowers` 7.1.0; `ECC`, `marketingskills`,
+  `tech-leads-club-agent-skills`, `firstmate` and 27 other mirrors advanced.
+- **4 manifest rows comment-parked, manifest 315 → 312 after the remote `headroom` adoption (310 active + 2 disabled; 315 + 1 headroom - 4 parked = 312):**
+  `ce-compound-refresh`, `ce-promote`, `ce-test-xcode` (removed upstream) and `taste-skill`
+  (112 MB exceeds SkillSpector v2.13.9's 64 MiB workflow byte budget — 411 `SC9` + 38 `P2`,
+  cannot be gated; see `DEPRECATIONS.md` §1). Their baselines were deleted (`taste-skill`,
+  `ce-compound-refresh`), leaving **39 baselines**.
+- **Unblocked skills restored under regenerated baselines:** `hallmark` (restored the
+  reviewed 2026-12-15 baseline after the 2026-12-25 regeneration was found to bind to a stale
+  source), `ce-setup` and `debug-openshell-cluster` (baselines regenerated 2026-12-27 from
+  the synced mirrors; all three scan exit 0 and are installed).
+- **37 → 35 stale skills refreshed** from the synced mirrors through the security gate
+  (`humanizer` 5.0.2, 16 ECC skills, 7 marketingskills, 2 `context-engineering-kit`,
+  tech-leads-club, firstmate, etc.). `marketing-loops` is now gate-blocked on fresh upstream
+  bytes (HIGH AE1 ×2, AR1/AR2/EA4/EA2) and `claudex-loop`/`claudex-route` are pinned in
+  `install-missing-skills.ps1 -Refresh` because upstream turned them into shims for the
+  ungated `council` skill (the installed pre-restructure copies are kept).
+- **Installer fixes for a clean machine:** Phase 4b now provisions the unmanaged skills the
+  integrity gate requires (`gstack-review` via the gate, `100x`/`unslop-text` via
+  `100x install --also claude --no-bin`); Phase 5c falls back to a native Windows Scheduled
+  Task when `skillopt-sleep schedule` reports crontab unavailable; Phase 2 refreshes PATH
+  after the winget worktrunk install; both `install-skill.ps1` copies strip `.git` directories
+  from copied skill trees (root-relative skills no longer ship VCS metadata) and
+  `repair-skill-frontmatter.ps1` converts JSON-style flow lists (`tags: [a, b]`) inside
+  `metadata:` to block lists (fixes `web-accessibility-audit`; all installed skills now pass
+  `skills-ref validate`).
+- **Audits on this machine:** `check-bundle-integrity` PASS=18 FAIL=0; `verify-state` OK
+  (23 CLIs, 12 MCP servers, 313 skill dirs on disk = 309 active + 2 CLI-owned + 1 hand-port +
+  `microsoft-foundry` extension); `validate-mcp` all 12 servers; `mcp-smoke-test` PASS=12 FAIL=0;
+  `full-audit` PASS=45 FAIL=0 WARN=0 ADVISORY=0 after the deployed helper was re-synced.
+
 
 ## [Unreleased] - 2026-12-25
 

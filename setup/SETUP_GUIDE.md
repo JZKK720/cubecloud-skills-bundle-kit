@@ -31,7 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-global-skills.ps1 -I
 | 2     | Install 23 CLI tools (uv tool + npm + bun + release binary)                                                                                                                                                                                                                                                                  | ~5 min  |
 | 3     | Clone 66 fork mirrors (22 JZKK720 mirrors + 8 evaluation mirrors + 10 single-repo clones + 33 upstream mirrors; names may overlap across `$forks`/`$evaluationMirrors` and `$upstreamMirrors`) (skip with -SkipForks) | ~2 min  |
 | 3b    | **Opt-in** (`-IncludeArchifyCli`): write `~/.local/bin/archify.cmd` shim for the archify CLI. Runs `archify doctor` first; skips with a warning if the mirror is absent | instant |
-| 4     | Install 316 manifest entries (314 active + 2 disabled) through the security-gated pipeline; on this machine 314 active rows + 2 CLI-owned helpers + 1 hand-port + 27 extension skills yield 343 dirs in `~/.agents/skills/` (plus 17 parked in `skills._disabled/`)                                                                          | ~5 min  |
+| 4     | Install 312 manifest entries (310 active + 2 disabled) through the security-gated pipeline; on the reference machine 310 active rows + 2 CLI-owned helpers + 1 hand-port + 27 extension skills yield 340 dirs in `~/.agents/skills/` (plus parked in `skills._disabled/`)                                                                          | ~5 min  |
 | 5     | Configure 12 MCP servers in VS Code User/mcp.json (and optional alternate editor profiles)                                                                                                                                                                                                                                   | instant |
 | 5b    | Pin Copilot utility models in VS Code User/settings.json (and optional alternate editor profiles)                                                                                                                                                                                                                            | instant |
 | 6     | Create governance docs (README, CONFLICTS, MEMORY_POLICY, UPDATE_POLICY, SCAN_LOG)                                                                                                                                                                                                                                           | instant |
@@ -85,7 +85,7 @@ winget install Microsoft.VisualStudioCode
 - witr (via GitHub release binary — Go binary, no Go toolchain needed)
 - git-wt (worktrunk, via winget — installed under its own name to avoid the `wt` alias conflict)
 
-**316 manifest entries (314 active + 2 disabled), yielding 344 dirs in `~/.agents/skills/` on this machine (314 active rows + `100x` + `unslop-text` + `gstack-review` + 27 extension skills)** (discovered by VS Code Copilot without configuration)
+**312 manifest entries (310 active + 2 disabled), yielding 340 dirs in `~/.agents/skills/` on the reference machine (310 active rows + `100x` + `unslop-text` + `gstack-review` + 27 extension skills)** (discovered by VS Code Copilot without configuration)
 
 - superpowers methodology (12 skills): TDD, systematic-debugging, writing/executing-plans, subagent-driven-development, code review, git-worktrees, finishing-branch, writing-skills, using-superpowers, dispatching-parallel-agents
 - ECC agent engineering (35 skills): safety-guard, token-budget-advisor, intent-driven-development, verification-loop, eval-harness, agent-self-evaluation, prompt-optimizer, rules-distill, knowledge-ops, codebase-onboarding, repo-scan, code-tour, search-first, blueprint, strategic-compact, enterprise-agent-ops, production-audit, error-handling, delivery-gate, coding-standards, context-budget, security-review, security-scan, security-bounty-hunter, brand-discovery, brand-voice, frontend-design-direction, make-interfaces-feel-better, continuous-agent-loop, cost-tracking, cost-aware-llm-pipeline, automation-audit-ops, connections-optimizer, mcp-server-patterns, backend-patterns
@@ -97,7 +97,7 @@ winget install Microsoft.VisualStudioCode
 - wigolo (local-first web intelligence companion skill)
 - ponytail (minimal-code YAGNI)
 - hallmark (anti-slop UI design)
-- taste-skill (frontend taste/polish)
+- taste-skill (frontend taste/polish — comment-parked 2026-12-27: 112 MB / 3531 files exceeds the SkillSpector 64 MiB bundle limit)
 - karpathy-guidelines (coding guidelines)
 - agent-reach (15-platform research access, installed via its own CLI)
 - graphify (folder→knowledge graph, installed via its own CLI)

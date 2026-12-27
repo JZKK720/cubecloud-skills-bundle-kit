@@ -1,74 +1,74 @@
 # SkillSpector baseline - findings listed here are suppressed on future scans.
-# Regenerated 2026-12-15 from reviewed current upstream source.
+# Regenerated 2026-12-27 from reviewed current upstream source.
 version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:96455ef1141cb5f52ffed7eb1b3c9f8cf7f40d53ef435724e471498f0d5c2c13
+- hash: sha256:f43d6bd75b0976abe931d5d1947df3dcac4af9c1c482be10aff7487270bc8aa1
   rule_id: AST4
   file: scripts/config-refresh.py
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:3a18019d9aed053e89f04507c45d963999b69b7cf8d4286a8c54158e57212fad
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:e3114de3d77a4082e26d132b5ba29e7c54eccdfa4c78425f6709a1ffce4d0475
   rule_id: AST4
   file: scripts/packs-resolve.py
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:fd229dd8dd641c221be390d669c68a768266bdfb104daf30a38a119bb647716d
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:0d489658d9d8d3b6c674e8b562d542aa54cba43f7bd00ff696d6c013eab2ede8
   rule_id: AST4
   file: scripts/packs-resolve.py
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:e3c39200e39afa6f3e3a28d176ecd5cadb2c33344cb3d0fce1c8b8abdb81693a
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:935ba15401a0a35c5980d49b22fcb2899cfd93529f85aac3554d1665a9844642
   rule_id: TT2
   file: scripts/packs-resolve.py
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
 - hash: sha256:0b74599219cadfc856a93412f7b15d158c6b00158973df2bfc60baadcda0b658
   rule_id: LP3
   file: SKILL.md
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:99b672f8cd06d81e4881275d5d3818e7c525dce9c8e10ab91ef7594b4ab29d91
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:20b25ce0ffdfc54dbda06df2168e59abd28673b6c4e9b9b9f96c63d224510180
   rule_id: RP1
   file: scripts/check-health
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:0b4eb494e11cfb2f8eb9dd5a5f8558c56ee6d55d7d59a919ad4db399a31dd7f6
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:5ddf40e4f06d152b415370b6a01d340a71226ab305f7474dcdba4d91236d4b5b
   rule_id: RP1
   file: scripts/check-health
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:95ef177542dd71e6e50d4ef993f218226bbd301318baac9652f0c2db48b4400c
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:8db48c14a8260154a90f509c915d93e02e574d96d91020b028b84d8e4bd47a8e
   rule_id: AS1
   file: references/config-template-lines.txt
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:bf41a35158ba25180a2ce9c568a551a521b835464dc7179e52fc645b9a2d98c6
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:8d7b9578f57916873fe90180886efd873c8bde84a38818776fe55071fa27394a
   rule_id: AS1
   file: references/config-template-lines.txt
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
 - hash: sha256:ebd2ae23c4dd2276e011bcd3e960a183235c01f2b63345823b85fb3e9b44418e
   rule_id: AR2
   file: assets/compounding-directive.md
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
 - hash: sha256:3bca5fd0d9506574c236ad2a9ec240e3d13c53cea35c4e8853ec6718347708fd
   rule_id: AR2
   file: assets/compounding-directive.md
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:4df467245015bd3c86096ff6536c751f0520c9ec4ade8f27133aa3cf207cc61f
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:a026a57c426e71987941eaade1d096ae9c0f934bb8d61d41c7f917ad6e2730c8
   rule_id: E2
   file: scripts/check-health
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:c1bb2d7de19399d56d7adfdd64063a489a19853aa57bf821ff563f8be2039b10
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:0f3c1434e8427a490642211b905371e474f0c9dd116d3de5e3904b01f5d32512
   rule_id: E2
   file: scripts/packs-resolve.py
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:10e6810a8a55baf66d93946fd83a79f2d40c1c27acc6fcbc1789b4e11b8c1a3f
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:a7a9886c33b8706d436880ec0454c4a92b26c380c584531a504b4fe1e483f2ef
   rule_id: EA2
   file: references/config-template-lines.txt
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:3cf77b4049daa54d075e8a8a551d70c47c3257f78b2ecab38161200d317c9913
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:5e411f4027909c1454c5884f97562323aeb87f5b96e8ee945d2323fe1edc7fa2
   rule_id: EA2
   file: references/config-template.yaml
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:aec4a4df2961191692858dbce3485183b7535b90d6ec0282c5fe4a66207126ee
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:931c0b18db5da8af07e4a7b150967a6e9b0cfe9824cf055d28bddbb0b470667d
   rule_id: EA2
   file: references/repo-fixes.md
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
-- hash: sha256:93d1b8ece67b1d2aa9eae0d7e2f749c3e17862c279fcdb780f5b73c7db740b17
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+- hash: sha256:11e6f4f86f279fa9945ee2cf011a300444be2040e404f6dcca0c0f059254b3d8
   rule_id: PE3
   file: scripts/check-health
-  reason: 'reviewed 2026-12-15: prose-only standing directive mentions AR2; config-template comments/AS1 cite ~/.codex paths; check-health/packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true); documented npx/docker invocations are pinned by upstream; no credential access by the skill'
+  reason: 'reviewed 2026-12-27 against current upstream source: AR2 matches the prose-only compounding directive; AS1 matches config-template paths; PE3/E2 in check-health and packs-resolve only defensively disable git prompts (GIT_TERMINAL_PROMPT=0, GIT_ASKPASS=true) and read documented env vars; documented npx/docker invocations are pinned by upstream; no credential access by the skill'

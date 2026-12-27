@@ -34,6 +34,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$env:USERPROFILE\.local\bin;$env:PATH"
+$env:PYTHONUTF8 = '1'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $ClaudeOnlyKeys = @(
@@ -110,6 +111,21 @@ function Repair-One([string]$SkillDir) {
       }
     }
   }
+
+  # --- 3. rewrite JSON-style inline flow lists inside metadata (`tags: [a, b]`) ---
+  # skills-ref's YAML parser rejects them with "ugly disallowed JSONesque flow mapping".
+  $fixed = @(); $inMeta2 = $false; $flowFixed = $false
+  foreach ($l in $keep) {
+    if ($l -match '^metadata:') { $inMeta2 = $true; $fixed += $l; continue }
+    elseif ($l -match '^\S') { $inMeta2 = $false }
+    if ($inMeta2 -and $l -match '^(\s+)([A-Za-z0-9_./-]+):\s*\[(.*)\]\s*$') {
+      $ind = $Matches[1]; $key = $Matches[2]; $items = $Matches[3]
+      $fixed += "$ind$key`:"
+      foreach ($it in ($items -split ',')) { $v = $it.Trim(); if ($v) { $fixed += "$ind  - $v" } }
+      $flowFixed = $true
+    } else { $fixed += $l }
+  }
+  if ($flowFixed) { $keep = $fixed; $changed = $true }
 
   if (-not $changed) { return 'unfixable' }
   [System.IO.File]::WriteAllText($md, (($keep + $lines[$end..($lines.Count-1)]) -join "`n"), $utf8)

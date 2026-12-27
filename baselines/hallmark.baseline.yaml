@@ -1,96 +1,110 @@
 # SkillSpector baseline - findings listed here are suppressed on future scans.
-# Regenerated 2026-12-25 from reviewed current upstream source.
+# Regenerated 2026-12-15 from reviewed current upstream source.
 version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:d869d341597937be19e88a6079ae46c1d628dda1641909438bb41ef94e028355
-  rule_id: AE4
-  file: references/themes/lumen.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:d5bb550ac2babf9226e03ccf8a2b662a336b3cdac499dcbfdde323a53ab47aa3
-  rule_id: E1
-  file: references/assets.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:0aa60a6ff19006f7c5a23be45700831703e0bdf7f80ab757bc14c70f4dcfd13a
-  rule_id: E1
-  file: references/typography.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:6f11dbcfcba557449d9e6912a35ad48b636e941e994578b9798a606c905ef9cb
-  rule_id: EA2
+- hash: sha256:dee5cebd0bf9694a51a57fe99f6af87a8fb9eb2c61ee669bf41349a4a300716f
+  rule_id: LP3
   file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:fa6c20c3ded04a20ea12f5b80c83ba8f01959a58d94194af27ad841ac55679f4
-  rule_id: EA2
-  file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:1d27484e5efdcb7328ec02ba79e116dab47eb5229e22910c90153937a1d794c3
-  rule_id: EA2
-  file: references/study.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:81f00ca90999119d12d52bb0618de5e20e68409d72f5e95b78e7cc7a67db4714
-  rule_id: EA2
-  file: references/verbs/redesign.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:50a550593a75435a82d5b796490dbf288cf6ddb5dbae4f92b6e8ca9a1dc34ee6
+  reason: 'reviewed 2026-12-15 against current upstream source: LP3 on SKILL.md'
+- hash: sha256:479a52b2e909eb9a0002213827ba3deb9f46fa98714d58e5da043f6db3a92a89
+  rule_id: AS1
+  file: references/flow.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AS1 on references/flow.md'
+- hash: sha256:bbeca7578bd953db2fdafdf1594e36f86208b7e79865391ce3ce81ef433ab609
+  rule_id: E1
+  file: references/fonts.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/fonts.md'
+- hash: sha256:6de8b0c4d128857c03159eb1a9620d9bddc6ff88ed0285ba5d467b49a391622b
+  rule_id: E1
+  file: references/themes/atelier.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/atelier.md'
+- hash: sha256:9a1fc52353d6d212e5e1452b97d279754bca2f24727f2082a521dbf49ef6c017
+  rule_id: E1
+  file: references/themes/bloom.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/bloom.md'
+- hash: sha256:53696977e0fe92804c8fd4094baebf9c3da14f7ea9354f14faab06341643e7c2
+  rule_id: E1
+  file: references/themes/bloom.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/bloom.md'
+- hash: sha256:52cc95945f15bf52764b5fcce79af6b9889d37c20657583e66f77455aa7cbecd
+  rule_id: E1
+  file: references/themes/coral.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/coral.md'
+- hash: sha256:b15c381ae16e67db654242974610abbe4003c740152b1ecca314f450dfa68807
+  rule_id: E1
+  file: references/themes/hum.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/hum.md'
+- hash: sha256:03336910dc8aae1584aa11c950120279076398d9a177183f1c3bbd58c8fd20b0
+  rule_id: E1
+  file: references/themes/kiln.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/kiln.md'
+- hash: sha256:5c34c9fa67a1c86860c877eaf60da81ce6d2c9b302d39aaa764602cbce519176
+  rule_id: E1
+  file: references/themes/rim.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/rim.md'
+- hash: sha256:612ec1b015991f9cce20419486dc8cf37a5ac440eb68f17ac89be5d954b1d261
+  rule_id: E1
+  file: references/themes/riso.md
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on references/themes/riso.md'
+- hash: sha256:078ce47f88cab201ac5fae3c44561d67148ba0384b18b3bd351aeda49606da8c
+  rule_id: E1
+  file: scripts/fixtures/exemplars/modern-minimal.html
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on scripts/fixtures/exemplars/modern-minimal.html'
+- hash: sha256:3eaf77711ca358224a2a95fa4ef92c01cbd49f60cbd8a57bdaeb1717cebe74fd
+  rule_id: E1
+  file: scripts/imagegen.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: E1 on scripts/imagegen.mjs'
+- hash: sha256:bcd5b5a261d46516ed266743f13a06b80fe7f72f9fc5e0bd85cca3553feaedb0
   rule_id: PE3
-  file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:b736e0814b66b281bcdb67e66169663a378a662de2897d70fb97198224981d71
-  rule_id: P1
-  file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:6cc5d37f8600d3f927bebca558cc6f7ace741ad258977fe5102a84a7452c9900
+  file: scripts/photos.json
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on scripts/photos.json'
+- hash: sha256:746088f9895af877afaa4677cf6df24d6d75628e4c3ef3c960a47e64f4ef6a0a
+  rule_id: PE3
+  file: scripts/photos.json
+  reason: 'reviewed 2026-12-15 against current upstream source: PE3 on scripts/photos.json'
+- hash: sha256:6d7016afe15b5c4ee9c92803876283c1b7e555809c907dd54f9db137dfebc50e
+  rule_id: SSRF1
+  file: references/brand-truth.md
+  reason: 'reviewed 2026-12-15 against current upstream source: SSRF1 on references/brand-truth.md'
+- hash: sha256:35df24e790c0a2f23736f751addf10ca2cca54365e71cd1bcffcde8522501cca
   rule_id: P6
-  file: references/export-formats.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:06b1c31bac5e0794878cd5c6cd1986954cf85f6acca8259588f9d8923b01460d
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:3cdc87500b9c0dd2bc5c659e3b4ef386317de9d8b701a8dca06a27acbd7283b1
   rule_id: P6
-  file: references/export-formats.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:8e37cbd46c9edb87a083865115f1754ec264e20ac88014a1a026de9c362f5412
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:f43fa58341f343793f07caff13f61042780f016762edfcd6f25fbb6d393d7142
   rule_id: P6
-  file: references/hero-enrichment.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:516bc83dc17a9e5b4ecde46899676a2b3c77d6dafd51c776a654c9813df6ab73
+  file: scripts/sloplint.mjs
+  reason: 'reviewed 2026-12-15 against current upstream source: P6 on scripts/sloplint.mjs'
+- hash: sha256:1eb8db01cda62f04260081200ce185459f985e7093155aeea12b8afaeab06dec
   rule_id: AE1
   file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:a12d1e25f346d01e96c7c5ca3c9117050ca35ea3ccaf6d6aabd6ede7f257975d
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:3fd54ff2c6098a4dfc4b230dfde2180231071892332698ddae8f888ed66f4f89
   rule_id: AE1
   file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
-- hash: sha256:9e39d595edb4fd9c268f597843dbb36bddaedb55e2038419a94e413848fef731
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:d933d29f0f3e7309ef0b7d437825fb9d01d910cb1a5a0396e0975145d330155c
   rule_id: AE1
   file: SKILL.md
-  reason: 'reviewed 2026-12-25 against current upstream source: AE1 relative markdown
-    refs, P1/PE3/P6 defensive prose and documented export examples, EA2/E1/AE4 theme
-    docs'
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:4e7b24c0f62eb5ead02fe232764ff35b857ff5d12f0f51b988d2dc596335dfde
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:2eb561a47c88af7cf7d24619260547baf82b6b46529b7f0d090a6b2ee9958c40
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:c92b3379b98903cc24b96e7aba9bce41bccdad21ab4aff7651b048f28f35455c
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
+- hash: sha256:eccc3704db4b3495715f0fee1dc123de37d7a9b9641afb097eedb29994aec088
+  rule_id: AE1
+  file: SKILL.md
+  reason: 'reviewed 2026-12-15 against current upstream source: AE1 on SKILL.md'
