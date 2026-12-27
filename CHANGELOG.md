@@ -2,6 +2,31 @@
 
 All notable changes to the CubeCloud Skills Bundle.
 
+## [Unreleased] - 2026-12-27
+
+- **Six-repo evaluation, one adoption.** `headroomlabs-ai/headroom` adopted: `headroom` skill
+  (skills/headroom) gates exit 0 and validates clean; the `headroom` CLI and MCP server were
+  already provisioned. Manifest 315 → **316** (314 active + 2 disabled); on-disk **344**.
+- **Rejected with reasons:** `meta/astryx` (React 19 vs web React 18, needs `@astryxdesign/cli`,
+  duplicates design-md-library/baseline-ui/improve-ui), `MengTo/Skills` (310 skills / 209 MB demo
+  library — selective only), `Leonxlnx/cinetic` (`cinetic-studio` gates clean but needs
+  Python 3.10+/FFmpeg/skia — candidate), `ibelick/ui-skills` (registry site, 0 SKILL.md).
+- **Two frozen mirrors repaired.** `loop-engineering` and `headroom` had no `.git`, so
+  `sync-fork-upstreams.ps1` skipped them. Both re-provisioned as checkouts with an `upstream`
+  remote; `loop-triage`, `minimal-fix`, `loop-verifier` refreshed from upstream through the gate
+  (untrusted-input block added upstream; they now validate exit 0).
+- **Periodic drift tracking.** `docs/UPSTREAM_INTEGRATIONS.md` in cubecloud-agent pins 13
+  upstreams (10 adopted + 3 candidates); `scripts/sync-upstream-integrations.ps1` is read-only
+  and exits 1 when a row moves (`checked=13 moved=0 errors=0` on 2026-12-27).
+- **`-Refresh` frontmatter regression fixed.** After the loop-engineering mirror was refreshed,
+  `install-missing-skills.ps1 -Refresh -WhatIf` would have rewritten `loop-triage`,
+  `minimal-fix`, `loop-constraints` and `loop-verifier` back to upstream's raw frontmatter
+  (`user_invocable:` at top level), undoing the installer's normalization and failing
+  `skills-ref validate` again; the same four were re-flagged on every refresh. Added
+  `Repair-SkillFrontmatterText` to `bin/lib/bundle-common.ps1` (dot-sourced by the script,
+  mirrors `install-skill.ps1`'s key list) and the refresh path now normalizes before writing.
+  Preview: would-refresh 46 → 25, and the four loop skills report "up to date".
+
 ## [Unreleased] - 2026-12-25
 
 - **Upstream sync + full machine refresh.** The bundle-kit clone fast-forwarded 32 commits to

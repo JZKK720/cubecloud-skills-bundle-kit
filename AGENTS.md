@@ -3,8 +3,8 @@
 ## What this repo is
 
 A Windows PowerShell toolkit (no application code — **scripts are the product**) that installs a
-global VS Code Copilot Chat stack: 315 bundle skills (313 active + 2 disabled; on-disk 343 =
-313 installed active rows + 2 CLI-owned helpers `100x`/`unslop-text` + 1 hand-port
+global VS Code Copilot Chat stack: 316 bundle skills (314 active + 2 disabled; on-disk 344 =
+314 installed active rows + 2 CLI-owned helpers `100x`/`unslop-text` + 1 hand-port
 `gstack-review` + 27 VS Code extension skills), 23 CLIs,
 12 MCP servers, 66 fork mirrors provisioned (66 present on this machine), 74 DESIGN.md files —
 all gated by
@@ -65,11 +65,11 @@ exits non-zero when a bundle server is absent (it previously never failed).
 
 A session is only "done" when the numbers reconcile. Check all four:
 1. `bin/full-audit.ps1` → report the PASS/FAIL/WARN/ADVISORY line explicitly.
-2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README (343 on disk on this machine: 313 active manifest rows + 2 CLI-owned helpers `100x`/`unslop-text` + 1 hand-port `gstack-review` + 27 extension skills / 315 bundled).
+2. `(Get-ChildItem ~/.agents/skills -Directory).Count` vs README (344 on disk on this machine: 314 active manifest rows + 2 CLI-owned helpers `100x`/`unslop-text` + 1 hand-port `gstack-review` + 27 extension skills / 315 bundled).
 3. `~/.agents/skills._disabled/` count vs README (17 folders on disk: upstream-disabled `caveman`,
    `build-mcp` parked 2026-11-20 as a Tier 2 exact duplicate of `mcp-builder`, deleted-upstream
    `jev-ui`/`jev-simulation`, the 12 research-integrity forensics ports, and the retired `crucible` snapshot; verify, don't assume).
-4. Manifest row count in `setup/skills-list.csv` (315: regex `^[a-zA-Z][^|#]*\|`) vs README `315`.
+4. Manifest row count in `setup/skills-list.csv` (316: regex `^[a-zA-Z][^|#]*\|`) vs README `316`.
    Comment/blank lines do not count. If numbers diverge, fix counters inline **and the truth**.
 
 ## Post-merge workflow
@@ -95,7 +95,7 @@ declare full verification complete while this plan is open; run its drift-check
 `~/.local/bin/archify.cmd` shim; needs fork mirrors — incompatible with `-SkipForks`, warns and
 continues). Phases: 0 prereqs (uv/bun) · 0b PATH+PYTHONUTF8 persist · 0c dir skeleton ·
 1 SkillSpector+skills-ref · 1b helper + suppression baselines to `~/dev/` · 2 23 CLIs · 3 clone 66 forks ·
-3b archify shim · 4 install 315 manifest skills (security-gated) · 5 write 12 MCP servers to
+3b archify shim · 4 install 316 manifest skills (security-gated) · 5 write 12 MCP servers to
 `User/mcp.json` · 5b Copilot utility model pins · 5c SkillOpt-Sleep nightly task · 6 governance
 docs · 7 audit.
 

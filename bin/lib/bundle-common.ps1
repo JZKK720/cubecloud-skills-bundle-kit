@@ -54,6 +54,80 @@ function Get-BundleMcpServers([string]$RepoRoot) {
   return @((Get-Content $tpl -Raw | ConvertFrom-Json).servers.PSObject.Properties.Name)
 }
 
+# Claude-Code-only frontmatter keys that `skills-ref validate` rejects at top level. Nesting
+# them under `metadata:` keeps the value for Claude Code while the frontmatter stays spec-valid.
+# Mirrors $script:ClaudeOnlyFrontmatterKeys in setup/install-skill.ps1 — keep both in sync.
+$script:ClaudeOnlyFrontmatterKeys = @(
+  'argument-hint', 'disable-model-invocation', 'user-invocable', 'user_invocable',
+  'version', 'origin', 'tools', 'tags', 'triggers', 'mutating', 'writes_pages', 'writes_to',
+  'hooks', 'allowed_tools', 'license_url', 'model'
+)
+
+# Normalize Claude-Code-only frontmatter keys under `metadata:` so the text passes
+# `skills-ref validate`. Pure text function: the refresh path uses it so a content refresh
+# from a git mirror cannot reintroduce a top-level `user_invocable:` the installer nests.
+function Repair-SkillFrontmatterText {
+  param([string]$Text, [string]$ExpectedName)
+
+  $utf8 = New-Object System.Text.UTF8Encoding($false)
+  $lines = $Text -split "\r?\n"
+  if (-not $lines -or $lines[0].TrimEnd() -ne '---') { return $Text }
+
+  $end = -1; $seen = 0
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    if ($lines[$i].TrimEnd() -eq '---') { $seen++; if ($seen -eq 2) { $end = $i; break } }
+  }
+  if ($end -lt 0) { return $Text }
+
+  $moved = @(); $keep = @(); $i = 0
+  while ($i -lt $end) {
+    $hit = $null
+    foreach ($k in $script:ClaudeOnlyFrontmatterKeys) {
+      if ($lines[$i] -match "^$([regex]::Escape($k)):") { $hit = $k; break }
+    }
+    if ($hit) {
+      $block = @($lines[$i] -replace "^$([regex]::Escape($hit)):", "  $hit`:")
+      $i++
+      while ($i -lt $end -and $lines[$i] -match '^\s+\S') { $block += "  $($lines[$i])"; $i++ }
+      $moved += $block
+    } else { $keep += $lines[$i]; $i++ }
+  }
+  if ($moved.Count -eq 0) { return $Text }
+
+  $metaIdx = -1
+  for ($k = 0; $k -lt $keep.Count; $k++) { if ($keep[$k] -match '^metadata:') { $metaIdx = $k; break } }
+  if ($metaIdx -ge 0) {
+    $j = $metaIdx + 1
+    while ($j -lt $keep.Count -and $keep[$j] -match '^\s+\S') { $j++ }
+    $keep = @($keep[0..($j-1)]) + $moved + @($keep[$j..($keep.Count-1)])
+  } else {
+    $keep = $keep + @('metadata:') + $moved
+  }
+
+  $final = @(); $seenLines = @{}; $inMeta = $false
+  foreach ($l in $keep) {
+    if ($l -match '^metadata:') { $inMeta = $true }
+    elseif ($l -match '^\S') { $inMeta = $false }
+    if ($inMeta -and $l -match '^\s+\S') {
+      $norm = $l.Trim()
+      if ($seenLines.ContainsKey($norm)) { continue }
+      $seenLines[$norm] = $true
+    }
+    $final += $l
+  }
+
+  if ($ExpectedName) {
+    for ($k = 0; $k -lt $final.Count; $k++) {
+      if ($final[$k] -match '^name:\s*(.+?)\s*$') {
+        if ($Matches[1] -ne $ExpectedName) { $final[$k] = "name: $ExpectedName" }
+        break
+      }
+    }
+  }
+
+  return (($final + $lines[$end..($lines.Count - 1)]) -join "`n")
+}
+
 # Locate the suppression baseline for a skill, mirroring install-skill.ps1's precedence:
 # explicit path, then <repoRoot>\baselines\<name>.baseline.yaml, then ~/dev/baselines (the
 # deployed copy), then $env:SKILL_BASELINES_DIR. Returns $null when none applies. Audit scripts

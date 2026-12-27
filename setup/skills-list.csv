@@ -1143,4 +1143,10 @@ microsoft/TokenEconomizer|toolprune|plugin/codex-skills/toolprune|
 # --- Skipped: anomalyco/rune (native UI framework, no SKILL.md), baidu/Unlimited-SVG
 # (inference scripts + assets, no SKILL.md). Evaluated 2026-12-15; see the adoption eval doc.
 
+# --- headroom (headroomlabs-ai/headroom, Apache-2.0) — context compression skill ---
+# Evaluated 2026-12-27: gate exit 0, skills-ref valid, no executable scripts.
+# The CLI (`headroom`), the MCP server and the agentic-os headroom-workflow already exist;
+# this row adds the upstream skill that teaches the agent when to call compress().
+headroomlabs-ai/headroom|headroom|skills/headroom|
+
 

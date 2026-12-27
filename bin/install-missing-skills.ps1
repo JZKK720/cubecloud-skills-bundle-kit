@@ -40,6 +40,9 @@ if (-not $repoRoot) {
   exit 1
 }
 
+$bundleCommon = Join-Path $PSScriptRoot 'lib\bundle-common.ps1'
+if (Test-Path $bundleCommon) { . $bundleCommon }
+
 $csv   = Join-Path $repoRoot 'setup\skills-list.csv'
 $helper = "$env:USERPROFILE\dev\bin\install-skill.ps1"
 
@@ -222,6 +225,11 @@ foreach ($line in $lines) {
     $newText = $srcText
     if ($hint -and ($srcText -notmatch '(?m)^argument-hint:')) {
       $newText = Merge-ArgumentHint -SourceText $srcText -HintLine $hint
+    }
+    # Upstream ships Claude-Code-only keys (e.g. `user_invocable:`) at top level. The installer
+    # nests them under `metadata:`; a bare content copy would undo that and fail validation.
+    if (Get-Command Repair-SkillFrontmatterText -ErrorAction SilentlyContinue) {
+      $newText = Repair-SkillFrontmatterText -Text $newText -ExpectedName (Split-Path $destDir -Leaf)
     }
 
     # Compare against the content we would WRITE, not against the raw source.
